@@ -1,0 +1,2 @@
+quick_test,complete,n_seeds,published_mean,published_std,actual_mean,actual_std_ddof0,actual_std_ddof1,mean_gap,absolute_mean_gap
+False,True,3,0.4176,0.0028,0.41924099113362195,0.0005051975480959674,0.0006187381060701417,0.0016409911336219274,0.0016409911336219274

@@ -1,0 +1,88 @@
+{
+  "repository": "https://github.com/yandex-research/tabpack",
+  "commit": "efc02e2b4d123bc9b4c54268fb758664de844138",
+  "retrieved_at": "2026-11-02",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "LICENSE",
+      "git_blob_sha1": "dc281ca30ae5bf851cf3c677071d8d9349ec1054",
+      "bytes": 11340
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha1": "5b50b20a7cf9aa6fb967cc4ebf559c26540eb6ab",
+      "bytes": 6976
+    },
+    {
+      "path": "examples/tabpack.py",
+      "git_blob_sha1": "9a6db759929fd088fc76639587cb0bea13117247",
+      "bytes": 24940
+    },
+    {
+      "path": "pyproject.toml",
+      "git_blob_sha1": "c359eb624168721bedb5ec444f61866455a59ecd",
+      "bytes": 1981
+    },
+    {
+      "path": "src/tabpackage/__init__.py",
+      "git_blob_sha1": "df4b073cc21ec36f155903737478eb0711044ce2",
+      "bytes": 591
+    },
+    {
+      "path": "src/tabpackage/_training.py",
+      "git_blob_sha1": "c216a3f46adb6fcf408050dc27c91fefed430e68",
+      "bytes": 129571
+    },
+    {
+      "path": "src/tabpackage/ensemble.py",
+      "git_blob_sha1": "d7068543c8399db0fbee705cbd6fe839847120f9",
+      "bytes": 10743
+    },
+    {
+      "path": "src/tabpackage/metrics.py",
+      "git_blob_sha1": "ccdd32ac8102b0d4b97aa9e71e0c193a07675a93",
+      "bytes": 10235
+    },
+    {
+      "path": "src/tabpackage/nn.py",
+      "git_blob_sha1": "87248dbd9700a4b66879b699854d7dbeb6318011",
+      "bytes": 78937
+    },
+    {
+      "path": "src/tabpackage/optim.py",
+      "git_blob_sha1": "d3deb9f836b9313ec90378d5214ef06f7a1a6189",
+      "bytes": 35436
+    },
+    {
+      "path": "src/tabpackage/sklearn/__init__.py",
+      "git_blob_sha1": "3a12c471e67b6c1f6615d470333e193a88fb4b9b",
+      "bytes": 467
+    },
+    {
+      "path": "src/tabpackage/sklearn/_config.py",
+      "git_blob_sha1": "f1d90dffde256daf30a3b44453e4c1669b886f96",
+      "bytes": 18974
+    },
+    {
+      "path": "src/tabpackage/sklearn/_data.py",
+      "git_blob_sha1": "2cd9d733fcf4098686da776626f8aab9d749d9ba",
+      "bytes": 11173
+    },
+    {
+      "path": "src/tabpackage/sklearn/_estimators.py",
+      "git_blob_sha1": "293658bdab485cd6d3ef959eec560154a0d3f7b7",
+      "bytes": 47732
+    },
+    {
+      "path": "src/tabpackage/utils/__init__.py",
+      "git_blob_sha1": "caaa57f0528dff0c580a4c408fc2b7efbd7a033e",
+      "bytes": 33
+    },
+    {
+      "path": "src/tabpackage/utils/torch.py",
+      "git_blob_sha1": "8f41cb7efc34d6150ee4a653a3ad0a14a5566860",
+      "bytes": 5526
+    }
+  ]
+}

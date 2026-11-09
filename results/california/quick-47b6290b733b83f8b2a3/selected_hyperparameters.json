@@ -1,0 +1,17 @@
+[
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 32,
+        "init_scale": 0.14313172963843096
+      },
+      "n_blocks": 2,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.00027535425526875254,
+      "weight_decay": 0.03418410108915642,
+      "muon_lr": 0.006454584264762859
+    }
+  }
+]

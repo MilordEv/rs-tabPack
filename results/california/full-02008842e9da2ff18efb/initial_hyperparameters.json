@@ -1,0 +1,482 @@
+[
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 32,
+        "init_scale": 0.14313172963843096
+      },
+      "n_blocks": 2,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.00027535425526875254,
+      "weight_decay": 0.03418410108915642,
+      "muon_lr": 0.006454584264762859
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 32,
+        "init_scale": 3.087156961026411
+      },
+      "n_blocks": 2,
+      "dropout": 0.2916910197275156
+    },
+    "optimizer": {
+      "adamw_lr": 0.0034902501344765947,
+      "weight_decay": 0.03266333818468327,
+      "muon_lr": 0.0036616403801840434
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 32,
+        "init_scale": 0.019252728674465765
+      },
+      "n_blocks": 2,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0003364584324203374,
+      "weight_decay": 0.15470175650991685,
+      "muon_lr": 0.06275908106915606
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 28,
+        "init_scale": 0.09785694554433237
+      },
+      "n_blocks": 3,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0003990991994595561,
+      "weight_decay": 0.008883622564924332,
+      "muon_lr": 0.019091796786732045
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 12,
+        "init_scale": 7.93997442068864
+      },
+      "n_blocks": 2,
+      "dropout": 0.43265496388582003
+    },
+    "optimizer": {
+      "adamw_lr": 0.0002770566774468146,
+      "weight_decay": 0.2600659419586934,
+      "muon_lr": 0.012514070798404378
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 8,
+        "init_scale": 0.01904651806935079
+      },
+      "n_blocks": 2,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0010954556328197148,
+      "weight_decay": 0.30492275514934164,
+      "muon_lr": 0.004637354265213161
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 28,
+        "init_scale": 0.09453945366865159
+      },
+      "n_blocks": 1,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0036139964525991053,
+      "weight_decay": 0.004624999484220337,
+      "muon_lr": 0.040428730872183724
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 12,
+        "init_scale": 2.567665275498269
+      },
+      "n_blocks": 2,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0001369856367178202,
+      "weight_decay": 0.00912354910823643,
+      "muon_lr": 0.010372448448414097
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 20,
+        "init_scale": 0.02124093049306835
+      },
+      "n_blocks": 3,
+      "dropout": 0.3532807049334448
+    },
+    "optimizer": {
+      "adamw_lr": 0.0008513059866413861,
+      "weight_decay": 0.2775879373828574,
+      "muon_lr": 0.01203835687989268
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 32,
+        "init_scale": 0.6449957958744647
+      },
+      "n_blocks": 3,
+      "dropout": 0.2224945131377581
+    },
+    "optimizer": {
+      "adamw_lr": 0.0010305604983141883,
+      "weight_decay": 0.014279185578668682,
+      "muon_lr": 0.014167787304289999
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 16,
+        "init_scale": 0.035612803844497824
+      },
+      "n_blocks": 1,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0010992165334942137,
+      "weight_decay": 0.0933207385031597,
+      "muon_lr": 0.008975568877999454
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 8,
+        "init_scale": 1.086855676374601
+      },
+      "n_blocks": 1,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.003705071971862978,
+      "weight_decay": 0.3368066590601777,
+      "muon_lr": 0.06256713125146975
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 32,
+        "init_scale": 0.4186005309355886
+      },
+      "n_blocks": 2,
+      "dropout": 0.2608950503603693
+    },
+    "optimizer": {
+      "adamw_lr": 0.0002512524956416348,
+      "weight_decay": 0.0044218487703827705,
+      "muon_lr": 0.022853289245500008
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 32,
+        "init_scale": 7.067968734173482
+      },
+      "n_blocks": 3,
+      "dropout": 0.2252815533155776
+    },
+    "optimizer": {
+      "adamw_lr": 0.0013235400691975832,
+      "weight_decay": 0.9744813190865239,
+      "muon_lr": 0.06821540091303885
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 32,
+        "init_scale": 0.11805996168503034
+      },
+      "n_blocks": 2,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0006705854219290491,
+      "weight_decay": 0.07770375765433568,
+      "muon_lr": 0.04899538237031786
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 12,
+        "init_scale": 0.01118477057042642
+      },
+      "n_blocks": 2,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0015788461265690596,
+      "weight_decay": 0.013067141057038682,
+      "muon_lr": 0.002192620889608069
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 20,
+        "init_scale": 2.803750019431884
+      },
+      "n_blocks": 1,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0028390136104887117,
+      "weight_decay": 0.004532321168938061,
+      "muon_lr": 0.043076519515263936
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 28,
+        "init_scale": 5.370912091328965
+      },
+      "n_blocks": 3,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.00011100870935343167,
+      "weight_decay": 0.08035256221437535,
+      "muon_lr": 0.01631837223502981
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 24,
+        "init_scale": 0.022860536478100886
+      },
+      "n_blocks": 1,
+      "dropout": 0.4169222152997428
+    },
+    "optimizer": {
+      "adamw_lr": 0.00015745588897165524,
+      "weight_decay": 0.06554091658472785,
+      "muon_lr": 0.00245008928701263
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 12,
+        "init_scale": 1.4267240409966853
+      },
+      "n_blocks": 2,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0017195504547570966,
+      "weight_decay": 0.001524946781111229,
+      "muon_lr": 0.022839910081491083
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 24,
+        "init_scale": 0.1891718434081046
+      },
+      "n_blocks": 1,
+      "dropout": 0.03500215046416694
+    },
+    "optimizer": {
+      "adamw_lr": 0.0001325188753970786,
+      "weight_decay": 0.00800174317334499,
+      "muon_lr": 0.007449674473454306
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 8,
+        "init_scale": 0.32427204889010447
+      },
+      "n_blocks": 1,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0015421585033374217,
+      "weight_decay": 0.014922053453982148,
+      "muon_lr": 0.0033133438522364713
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 28,
+        "init_scale": 0.2574236737296397
+      },
+      "n_blocks": 3,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0015323797186383942,
+      "weight_decay": 0.004076092746864549,
+      "muon_lr": 0.034252847748632506
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 32,
+        "init_scale": 1.0680838611838706
+      },
+      "n_blocks": 1,
+      "dropout": 0.26473711151885737
+    },
+    "optimizer": {
+      "adamw_lr": 0.00015817618832742475,
+      "weight_decay": 0.5811057642071615,
+      "muon_lr": 0.021439351470701702
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 8,
+        "init_scale": 0.25994187382950684
+      },
+      "n_blocks": 2,
+      "dropout": 0.32446674390566227
+    },
+    "optimizer": {
+      "adamw_lr": 0.00045739510549729437,
+      "weight_decay": 0.0939395768979158,
+      "muon_lr": 0.002026868353408965
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 28,
+        "init_scale": 0.01089705032293729
+      },
+      "n_blocks": 3,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.00037214496714684024,
+      "weight_decay": 0.0013711642475461412,
+      "muon_lr": 0.003645577443418497
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 12,
+        "init_scale": 1.9341937188353482
+      },
+      "n_blocks": 2,
+      "dropout": 0.30506782713486963
+    },
+    "optimizer": {
+      "adamw_lr": 0.0013934528510284466,
+      "weight_decay": 0.05899742528635562,
+      "muon_lr": 0.06079769059007298
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 32,
+        "init_scale": 0.72984483150771
+      },
+      "n_blocks": 3,
+      "dropout": 0.19400861765625282
+    },
+    "optimizer": {
+      "adamw_lr": 0.000505922193659117,
+      "weight_decay": 0.08963932690490585,
+      "muon_lr": 0.0010070439940871641
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 12,
+        "init_scale": 1.246660120223467
+      },
+      "n_blocks": 1,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.00023935169407970152,
+      "weight_decay": 0.022100697482527017,
+      "muon_lr": 0.026345106113602024
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 28,
+        "init_scale": 0.5063540205713385
+      },
+      "n_blocks": 2,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0004824359848930098,
+      "weight_decay": 0.1274937431006449,
+      "muon_lr": 0.006862037808178604
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 28,
+        "init_scale": 1.3397325299077507
+      },
+      "n_blocks": 1,
+      "dropout": 0.031943154555659437
+    },
+    "optimizer": {
+      "adamw_lr": 0.0015554459560352027,
+      "weight_decay": 0.021832030859025457,
+      "muon_lr": 0.058869590655660865
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 24,
+        "init_scale": 0.6485331251111227
+      },
+      "n_blocks": 1,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0006922789425607616,
+      "weight_decay": 0.008633258387680578,
+      "muon_lr": 0.008585873207287749
+    }
+  }
+]

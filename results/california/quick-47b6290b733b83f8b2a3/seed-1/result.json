@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "seed": 1,
+  "fingerprint": "47b6290b733b83f8b2a3257aa43839650f21a20e1c831f2bb07e5af2f6ae3631",
+  "test_rmse": 1.0776817356256783,
+  "training_steps": 1,
+  "wall_seconds": 0.09065994499997032,
+  "peak_cuda_allocated_mib": 22.66943359375,
+  "peak_cuda_reserved_mib": 48.0
+}

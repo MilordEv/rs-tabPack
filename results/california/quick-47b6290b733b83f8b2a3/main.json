@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "fingerprint": "47b6290b733b83f8b2a3257aa43839650f21a20e1c831f2bb07e5af2f6ae3631",
+  "selected_member_ids": [
+    0
+  ],
+  "selected_member_steps": [
+    1
+  ],
+  "selected_sha256": "cc2890c208775711429863672f75f28778866b43465498b73a5a6b97e1b5a4f1",
+  "training_steps": 1,
+  "wall_seconds": 2.3818295710000257,
+  "peak_cuda_allocated_mib": 42.2333984375,
+  "peak_cuda_reserved_mib": 68.0
+}

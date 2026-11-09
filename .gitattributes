@@ -1,0 +1,3 @@
+*.pdf binary
+*.csv whitespace=cr-at-eol
+results/**/*.log -diff

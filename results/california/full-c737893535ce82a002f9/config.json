@@ -1,0 +1,56 @@
+{
+  "quick_test": false,
+  "main_seed": 0,
+  "evaluation_seeds": [
+    1,
+    2,
+    3
+  ],
+  "n_models": 16,
+  "max_epochs": null,
+  "threads": 4,
+  "preprocessing_seed": 0,
+  "batch_size": 256,
+  "width": 384,
+  "max_depth": 3,
+  "max_ensemble_size": 32,
+  "eval_batch_size": 512,
+  "model_patience": 16,
+  "ensemble_patience": 32,
+  "autocast": null,
+  "compile": false,
+  "split_sizes": {
+    "train": 13209,
+    "val": 3303,
+    "test": 4128
+  },
+  "sources": {
+    "code_commit": "efc02e2b4d123bc9b4c54268fb758664de844138",
+    "data_revision": "c2d6629df1192e714e2b35ac4c6df925d938adb0"
+  },
+  "source_checksums": {
+    "src/seminar_tabpack.py": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b",
+    "scripts/run_colab_reproduction.py": "8d88be020df16ffbca9e8d40720a8625f84cedd816bfe1e33dee993616e851de",
+    "vendor/SOURCE.json": "f351e850924d6d9e66c635d022049c8966d18cf51bcf8af268a67c9db7206426",
+    "data/california/SOURCE.json": "0faee5df5300f560c82d5e0fca34a747a771d5a49f3a13a759d3de28ffdc12be"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.6",
+    "sklearn": "1.6.1",
+    "device": "cuda",
+    "cuda_runtime": "12.6",
+    "driver": "580.82.07",
+    "gpu": "Tesla T4",
+    "capability": [
+      7,
+      5
+    ],
+    "native_bf16": false
+  },
+  "muon_dtype": "bfloat16",
+  "adaptation_sha256": null,
+  "fingerprint": "c737893535ce82a002f964465b64b7fe5a5f0e276a85a9d725ccebd1564b40ea"
+}

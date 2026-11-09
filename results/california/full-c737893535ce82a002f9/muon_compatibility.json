@@ -1,0 +1,22 @@
+{
+  "effective_dtype": "bfloat16",
+  "adapted": false,
+  "probe": "original_bf16_passed",
+  "shapes": [
+    [
+      2,
+      384,
+      384
+    ],
+    [
+      2,
+      384,
+      256
+    ],
+    [
+      2,
+      256,
+      384
+    ]
+  ]
+}

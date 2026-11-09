@@ -1,0 +1,182 @@
+[
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 32,
+        "init_scale": 3.087156961026411
+      },
+      "n_blocks": 2,
+      "dropout": 0.2916910197275156
+    },
+    "optimizer": {
+      "adamw_lr": 0.0034902501344765947,
+      "weight_decay": 0.03266333818468327,
+      "muon_lr": 0.0036616403801840434
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 32,
+        "init_scale": 3.087156961026411
+      },
+      "n_blocks": 2,
+      "dropout": 0.2916910197275156
+    },
+    "optimizer": {
+      "adamw_lr": 0.0034902501344765947,
+      "weight_decay": 0.03266333818468327,
+      "muon_lr": 0.0036616403801840434
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 20,
+        "init_scale": 2.803750019431884
+      },
+      "n_blocks": 1,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0028390136104887117,
+      "weight_decay": 0.004532321168938061,
+      "muon_lr": 0.043076519515263936
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 12,
+        "init_scale": 1.4267240409966853
+      },
+      "n_blocks": 2,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0017195504547570966,
+      "weight_decay": 0.001524946781111229,
+      "muon_lr": 0.022839910081491083
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 32,
+        "init_scale": 0.6449957958744647
+      },
+      "n_blocks": 3,
+      "dropout": 0.2224945131377581
+    },
+    "optimizer": {
+      "adamw_lr": 0.0010305604983141883,
+      "weight_decay": 0.014279185578668682,
+      "muon_lr": 0.014167787304289999
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 28,
+        "init_scale": 5.370912091328965
+      },
+      "n_blocks": 3,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.00011100870935343167,
+      "weight_decay": 0.08035256221437535,
+      "muon_lr": 0.01631837223502981
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 32,
+        "init_scale": 3.087156961026411
+      },
+      "n_blocks": 2,
+      "dropout": 0.2916910197275156
+    },
+    "optimizer": {
+      "adamw_lr": 0.0034902501344765947,
+      "weight_decay": 0.03266333818468327,
+      "muon_lr": 0.0036616403801840434
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 28,
+        "init_scale": 5.370912091328965
+      },
+      "n_blocks": 3,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.00011100870935343167,
+      "weight_decay": 0.08035256221437535,
+      "muon_lr": 0.01631837223502981
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 28,
+        "init_scale": 0.09785694554433237
+      },
+      "n_blocks": 3,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0003990991994595561,
+      "weight_decay": 0.008883622564924332,
+      "muon_lr": 0.019091796786732045
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 8,
+        "init_scale": 0.01904651806935079
+      },
+      "n_blocks": 2,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.0010954556328197148,
+      "weight_decay": 0.30492275514934164,
+      "muon_lr": 0.004637354265213161
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 28,
+        "init_scale": 0.01089705032293729
+      },
+      "n_blocks": 3,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.00037214496714684024,
+      "weight_decay": 0.0013711642475461412,
+      "muon_lr": 0.003645577443418497
+    }
+  },
+  {
+    "model": {
+      "numerical_embeddings": {
+        "d_embedding": 8,
+        "init_scale": 1.086855676374601
+      },
+      "n_blocks": 1,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "adamw_lr": 0.003705071971862978,
+      "weight_decay": 0.3368066590601777,
+      "muon_lr": 0.06256713125146975
+    }
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "fingerprint": "c737893535ce82a002f964465b64b7fe5a5f0e276a85a9d725ccebd1564b40ea",
+  "selected_member_ids": [
+    1,
+    3,
+    1,
+    1,
+    11,
+    12,
+    1,
+    15,
+    7,
+    5
+  ],
+  "selected_member_steps": [
+    572,
+    884,
+    1040,
+    1144,
+    1196,
+    1196,
+    1404,
+    1404,
+    1716,
+    2392
+  ],
+  "selected_sha256": "8aefaf48e64f2f9e70e4f3eb9f2eda01e5f55b9256b33e69f179ca32f52d3452",
+  "training_steps": 4108,
+  "wall_seconds": 77.34888555700002,
+  "peak_cuda_allocated_mib": 179.5068359375,
+  "peak_cuda_reserved_mib": 238.0
+}

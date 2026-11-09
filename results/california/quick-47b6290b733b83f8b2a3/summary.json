@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "quick_test": true,
+  "fingerprint": "47b6290b733b83f8b2a3257aa43839650f21a20e1c831f2bb07e5af2f6ae3631",
+  "completed_evaluation_runs": 2,
+  "expected_evaluation_runs": 2,
+  "full_experiment_completed": false,
+  "paper_result_reproduced": false,
+  "comparison_note": "Smoke test, не результат исследования.",
+  "test_rmse_by_seed": [
+    {
+      "status": "passed",
+      "seed": 1,
+      "fingerprint": "47b6290b733b83f8b2a3257aa43839650f21a20e1c831f2bb07e5af2f6ae3631",
+      "test_rmse": 1.0776817356256783,
+      "training_steps": 1,
+      "wall_seconds": 0.09065994499997032,
+      "peak_cuda_allocated_mib": 22.66943359375,
+      "peak_cuda_reserved_mib": 48.0
+    },
+    {
+      "status": "passed",
+      "seed": 2,
+      "fingerprint": "47b6290b733b83f8b2a3257aa43839650f21a20e1c831f2bb07e5af2f6ae3631",
+      "test_rmse": 1.0780468107309003,
+      "training_steps": 1,
+      "wall_seconds": 0.04071575299997221,
+      "peak_cuda_allocated_mib": 22.66943359375,
+      "peak_cuda_reserved_mib": 48.0
+    }
+  ],
+  "test_rmse_mean": 1.0778642731782893,
+  "test_rmse_std_ddof0": 0.00018253755261099514,
+  "test_rmse_std_ddof1": 0.0002581470825448617,
+  "published_mean": 0.4176,
+  "published_std": 0.0028,
+  "mean_gap": 0.6602642731782893,
+  "absolute_mean_gap": 0.6602642731782893,
+  "muon_compatibility": {
+    "effective_dtype": "bfloat16",
+    "adapted": false,
+    "probe": "original_bf16_passed",
+    "shapes": [
+      [
+        2,
+        384,
+        384
+      ],
+      [
+        2,
+        384,
+        256
+      ],
+      [
+        2,
+        256,
+        384
+      ]
+    ]
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.6",
+    "sklearn": "1.6.1",
+    "device": "cuda",
+    "cuda_runtime": "12.6",
+    "driver": "580.82.07",
+    "gpu": "Tesla T4",
+    "capability": [
+      7,
+      5
+    ],
+    "native_bf16": false
+  },
+  "main": {
+    "status": "passed",
+    "fingerprint": "47b6290b733b83f8b2a3257aa43839650f21a20e1c831f2bb07e5af2f6ae3631",
+    "selected_member_ids": [
+      0
+    ],
+    "selected_member_steps": [
+      1
+    ],
+    "selected_sha256": "cc2890c208775711429863672f75f28778866b43465498b73a5a6b97e1b5a4f1",
+    "training_steps": 1,
+    "wall_seconds": 2.3818295710000257,
+    "peak_cuda_allocated_mib": 42.2333984375,
+    "peak_cuda_reserved_mib": 68.0
+  },
+  "invocation_wall_seconds": 3.140617051999982,
+  "recorded_compute_seconds": 2.513205268999968,
+  "peak_cuda_allocated_mib": 42.2333984375,
+  "peak_cuda_reserved_mib": 68.0
+}

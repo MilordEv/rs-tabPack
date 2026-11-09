@@ -1,0 +1,29 @@
+{
+  "dataset": "Higgs Small",
+  "smoke": false,
+  "models": 16,
+  "ensemble_members": 6,
+  "main_seconds": 206.60350388000006,
+  "main_gpu_allocated_mib": 378.8388671875,
+  "seed_results": [
+    {
+      "seed": 1,
+      "accuracy": 0.7302906513214111,
+      "seconds": 76.59396995899988
+    },
+    {
+      "seed": 2,
+      "accuracy": 0.7290158271789551,
+      "seconds": 69.60077503299999
+    },
+    {
+      "seed": 3,
+      "accuracy": 0.7291687726974487,
+      "seconds": 87.6399006910001
+    }
+  ],
+  "archive_sha256": "d8038250c20a83f241bab822c32b71c622c032b8c25559e9ab26caeafca5385d",
+  "metric": "accuracy",
+  "preprocessing": "noisy quantile, fitted on train",
+  "provenance": "Transcribed from Colab output of summary.json, 2026-11-02; predictions and selected hyperparameters not included."
+}
