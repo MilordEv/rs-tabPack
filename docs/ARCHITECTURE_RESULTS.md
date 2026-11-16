@@ -1,0 +1,53 @@
+# Architecture extension: two-model pilot
+
+This is an exploratory extension to the main model-count question. It uses the
+full California Housing splits but only **two** initial models. These results
+cannot establish the behavior of 16/32/64-model TabPack or reproduce Figure 8.
+Each main seed independently samples hyperparameters and trains/selects a
+complete ensemble. The same seeds and sampled configurations were used across
+variants. RMSE is calculated on the test set in original target units.
+
+| Seed | ReLU 384 | GELU 384 | SiLU 384 | ReLU 256 | ReLU 512 | Single matched |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0.426310 | 0.438767 | 0.440183 | 0.425962 | 0.427949 | 0.438125 |
+| 1 | 0.465405 | 0.469578 | 0.472320 | 0.463037 | 0.460944 | 0.453866 |
+| 2 | 0.438706 | 0.463690 | 0.467886 | 0.432732 | 0.439441 | 0.431355 |
+| Mean | 0.443473 | 0.457345 | 0.460130 | 0.440577 | 0.442778 | 0.441115 |
+| Population SD | 0.016313 | 0.013355 | 0.014220 | 0.016120 | 0.013675 | 0.009430 |
+
+In this small pilot, ReLU obtained lower RMSE than GELU and SiLU in all
+three paired runs. Width and single-network differences change direction or
+are small across seeds; no general superiority or equivalence follows from
+three runs. Multiple variants were inspected on the same test set, so results
+are exploratory and must not be treated as an untouched final evaluation.
+
+The single network was matched to the *logical parameter count of the selected
+ReLU ensemble* separately for each seed. Two candidate optimizer configurations
+were trained; validation selected the candidate. Depth, dropout and embedding
+size were fixed, so this is a limited search, not a fully tuned single-model
+baseline. Counts and matching gaps are in each seed's `matching.json`.
+Mean training times were 144.2 s (ReLU 384), 143.2 s (width 256), 142.7 s
+(width 512), and 236.8 s (single; both trials included). These are MPS timings,
+not Colab T4 or paper A100 measurements; peak GPU memory is unavailable on MPS.
+The predictor's physical parameter allocation is recorded separately from the
+logical count. Equal parameters do not imply equal runtime or memory.
+
+Runs used Apple MPS, PyTorch 2.7.1, Muon BF16 and
+`PYTORCH_ENABLE_MPS_FALLBACK=1`. Adam bias correction executes in CPU float64
+and is transferred back to MPS. MPS peak-memory measurement is unavailable.
+The three activation variants ran as separate jobs with identical seeds and
+sampled configurations. ReLU was also repeated in the width job; predictions
+and reported test RMSE match the activation job for each seed.
+
+Raw data, configurations, predictions, model states, training histories,
+SHA-256 manifests and logs are in:
+
+- `results/architecture/mps-two-model-activations/`;
+- `results/architecture/mps-two-model-silu/`;
+- `results/architecture/mps-widths-single-two-trials/`.
+
+All completed manifests were checked and RMSE was recalculated from stored
+predictions. The width/single job was interrupted after seed 0 and resumed;
+`run-part-1.log` and `run-part-2.log` preserve that history. The original
+activation job was run by a different session and its text log was not retained;
+its structured artifacts and source fingerprints remain available.

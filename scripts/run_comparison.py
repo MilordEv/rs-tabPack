@@ -71,6 +71,8 @@ class Tee:
 def sync(device):
     if device.type == 'cuda':
         torch.cuda.synchronize(device)
+    elif device.type == 'mps':
+        torch.mps.synchronize()
 
 
 def begin(device):

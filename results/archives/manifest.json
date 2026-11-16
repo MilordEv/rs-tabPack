@@ -1,0 +1,25 @@
+{
+  "release_tag": "experiment-block-2026-11-16",
+  "archives": [
+    {
+      "file": "higgs-t4-results.zip",
+      "bytes": 121719441,
+      "sha256": "03af07d41ea3b6e961f28e49dbde55215e39a8c0b16741cfbc814732a2cdce58"
+    },
+    {
+      "file": "tabpack-t4-complete.zip",
+      "bytes": 1039173,
+      "sha256": "b6599ab754363cd9f0f0dc5936e845d69c5752c7183fc07003395c9571750eab"
+    },
+    {
+      "file": "tabpack-verified-local-20261116-complete-architecture.zip",
+      "bytes": 80537641,
+      "sha256": "0b03be703b922e29ce39f8eda0d2f296b1a37518c59ade4b3b9eceb9ba219940"
+    },
+    {
+      "file": "tabpack-verified-local-20261116.zip",
+      "bytes": 25880461,
+      "sha256": "c02d73f6b269b58de9d300ea665d6b10a84bd950ba8cb823a7f4da10f25dd83b"
+    }
+  ]
+}

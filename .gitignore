@@ -6,9 +6,15 @@ __pycache__/
 vendor/tabpack/
 data/california/*
 !data/california/SOURCE.json
+data/higgs/*
+!data/higgs/SOURCE.json
 results/latest.json
 results/full-*/
 results/quick-*/
 
 /results/comparison/
 /results/validation/
+/results/scale_study/
+/results/architecture/
+/results/higgs-runs/
+/results/archives/*.zip

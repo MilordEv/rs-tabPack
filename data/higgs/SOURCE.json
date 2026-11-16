@@ -1,0 +1,50 @@
+{
+  "source_url": "https://huggingface.co/datasets/rototoHF/tabm-data/resolve/c2d6629df1192e714e2b35ac4c6df925d938adb0/data.tar",
+  "hf_revision": "c2d6629df1192e714e2b35ac4c6df925d938adb0",
+  "archive_sha256": "d8038250c20a83f241bab822c32b71c622c032b8c25559e9ab26caeafca5385d",
+  "archive_sha256_provenance": "Hugging Face metadata, not independently verified",
+  "files": [
+    {
+      "path": "higgs-small/X_num_test.npy",
+      "offset_data": 71563776,
+      "size": 2196448,
+      "sha256": "d6bb596fa4e6eda90868a42ad4929385067e32599c4a8d70d744c4893ed4617f"
+    },
+    {
+      "path": "higgs-small/X_num_train.npy",
+      "offset_data": 73761792,
+      "size": 7028240,
+      "sha256": "d6925e645623f35bdbe9026f14c1aa9513637dc60d8b501b0a7c0a83fcbb3912"
+    },
+    {
+      "path": "higgs-small/X_num_val.npy",
+      "offset_data": 80792064,
+      "size": 1757184,
+      "sha256": "b44efc5cabfb183fd342d746d8fb2d11bd61f63240fac730c7e0b6d34511443f"
+    },
+    {
+      "path": "higgs-small/Y_test.npy",
+      "offset_data": 82550784,
+      "size": 157008,
+      "sha256": "b11cb8e1768037d615c8d25122f86c4daf39872f1bacce8c44c45a4bd776bee0"
+    },
+    {
+      "path": "higgs-small/Y_train.npy",
+      "offset_data": 82709504,
+      "size": 502136,
+      "sha256": "4340eaa29460886c41d1500a4f998c3b2817c5050f505236110c1507f956bbe4"
+    },
+    {
+      "path": "higgs-small/Y_val.npy",
+      "offset_data": 83213312,
+      "size": 125632,
+      "sha256": "ee4f8cb3db339cbf0601b413da12f856d063ce6bb1f842ab49945a4335e8f30b"
+    },
+    {
+      "path": "higgs-small/info.json",
+      "offset_data": 83340800,
+      "size": 241,
+      "sha256": "6fda3d3790f0ec6507d14cb212d977080de2ff582f27de6afa109e34c53e6dcd"
+    }
+  ]
+}

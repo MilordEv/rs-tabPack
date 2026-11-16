@@ -430,9 +430,14 @@ class PackedMuonAdamW(torch.optim.Optimizer):
                 next_second = second * 0.999 + gradient.square() * 0.001
                 first.copy_(torch.where(mask, next_first, first))
                 second.copy_(torch.where(mask, next_second, second))
-                clocks = state['step'].clamp_min(1).to(torch.float64)
-                correction1 = view((1 - 0.9 ** clocks).to(p.dtype))
-                correction2 = view((1 - 0.999 ** clocks).sqrt().to(p.dtype))
+                # MPS has no float64 tensors. Compute the small vector of Adam
+                # bias corrections on CPU in float64, then return it to MPS.
+                clocks = state['step'].clamp_min(1)
+                if p.device.type == 'mps':
+                    clocks = clocks.cpu()
+                clocks = clocks.to(torch.float64)
+                correction1 = view((1 - 0.9 ** clocks).to(device=p.device, dtype=p.dtype))
+                correction2 = view((1 - 0.999 ** clocks).sqrt().to(device=p.device, dtype=p.dtype))
                 denominator = second.sqrt() / correction2 + 1e-8
                 delta = (first / denominator) * (lr / correction1)
             p.copy_(torch.where(mask, p * (1 - lr * decay) - delta, p))

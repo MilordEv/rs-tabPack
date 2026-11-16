@@ -13,6 +13,7 @@ import inspect
 import io
 import json
 import math
+import os
 import platform
 import subprocess
 import sys
@@ -106,6 +107,9 @@ def explicit_bf16_unsupported(error: Exception) -> bool:
 def check_muon(device: torch.device) -> dict:
     result = {'effective_dtype': 'bfloat16', 'adapted': False,
               'probe': 'not_applicable_cpu', 'shapes': [[2, 384, 384], [2, 384, 256], [2, 256, 384]]}
+    if device.type == 'mps':
+        result['probe'] = 'not_probed_mps_bf16_or_cpu_fallback'
+        return result
     if device.type != 'cuda':
         return result
 
@@ -143,6 +147,8 @@ def check_muon(device: torch.device) -> dict:
 def sync(device):
     if device.type == 'cuda':
         torch.cuda.synchronize(device)
+    elif device.type == 'mps':
+        torch.mps.synchronize()
 
 
 def begin_measurement(device):
@@ -160,6 +166,9 @@ def measurement(device, start):
         'wall_seconds': time.perf_counter() - start,
         'peak_cuda_allocated_mib': torch.cuda.max_memory_allocated(device) / 1024**2 if device.type == 'cuda' else None,
         'peak_cuda_reserved_mib': torch.cuda.max_memory_reserved(device) / 1024**2 if device.type == 'cuda' else None,
+        # PyTorch MPS exposes current values, not resettable per-run peaks.
+        'end_mps_current_allocated_mib': torch.mps.current_allocated_memory() / 1024**2 if device.type == 'mps' else None,
+        'end_mps_driver_allocated_mib': torch.mps.driver_allocated_memory() / 1024**2 if device.type == 'mps' else None,
     }
 
 
@@ -215,7 +224,7 @@ def write_outputs(output, rows, config, environment, compatibility, main_info, e
         summary[name] = max(peaks) if peaks else None
     save_json(output / 'summary.json', summary)
     for filename, fields, records in [
-        ('metrics.csv', ['seed', 'test_rmse', 'wall_seconds', 'peak_cuda_allocated_mib', 'peak_cuda_reserved_mib'], rows),
+        ('metrics.csv', ['seed', 'test_rmse', 'wall_seconds', 'peak_cuda_allocated_mib', 'peak_cuda_reserved_mib', 'end_mps_current_allocated_mib', 'end_mps_driver_allocated_mib'], rows),
         ('comparison.csv', ['quick_test', 'complete', 'n_seeds', 'published_mean', 'published_std', 'actual_mean', 'actual_std_ddof0', 'actual_std_ddof1', 'mean_gap', 'absolute_mean_gap'], [{
             'quick_test': config['quick_test'], 'complete': finished, 'n_seeds': len(rows),
             'published_mean': PAPER_MEAN, 'published_std': PAPER_STD,
@@ -254,9 +263,16 @@ def write_outputs(output, rows, config, environment, compatibility, main_info, e
 def run(args):
     provenance = validate_sources(ROOT)
     device = torch.device('cuda' if args.device == 'auto' and torch.cuda.is_available()
+                          else 'mps' if args.device == 'auto' and torch.backends.mps.is_available()
                           else 'cpu' if args.device == 'auto' else args.device)
     if device.type == 'cuda' and not torch.cuda.is_available():
         raise RuntimeError('Запрошена GPU, но CUDA недоступна')
+    if device.type == 'mps' and not torch.backends.mps.is_available():
+        raise RuntimeError('Запрошена MPS, но она недоступна')
+    if device.type == 'mps':
+        print('MPS: работа BF16 и возможный CPU fallback зависят от окружения; '
+              'время нельзя считать измерением только GPU. Память MPS записывается '
+              'в конце измерения, а не как пиковое значение.', flush=True)
     torch.set_num_threads(args.threads)
     probe_log = io.StringIO()
     with contextlib.redirect_stdout(probe_log):
@@ -273,12 +289,13 @@ def run(args):
         'python': platform.python_version(), 'platform': platform.platform(),
         'torch': torch.__version__, 'numpy': np.__version__, 'sklearn': sklearn.__version__,
         'device': str(device), 'cuda_runtime': torch.version.cuda, 'driver': driver,
-        'gpu': torch.cuda.get_device_name(device) if device.type == 'cuda' else None,
+        'gpu': torch.cuda.get_device_name(device) if device.type == 'cuda' else 'Apple MPS' if device.type == 'mps' else None,
         'capability': list(torch.cuda.get_device_capability(device)) if device.type == 'cuda' else None,
         'native_bf16': torch.cuda.is_bf16_supported(including_emulation=False) if device.type == 'cuda' else None,
+        'mps_cpu_fallback_enabled': os.environ.get('PYTORCH_ENABLE_MPS_FALLBACK') == '1' if device.type == 'mps' else None,
     }
     config = {
-        'quick_test': args.quick_test, 'main_seed': 0, 'evaluation_seeds': [1, 2] if args.quick_test else list(range(1, 4)),
+        'quick_test': args.quick_test, 'main_seed': args.main_seed, 'evaluation_seeds': [1, 2] if args.quick_test else list(range(1, args.evaluation_seeds + 1)),
         'n_models': 4 if args.quick_test else args.n_models, 'max_epochs': 1 if args.quick_test else None,
         'threads': args.threads, 'preprocessing_seed': 0, 'batch_size': 256,
         'width': 384, 'max_depth': 3, 'max_ensemble_size': 32, 'eval_batch_size': 512,
@@ -325,10 +342,10 @@ def run(args):
                     print('Основной запуск уже завершен; загружены выбранные конфигурации.', flush=True)
                 else:
                     print('Основное обучение.', flush=True)
-                    initial_hp = sample_hyperparameters(config['n_models'], 0)
+                    initial_hp = sample_hyperparameters(config['n_models'], config['main_seed'])
                     save_json(output / 'initial_hyperparameters.json', initial_hp)
                     start = begin_measurement(device)
-                    main = train_pack(datasets, initial_hp, seed=0, device=device, max_epochs=config['max_epochs'])
+                    main = train_pack(datasets, initial_hp, seed=config['main_seed'], device=device, max_epochs=config['max_epochs'])
                     ids = main.load_ensemble_member_ids('greedy')
                     selected = {'hyperparameters': main.load_per_model_hyperparameters(ids.tolist()),
                                 'common_model': main.load_common_model_kwargs(), 'member_ids': ids.tolist(),
@@ -376,7 +393,8 @@ def run(args):
                         print(f'Значение генератора {seed}: сохраненный результат проверен, обучение пропущено.', flush=True)
                     rows.append(row)
                     write_outputs(output, rows, config, environment, compatibility, main_info, time.perf_counter() - started)
-                save_json(ROOT / 'results/latest.json', {'run_dir': str(output), 'quick_test': args.quick_test})
+                pointer = args.result_pointer or ROOT / 'results/latest.json'
+                save_json(pointer, {'run_dir': str(output), 'quick_test': args.quick_test})
                 print('Расчет завершен. Сводка, сравнение и отчет сохранены.', flush=True)
             except Exception as error:
                 write_outputs(output, rows, config, environment, compatibility, main_info, time.perf_counter() - started)
@@ -389,7 +407,13 @@ def run(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--quick-test', action='store_true', help='Короткая проверка, не результат статьи')
-    parser.add_argument('--device', choices=['auto', 'cpu', 'cuda'], default='auto')
+    parser.add_argument('--device', choices=['auto', 'cpu', 'cuda', 'mps'], default='auto')
     parser.add_argument('--threads', type=int, default=4)
     parser.add_argument('--n-models', type=int, choices=[16, 32, 64], default=16)
-    run(parser.parse_args())
+    parser.add_argument('--main-seed', type=int, default=0, help='Seed for sampling and the initial ensemble selection')
+    parser.add_argument('--evaluation-seeds', type=int, default=3, help='Number of retraining seeds after selection')
+    parser.add_argument('--result-pointer', type=Path, help='Private path for the completed run pointer')
+    args = parser.parse_args()
+    if args.main_seed < 0 or args.evaluation_seeds < 1:
+        parser.error('main-seed must be nonnegative and evaluation-seeds must be positive')
+    run(args)

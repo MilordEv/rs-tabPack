@@ -19,6 +19,7 @@ REFERENCE = ROOT / 'vendor' / 'tabpack' / 'src'
 sys.path.insert(0, str(ROOT / 'src'))
 
 from tabpack_own import PackedMLP, PackedMuonAdamW
+from own_training import greedy_ensemble
 
 
 class ReferenceParityTests(unittest.TestCase):
@@ -61,8 +62,14 @@ class ReferenceParityTests(unittest.TestCase):
                        ('head.bias', own.head.bias, reference.output.bias)])
         return result
 
-    def compare(self, dtype):
-        depths, widths, dimensions = [1, 3, 2], [8, 12, 16], [8, 12, 16]
+    def compare(self, dtype, representative=False):
+        depths, widths, dimensions = (
+            ([1, 3, 2], [64, 128, 384], [8, 16, 32]) if representative
+            else ([1, 3, 2], [8, 12, 16], [8, 12, 16])
+        )
+        features = 8 if representative else 4
+        bounds = {'n_blocks': 3, 'width': 384, 'd_embedding': 32} if representative else {
+            'n_blocks': 4, 'width': 20, 'd_embedding': 20}
         adam_lrs, muon_lrs, decays = [0.001, 0.003, 0.0007], [0.01, 0.02, 0.004], [0.02, 0.1, 0.007]
         hps = [
             {'model': {'n_blocks': depth, 'dropout': 0.0,
@@ -72,14 +79,13 @@ class ReferenceParityTests(unittest.TestCase):
         ]
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(9)
-            own = PackedMLP(hps, n_features=4, width=widths,
-                            shape_bounds={'n_blocks': 4, 'width': 20, 'd_embedding': 20}).eval()
+            own = PackedMLP(hps, n_features=features, width=widths, shape_bounds=bounds).eval()
             reference = self.reference_nn.TabPack(
-                n_numerical_features=4, categorical_cardinalities=[], d_out=1,
+                n_numerical_features=features, categorical_cardinalities=[], d_out=1,
                 n_blocks=depths, d_block=widths, dropout=[0.0] * 3,
-                max_n_blocks=4, max_d_block=20,
+                max_n_blocks=bounds['n_blocks'], max_d_block=bounds['width'],
                 numerical_embeddings={'type': self.reference_nn.CosineEmbeddingsPack,
-                                      'd_embedding': dimensions, 'max_d_embedding': 20,
+                                      'd_embedding': dimensions, 'max_d_embedding': bounds['d_embedding'],
                                       'init_scale': [0.1] * 3}, pack_size=3,
             ).eval()
             with torch.no_grad():
@@ -88,7 +94,7 @@ class ReferenceParityTests(unittest.TestCase):
                 own.embeddings.affine_bias.normal_()
                 for _, ours, theirs in self.parameter_pairs(own, reference):
                     theirs.copy_(ours)
-            inputs = torch.randn(7, 4)
+            inputs = torch.randn(7, features)
             targets = torch.randn(3, 7, 1)
             actual, expected = own(inputs), reference(inputs, None)
             torch.testing.assert_close(actual, expected, rtol=1e-6, atol=1e-6)
@@ -119,18 +125,20 @@ class ReferenceParityTests(unittest.TestCase):
                     for name, ours, theirs in self.parameter_pairs(own, reference):
                         self.assertIsNotNone(ours.grad, name)
                         self.assertIsNotNone(theirs.grad, name)
-                        torch.testing.assert_close(ours.grad, theirs.grad, rtol=1e-5, atol=1e-6)
+                        if not representative:
+                            torch.testing.assert_close(ours.grad, theirs.grad, rtol=1e-5, atol=1e-6)
                         differences.append((ours.grad - theirs.grad).abs().max().item())
                     gradient_differences.append(max(differences))
                     optimizer.step()
                     reference_optimizer.step()
                     differences = []
                     for _, ours, theirs in self.parameter_pairs(own, reference):
-                        torch.testing.assert_close(ours, theirs, rtol=1e-5, atol=2e-6)
+                        if not representative:
+                            torch.testing.assert_close(ours, theirs, rtol=1e-5, atol=2e-6)
                         differences.append((ours - theirs).abs().max().item())
                     parameter_differences.append(max(differences))
-            self.measurements[dtype] = {
-                'status': 'passed', 'device': 'cpu', 'torch': torch.__version__,
+            self.measurements[f'{dtype}_representative' if representative else dtype] = {
+                'status': 'measured_unverified' if representative else 'passed', 'device': 'cpu', 'torch': torch.__version__,
                 'initial_max_forward_difference': forward_difference,
                 'max_gradient_difference_by_step': gradient_differences,
                 'max_parameter_difference_by_step': parameter_differences,
@@ -144,6 +152,51 @@ class ReferenceParityTests(unittest.TestCase):
 
     def test_three_float32_muon_adamw_steps_match_reference(self):
         self.compare('float32')
+
+    @unittest.expectedFailure
+    def test_three_bfloat16_steps_with_california_sized_dimensions(self):
+        """Known unresolved numerical divergence at realistic model dimensions."""
+        self.compare('bfloat16', representative=True)
+        differences = self.measurements['bfloat16_representative']['max_parameter_difference_by_step']
+        self.assertLessEqual(max(differences), 2e-6)
+
+    def test_greedy_selection_matches_reference_on_fixed_candidate_pools(self):
+        """The online trainer's selection primitive must use the same candidates."""
+        import tabpackage.ensemble
+        generator = torch.Generator().manual_seed(2026)
+        for count, objects, max_size in [(2, 7, 2), (8, 15, 3), (12, 23, 12)]:
+            for _ in range(10):
+                predictions = torch.randn(count, objects, 1, generator=generator)
+                target = torch.randn(objects, 1, generator=generator)
+                ours, our_rmse = greedy_ensemble(predictions, target, max_size=max_size)
+                reference, _ = tabpackage.ensemble.greedy_ensemble(
+                    predictions,
+                    score_fn=lambda x: -(x - target).square().flatten(1).mean(1).sqrt(),
+                    max_ensemble_size=max_size,
+                    with_replacement=False,
+                )
+                # Reference returns selected IDs in input order, while ours
+                # returns greedy selection order; only membership affects mean.
+                self.assertEqual(sorted(ours), reference.tolist())
+                expected_rmse = (predictions[reference].mean(0) - target).square().mean().sqrt()
+                torch.testing.assert_close(torch.tensor(our_rmse), expected_rmse, rtol=1e-6, atol=1e-7)
+
+    def test_greedy_exact_tie_breaking_is_known_to_differ(self):
+        """Document a real distinction without claiming full training parity."""
+        import tabpackage.ensemble
+        predictions = torch.tensor([[[1.0], [2.0]], [[0.0], [-3.0]],
+                                    [[-2.0], [-1.0]], [[-2.0], [3.0]]])
+        target = torch.zeros(2, 1)
+        ours, _ = greedy_ensemble(predictions, target, max_size=2)
+        reference, _ = tabpackage.ensemble.greedy_ensemble(
+            predictions, score_fn=lambda x: -(x - target).square().flatten(1).mean(1).sqrt(),
+            max_ensemble_size=2, with_replacement=False)
+        self.assertEqual(ours, [0, 1])
+        self.assertEqual(reference.tolist(), [0, 2])
+        ours_prediction = predictions[ours].mean(0)
+        reference_prediction = predictions[reference].mean(0)
+        torch.testing.assert_close(ours_prediction.square().mean(), reference_prediction.square().mean())
+        self.assertFalse(torch.equal(ours_prediction, reference_prediction))
 
 
 if __name__ == '__main__':
