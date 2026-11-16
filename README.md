@@ -2,6 +2,22 @@
 
 Research Seminar project by Alexander Mandrov and Ivan Tsarikov. We study how reducing the number of base MLPs in **TabPack†** affects predictive performance, training time and GPU memory. The starting claim is the average trend in [Figure 8 of Gorishniy et al., ICML 2026](https://proceedings.mlr.press/v306/gorishniy26a.html). This is a **Tier 3** reduced-scale study, not a reproduction of the complete 17-dataset benchmark.
 
+## Independent implementation and comparison
+
+Open [`notebooks/TabPack_comparison.ipynb`](notebooks/TabPack_comparison.ipynb) in Colab, select T4 and run all cells. The notebook compares our implementation with the authors' code. By default it uses 64 models and ten evaluation seeds; disable `PAPER_MODE` for 16 + 3. `RUN_ABLATIONS` adds activation, width and parameter-matched single-network experiments.
+
+A dedicated [Colab version](notebooks/TabPack_comparison_Colab.ipynb) is available beside it with the same experiment code.
+
+For the HSE cluster, execute the Python code from notebook sections 1 and 2 in a login-server terminal with Python 3.11–3.13, then run the notebook from the same directory in a Slurm GPU allocation. The prepared environment, source and data are reused without internet access. The same experiment is also available through `scripts/run_comparison.py --paper --device cuda`. Both implementations must be measured on the same GPU; timings from different GPUs are not directly comparable.
+
+- `src/tabpack_own.py` — our model and optimizer.
+- `src/own_training.py` — our training and ensemble selection.
+- `scripts/run_comparison.py` — common quality and speed comparison.
+- `scripts/build_comparison_notebook.py` — rebuild the standalone notebook after changing the source.
+- `tests/` — correctness checks, including numerical comparison with the reference.
+
+Run tests with `python -m unittest discover -s tests -v`. Rebuild the notebook with `python scripts/build_comparison_notebook.py`. Generated comparison runs are ignored by Git; keep research results deliberately when preparing the report. The historical results below use the authors' implementation. Full GPU quality and speed parity of our implementation has not yet been established.
+
 ## Current status
 
 | Dataset | Base models | Test metric, mean ± population SD | Evidence |
@@ -28,7 +44,7 @@ This command checks the saved per-seed values against the California summaries a
 
 Open [`notebooks/TabPack_Tier3.ipynb`](notebooks/TabPack_Tier3.ipynb) in Google Colab, choose a GPU runtime and run cells in order. `QUICK_TEST = True` runs a small pipeline check. Set it to `False` for the 16- and 32-model experiments; add 64 only if resources permit. Download the generated results archive before the session ends. Times and results can vary by runtime and GPU.
 
-The notebook downloads the upstream source pinned by commit and Git blob hash, and the California split files pinned by revision and SHA-256. The code is not a from-scratch reimplementation. It uses a separate virtual environment and installs the direct versions in `requirements.txt`; the historical run used Python 3.13.16 and PyTorch 2.7.1+cu126. Transitive dependencies are not fully locked, so exact environment reconstruction is still open. See the saved `config.json` files for hardware, package versions, seeds and settings.
+The notebook downloads the upstream source pinned by commit and Git blob hash, and the California split files pinned by revision and SHA-256. That historical notebook uses the authors' implementation. It uses a separate virtual environment and installs the direct versions in `requirements.txt`; the historical run used Python 3.13.16 and PyTorch 2.7.1+cu126. Transitive dependencies are not fully locked, so exact environment reconstruction is still open. See the saved `config.json` files for hardware, package versions, seeds and settings.
 
 The notebook contains a self-contained copy of the experiment code. The identical extracted code is also available under `src/` and `scripts/`, with checksums matching the saved California run. For a manual setup in a compatible Python 3.11–3.13 environment:
 
@@ -43,7 +59,7 @@ For a full GPU run, replace the last command with `python scripts/run_colab_repr
 
 ## Files and disclosure
 
-- `src/`, `scripts/`: our experiment wrapper and helper scripts; exact upstream manifest is `vendor/SOURCE.json`.
+- `src/tabpack_own.py`, `src/own_training.py`: independent model, optimizer and trainer. Other `src/` and `scripts/` files prepare and compare experiments; exact upstream manifest is `vendor/SOURCE.json`.
 - `data/california/SOURCE.json`: data provenance and file checksums; data are downloaded separately.
 - `results/`: recorded artifacts and the Higgs summary, with limitations above.
 - [`presentation/TabPack_checkpoint_en.pdf`](presentation/TabPack_checkpoint_en.pdf): a snapshot of the current English slides. The editable Spaces presentation is retained in the original task; this PDF consists of slide images.

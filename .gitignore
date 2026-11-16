@@ -9,3 +9,6 @@ data/california/*
 results/latest.json
 results/full-*/
 results/quick-*/
+
+/results/comparison/
+/results/validation/
