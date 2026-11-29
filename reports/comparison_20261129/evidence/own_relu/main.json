@@ -1,0 +1,29 @@
+{
+  "train_seconds": 97.17366126700017,
+  "peak_gpu_allocated_mib": 185.96826171875,
+  "peak_gpu_reserved_mib": 262.0,
+  "parameter_count": 3667600,
+  "final_parameter_count": 2192136,
+  "selected_indices": [
+    1,
+    5,
+    1,
+    9,
+    3,
+    1,
+    1,
+    14
+  ],
+  "member_steps": [
+    572,
+    2392,
+    1300,
+    1144,
+    988,
+    520,
+    988,
+    1560
+  ],
+  "train_steps": 4108,
+  "n_epochs": 79
+}

@@ -1,0 +1,166 @@
+{
+  "status": "complete",
+  "quick": false,
+  "paper_scale": false,
+  "config": {
+    "artifact_schema": 2,
+    "main_seed": 0,
+    "preprocessing_seed": 0,
+    "seed_interpretation": "same nominal labels; implementation RNG mapping, initial weights and batch permutations differ",
+    "method_order": "upstream then own; descriptive timing, not a randomized benchmark",
+    "quick": false,
+    "paper": false,
+    "suite": "reproduction",
+    "expected_methods": [
+      "upstream",
+      "own_relu"
+    ],
+    "n_models": 16,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "max_epochs": null,
+    "quality_margin": 0.005,
+    "speed_ratio_limit": 1.1,
+    "environment": {
+      "python": "3.13.16",
+      "torch": "2.7.1+cu126",
+      "numpy": "2.2.6",
+      "sklearn": "1.6.1",
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "cuda": "12.6",
+      "threads": 4
+    },
+    "sources": {
+      "code_commit": "efc02e2b4d123bc9b4c54268fb758664de844138",
+      "data_revision": "c2d6629df1192e714e2b35ac4c6df925d938adb0"
+    },
+    "muon": {
+      "effective_dtype": "bfloat16",
+      "adapted": false,
+      "probe": "original_bf16_passed",
+      "shapes": [
+        [
+          2,
+          384,
+          384
+        ],
+        [
+          2,
+          384,
+          256
+        ],
+        [
+          2,
+          256,
+          384
+        ]
+      ]
+    },
+    "source_hashes": {
+      "src/tabpack_own.py": "184b0c00d5a9c2e4e054c20809d89eafc9c22601726c6ef16be02494298e7847",
+      "src/own_training.py": "9233b7396a003a2a7d572eb6f11ac2eca2027238a7330abd89fcb6e6dd8f03f1",
+      "src/seminar_tabpack.py": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b",
+      "scripts/run_colab_reproduction.py": "8f67a327d7c3994330b26400ce94b46e105f9f901fc0276069050e37c17d9a1a",
+      "scripts/run_comparison.py": "ae8386c71a4ec0109ccbe539f6b1b9faaf76d3db984e5b4f016aec3874991e80"
+    },
+    "timing_boundary": "train/val device transfer, training and selected predictor materialization; excludes preprocessing and artifact I/O",
+    "inference_boundary": "warmed-up batch, median synchronized wall time; selected ensembles may differ in size"
+  },
+  "methods": [
+    {
+      "method": "upstream",
+      "n_seeds": 3,
+      "mean_rmse": 0.4200487669984671,
+      "std_rmse": 0.0005120791863222615,
+      "paper_mean": 0.4176,
+      "paper_std": 0.0028,
+      "mean_gap_vs_paper": 0.002448766998467078,
+      "main_train_seconds": 81.37349704200005,
+      "main_peak_gpu_allocated_mib": 179.5068359375,
+      "main_peak_gpu_reserved_mib": 238.0,
+      "evaluation_max_peak_gpu_allocated_mib": 116.80126953125,
+      "main_ensemble_members": 10,
+      "evaluation_ensemble_members": [
+        11,
+        13,
+        8
+      ],
+      "evaluation_train_seconds": 124.75468894699998,
+      "total_train_seconds": 206.12818598900003,
+      "parameter_count": 3667600,
+      "mean_final_parameter_count": 2523701.3333333335,
+      "median_inference_batch_seconds": 0.0021193319998928928,
+      "single_target_parameter_count": null,
+      "single_parameter_relative_gap": null,
+      "width": "384",
+      "activation": "relu"
+    },
+    {
+      "method": "own_relu",
+      "n_seeds": 3,
+      "mean_rmse": 0.42224617344455057,
+      "std_rmse": 0.000485697782297195,
+      "paper_mean": 0.4176,
+      "paper_std": 0.0028,
+      "mean_gap_vs_paper": 0.004646173444550539,
+      "main_train_seconds": 97.17366126700017,
+      "main_peak_gpu_allocated_mib": 185.96826171875,
+      "main_peak_gpu_reserved_mib": 262.0,
+      "evaluation_max_peak_gpu_allocated_mib": 101.5380859375,
+      "main_ensemble_members": 8,
+      "evaluation_ensemble_members": [
+        12,
+        13,
+        9
+      ],
+      "evaluation_train_seconds": 119.9702799119998,
+      "total_train_seconds": 217.14394117899997,
+      "parameter_count": 3667600,
+      "mean_final_parameter_count": 2899286.0,
+      "median_inference_batch_seconds": 0.0027265759997590067,
+      "single_target_parameter_count": null,
+      "single_parameter_relative_gap": null,
+      "width": "384",
+      "activation": "relu"
+    }
+  ],
+  "paired_comparison": {
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "quality_differences": [
+      0.001282627377706791,
+      0.0027766558759663718,
+      0.002532936084577442
+    ],
+    "evaluation_time_ratios": [
+      0.9049887885270584,
+      0.9837941869283217,
+      0.9982074773288706
+    ],
+    "mean_rmse_gap": 0.002197406446083535,
+    "total_training_time_ratio": 1.0534412852718151,
+    "quality_gap_bootstrap_ci95": [
+      0.001282627377706791,
+      0.0027766558759663718
+    ],
+    "evaluation_time_ratio_bootstrap_ci95": [
+      0.9049887885270586,
+      0.9982074773288706
+    ],
+    "quality_margin": 0.005,
+    "speed_ratio_limit": 1.1,
+    "within_configured_point_limits": true,
+    "statistical_equivalence_established": false,
+    "evidence_level": "exploratory_small_seed_count",
+    "bootstrap_interval_is_descriptive": true,
+    "interpretation": "Descriptive differences aligned by nominal seed labels; RNG streams and selected configurations differ. One initial selection per method; no statistical equivalence established."
+  },
+  "full_paper_result_reproduced": false
+}

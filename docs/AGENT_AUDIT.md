@@ -1,14 +1,154 @@
-# Agent audit (working draft)
+# Agent audit
 
-The project used Codex in an agent-assisted workflow: the agent prepared and revised the notebook, presentation, analysis and repository, while the team steered scope and requested checks. The original reproduction uses the authors' TabPack implementation at the revision in `vendor/SOURCE.json`. On 15 November, independent architecture/optimizer and training/ensemble modules were added in `src/tabpack_own.py` and `src/own_training.py`, together with a common comparison pipeline. These two modules do not import the authors' implementation. The authors' code was studied while implementing and is used as a separate reference in comparison runs and numerical tests; this is not a clean-room reimplementation.
+Updated 29 November 2026 to reflect the verified November 16 block and the
+completed same-GPU comparison. Its archive is preserved locally, SHA-256 and
+ZIP integrity checked, and all six saved predictors replayed successfully on
+CPU using archived source. The new archive has not been published to GitHub.
 
-Corrections identified during the project:
+## Scope of AI assistance and borrowed code
 
-- An earlier reading attributed California RMSE 0.4233 ± 0.0024 to TabPack†; that value belongs to MLP† HPE. The reported TabPack† reference is 0.4176 ± 0.0028 (paper Table 14).
-- The description of ensemble selection was corrected to distinguish candidates from current model states and retained states from the previous ensemble.
-- The original collaborator notebook did not preserve outputs supporting its claimed CPU runs. Those runs were not used as evidence.
+The project used Codex in an agent-assisted workflow: the agent prepared and
+revised experiment code, notebooks, analysis, documentation and presentation
+materials, while the team steered scope and requested checks. The presentation
+is outside the current November 29 update scope. The original reproduction
+uses the authors' TabPack implementation pinned in `vendor/SOURCE.json` to
+commit `efc02e2b4d123bc9b4c54268fb758664de844138`.
 
-Not yet independently verified: exact agreement with the authors' preprocessing, the preserved Higgs classification code and predictions, and the comparability of runtime measurement boundaries. The saved Higgs data are a transcription of a Colab summary, not raw prediction artifacts. This audit is a draft and should be expanded with the pair's own manual checks and any remaining agent errors before final submission.
+The project's own architecture/optimizer and training/ensemble modules are
+`src/tabpack_own.py` and `src/own_training.py`. They do not import the authors'
+implementation. The author code was studied during implementation and is used
+as the reference in comparison runs and numerical tests. This is **not a
+clean-room reimplementation** and the project remains Tier 3.
+
+Git identifies authors of committed packages, not personal hours or unaided
+human contributions. Recent agent-assisted work must not automatically be
+assigned to either participant. `agent_logs/` contains a text-only conversation
+export, not a complete tool trace; the team still needs to finalize its human
+contribution and AI-use statement.
+
+## Verified experimental evidence
+
+- **California T4:** seven configurations — selection seeds 10 and 20 at
+  16/32/64 candidates, plus selection seed 0 at 64. All 21 recorded test RMSEs
+  were recomputed from predictions, and seven selection hashes and seven
+  summaries checked. This is two complete paired selection series, not three.
+- **Higgs T4:** a fresh 16/32/64 series with one selection seed per size and
+  three conditional retrainings. Independent local checks passed for 15
+  completion manifests, nine saved prediction accuracies and three summaries.
+  This evidence is separate from the older transcribed Higgs checkpoint result.
+- **Architecture pilot:** California, two initial candidates, three independent
+  paired seeds, own implementation on Apple MPS. It covers ReLU/GELU/SiLU,
+  widths 256/384/512 and a parameter-matched single network. The block review
+  checked 21 prediction files representing 18 unique variant/seed results and
+  27 cell manifests. These experiments are completed at N=2, but do not establish
+  behavior at N=16/32/64.
+- Four preservation ZIPs are available in the private repository's
+  [November 16 release](https://github.com/MilordEv/rs-tabPack/releases/tag/experiment-block-2026-11-16).
+  Their byte sizes and server SHA-256 digests matched local files at publication.
+  Download instructions and checksums are in `results/archives/README.md`.
+
+See `docs/CALIFORNIA_RESULTS.md`, `docs/HIGGS_RESULTS.md`,
+`docs/ARCHITECTURE_RESULTS.md` and `reports/block_review_20261116/analysis.json`.
+These checks support the recorded metrics; they are not a claim that every
+historical training run can be reconstructed exactly.
+
+## Implementation checks and unresolved differences
+
+The recorded November 16 test run executed **18 tests: 17 passed and one was
+an expected failure**. The final November 29 local suite expanded to 26 tests:
+**25 passed and one expected failure**. The clean Colab source snapshot ran
+25 tests: **24 passed and one expected failure**; it did not contain the later
+execution-lock test. These are distinct source snapshots and test counts. The checks cover packed/exported prediction agreement,
+gradient and input independence, stopped-model freezing, checkpoint selection,
+parameter counts and numerical comparisons against the pinned reference.
+
+- Small CPU FP32 and BF16 forward/update tests passed at copied weights.
+- Greedy selection agreed on 30 fixed random continuous candidate pools.
+  Exact score ties are known to resolve differently: a documented example
+  selects `[0, 1]` in our implementation and `[0, 2]` in the reference.
+  Equal validation scores can still yield different predictions and later
+  selection trajectories. Whether ties affected completed runs is unknown.
+- At realistic California dimensions, the CPU BF16 comparison differs by up
+  to approximately `8.85e-6` after three optimizer steps, exceeding the strict
+  `2e-6` test tolerance. This is the expected failure. A follow-up probe with
+  identical supplied gradients reduced the difference to about `1.49e-8`;
+  this does not establish complete training equivalence or the effect on scores.
+- The November 16 block did not contain a full same-GPU comparison. On
+  November 29, eight training stages on T4 and verification of six prediction
+  files completed. Mean RMSE was 0.420049 for the author implementation and
+  0.422246 for ours; total training-time ratio was 1.05344. The operational
+  point checks pass, but statistical/numerical equivalence is not established.
+  The downloaded archive is now preserved and independently verified locally,
+  including CPU inference replay; see `COMPARISON_RESULTS.md`.
+
+## Corrections and reproducibility limits
+
+- An earlier reading attributed California RMSE 0.4233 ± 0.0024 to TabPack†;
+  that value belongs to MLP† HPE. The TabPack† reference is 0.4176 ± 0.0028
+  in paper Table 14. Different preprocessing, seed counts and hardware limit
+  direct comparison with the authors' numbers.
+- Ensemble selection considers current model states and retained states from
+  the previous ensemble. A selected ensemble can contain several checkpoints
+  from the same base model; its size can exceed the initial candidate count.
+- The original collaborator notebook lacked outputs supporting its claimed
+  CPU runs. Those claims were not treated as experimental evidence.
+- The older Higgs summary is a transcription without recovered historical
+  predictions or weights. It must not be confused with the separately preserved
+  and locally verified November 16 T4 series.
+- Three Higgs log-loss recomputations differ by at most `5.96e-8`. The runner
+  now uses absolute tolerance `1e-7` for float32 probabilities, while retaining
+  `1e-12` for float64. Historical metrics were not changed; the precise cause
+  of the discrepancy was not established.
+- The November 16 California T4 scale archive lacks predictor weights, completion manifests and the exact
+  historical `run_multiseed.py` source. A current replacement runner is not
+  the missing historical source. Prediction checks do not recover those files.
+- Exact agreement with the authors' original preprocessing is not established.
+  Direct dependencies are pinned, but a complete transitive lock is not yet
+  part of the repository.
+- MPS CPU fallback prevents treating its times as GPU-only measurements;
+  available MPS memory snapshots are not peak memory. MPS and T4 times must
+  not be compared directly. A parameter-matched single network is not matched
+  for tuning budget, wall time, physical padding or memory.
+- Repeated inspection of the same test set makes the architecture study
+  exploratory. Conditional retraining SD is not uncertainty across independent
+  ensemble selections, and three paired seeds do not establish equivalence.
+
+The earlier proposed 44% experimental remainder and 45–70 person-hour estimate
+were withdrawn because they counted an unagreed N=16 architecture expansion as
+unfinished work. The uncommitted contribution-plan draft is not an agreed
+assignment or a measurement of individual effort.
 
 
-New checks on 15 November: packed and exported model agreement, gradient/input independence, checkpoint selection, early-stopped candidates, optimizer freezing, parameter counts and numerical agreement with the reference at identical weights. All thirteen tests passed. A bounded CPU run exercised both implementations and all predefined architectural variants. These are correctness and pipeline checks; they do not establish full-data GPU quality or speed parity.
+## November 29 execution incident
+
+The Colab UI started duplicate drivers during the initial comparison attempt.
+Both were stopped, and the affected measurements were moved to
+`interrupted_duplicate_attempt` and excluded from the comparison. Before the
+clean rerun at approximately 16:44 UTC, `nvidia-smi` showed no GPU processes.
+The current runner now uses an `fcntl` execution lock to reject another driver
+in the same checkout. This guards that specific duplicate-process failure;
+it does not establish that unrelated workloads cannot use the GPU. Only the
+clean rerun contributes to the measured result table. It passed GPU verification.
+The user subsequently downloaded the archive; local SHA-256/ZIP verification
+and CPU replay then passed. The earlier UI-observation report is retained with
+a superseded notice rather than presented as the final artifact-based report.
+
+
+The comparison's saved timing-boundary shorthand says "excludes artifact I/O".
+Progress printing and `Tee.flush` occur inside the measured interval, so the
+accurate interpretation is: excludes preprocessing and post-training
+result/model serialization; includes per-epoch progress logging. Historical
+run configuration bytes are retained unchanged, and the result documentation
+clarifies this boundary rather than rewriting provenance.
+
+
+The locally preserved November 29 archive is
+`results/archives/tabpack-comparison-20261129-verified.zip` (110,826,215 bytes;
+SHA-256 `085ab8eab33f7048a7f3cf310584dd22f9dfc7bb130d4a5a903676b38f9497c0`).
+All 233 ZIP entries passed CRC checking. Local verification checked 10
+completion manifests, 21 source files, 8 data files and all 6 prediction files.
+Saved-array RMSEs matched; CPU replay differed from GPU predictions by at most
+`9.5367431640625e-7` (tolerance `1e-5`), with maximum absolute RMSE change
+`3.517670710273535e-9`. GPU replay had zero maximum difference. These are
+inference checks of preserved weights, not a new full training replication.
+No claim of GitHub publication is made for the November 29 archive.

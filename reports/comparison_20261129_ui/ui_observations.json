@@ -1,0 +1,72 @@
+{
+  "provenance": "Values read by the orchestrator from the Colab UI on 2026-11-29; not parsed from a locally verified archive.",
+  "local_archive_verified": false,
+  "dataset": "California Housing",
+  "n_models": 16,
+  "test_rows": 4128,
+  "initial_logical_parameters_each": 3667600,
+  "methods": {
+    "upstream": {
+      "label": "Авторская",
+      "rmse": [
+        0.4204533653038441,
+        0.41932631133273535,
+        0.42036662435882166
+      ],
+      "main_seconds": 81.373497,
+      "retraining_seconds": 124.754689,
+      "main_allocated_mib": 179.506836,
+      "main_reserved_mib": 238,
+      "latency_batch_seconds": 0.002119332,
+      "main_members": 10,
+      "evaluation_members": [
+        11,
+        13,
+        8
+      ],
+      "mean_final_logical_parameters": 2523701.3333333,
+      "mean_rmse": 0.42004876699846705,
+      "population_sd_rmse": 0.0005120791863222615,
+      "total_seconds": 206.128186
+    },
+    "own_relu": {
+      "label": "Наша",
+      "rmse": [
+        0.4217359926815509,
+        0.4221029672087017,
+        0.4228995604433991
+      ],
+      "main_seconds": 97.173661,
+      "retraining_seconds": 119.97028,
+      "main_allocated_mib": 185.968262,
+      "main_reserved_mib": 262,
+      "latency_batch_seconds": 0.002726576,
+      "main_members": 8,
+      "evaluation_members": [
+        12,
+        13,
+        9
+      ],
+      "mean_final_logical_parameters": 2899286,
+      "mean_rmse": 0.42224617344455057,
+      "population_sd_rmse": 0.00048569778229719506,
+      "total_seconds": 217.14394099999998
+    }
+  },
+  "observed_gpu_verification": {
+    "status_displayed": "passed",
+    "verified_at_utc": "2026-11-29T16:51:38.409541",
+    "prediction_files": 6,
+    "replay_max_abs_difference_each": 0.0,
+    "completion_markers": 10,
+    "source_files": 21,
+    "data_files": 8
+  },
+  "archive_metadata_displayed_in_colab": {
+    "filename": "tabpack-comparison-20261129-verified.zip",
+    "colab_path": "/content/tabpack-comparison-20261129-verified.zip",
+    "bytes": 110826215,
+    "sha256": "085ab8eab33f7048a7f3cf310584dd22f9dfc7bb130d4a5a903676b38f9497c0",
+    "locally_recomputed": false
+  }
+}

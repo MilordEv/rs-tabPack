@@ -7,8 +7,11 @@
   and weights have not been recovered.
 - The six historical California RMSE values were recomputed from the saved
   predictions and matched their recorded values.
-- The 13 existing model and optimizer tests passed on CPU. Small CPU and Apple
-  MPS smoke tests checked the new pipelines; smoke scores are not research results.
+- At the initial preparation stage, the 13 then-existing model and optimizer
+  tests passed on CPU. The later November 16 suite ran 18 tests: 17 passed
+  and one strict BF16 comparison was an expected failure, described below.
+  Small CPU and Apple MPS smoke tests checked the new pipelines; smoke scores
+  are not research results.
 - A complete California run with 16 initial models, one selection seed (0) and
   three conditional retraining seeds (1, 2, 3) obtained test RMSE
   **0.423031 ± 0.001175** (population SD). Its artifacts are in
@@ -31,6 +34,13 @@
   16 models **0.421252 ± 0.001445**, 32 models **0.416717 ± 0.000693**,
   and 64 models **0.415851 ± 0.001180**, each with three conditional
   retrainings. The transferred archive has a matching SHA-256; available prediction, selection-hash and summary checks pass.
+- The transferred archive also contains a complete selection-seed 20 series:
+  16 models **0.421233 ± 0.000577**, 32 models **0.420048 ± 0.002692**,
+  and 64 models **0.416543 ± 0.001401**, each with three conditional
+  retrainings. Thus it contains seven configurations and two complete paired
+  selection series, not three. Available predictions verify the metrics, but
+  predictor weights, completion manifests and the exact `run_multiseed.py`
+  source are absent.
 - A separate Higgs Small T4 series completed for 16/32/64 candidates. Colab
   verification and the exact displayed accuracy, timing and archive hash are
   recorded in `docs/HIGGS_RESULTS.md` and `docs/HIGGS_EXPERIMENT_LOG.md`;
@@ -121,3 +131,53 @@ Two limitations were found and have reproducible tests:
 Further outputs should be added here only after their saved predictions and
 summaries have been checked. The independent multi-selection and architecture
 studies are exploratory and should report paired selection-level results.
+
+
+## 29 November 2026: documentation reconciliation
+
+The README, agent audit and result documentation now distinguish the historical
+checkpoint results, the verified November 16 T4 series, and the N=2 architecture
+pilot. The four preservation archives were published in the private GitHub
+release `experiment-block-2026-11-16`; checksums and download instructions are
+tracked in `results/archives/`. Earlier claims that the new Higgs artifacts
+were not checked locally have been corrected. This documentation update did
+not run training or modify any historical metrics. The presentation is outside
+the scope of this update. New own-versus-author GPU results require a separate
+execution record after their artifacts are verified.
+
+
+## 29 November 2026: completed and locally verified same-GPU comparison
+
+The clean full run on Tesla T4 (PyTorch 2.7.1+cu126), started around 16:44 UTC,
+completed main selection plus three conditional retrainings for each of two
+implementations. Shared settings: California full splits, 16 candidates,
+preprocessing/HP seed 0, and nominal retraining labels 1–3. The initial
+duplicate-driver attempt was stopped and its measurements excluded.
+
+The GPU verifier checked six prediction files and replayed the saved
+predictors. Author RMSE was **0.420049 ± 0.000512**, own RMSE
+**0.422246 ± 0.000486** (population SD). The mean gap was +0.002197;
+total measured time was 206.13 s versus 217.14 s (ratio 1.05344). These satisfy
+the preconfigured operational point limits, not statistical equivalence.
+`docs/COMPARISON_RESULTS.md` records costs, ensemble sizes and limitations.
+
+The user downloaded `tabpack-comparison-20261129-verified.zip`; it is preserved
+locally at `results/archives/tabpack-comparison-20261129-verified.zip` and
+extracted under `results/comparison/imported-20261129/`. Local checks confirmed
+110,826,215 bytes, SHA-256
+`085ab8eab33f7048a7f3cf310584dd22f9dfc7bb130d4a5a903676b38f9497c0`
+matching Colab, and valid CRC for all 233 ZIP entries. No GitHub publication
+of this new archive is claimed.
+
+The local CPU verifier passed at 17:38:20.771328 UTC using archived source:
+10 completion manifests, 21 source files, 8 canonical data files and all six
+prediction files checked. RMSEs recomputed from saved arrays matched exactly.
+CPU inference replay differed by at most `9.5367431640625e-7` per prediction
+(tolerance `1e-5`), with maximum absolute RMSE delta `3.517670710273535e-9`.
+GPU replay had maximum difference 0. Neither check is a fresh full training
+replication.
+
+`reports/comparison_20261129/report.md` is the final local artifact-based
+report. The separately labelled UI-observation report in
+`reports/comparison_20261129_ui/` is retained with a superseded notice for
+historical provenance. The presentation was not changed.

@@ -8,11 +8,14 @@ import contextlib
 import copy
 import csv
 import gc
+import fcntl
 import hashlib
 import io
 import json
 import math
 import platform
+import shutil
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -41,6 +44,78 @@ def save_torch(path, value):
     temporary = path.with_suffix(path.suffix + '.tmp')
     torch.save(value, temporary)
     temporary.replace(path)
+
+
+
+
+@contextlib.contextmanager
+def comparison_lock(root=ROOT):
+    """Prevent concurrent runs from corrupting results or GPU measurements."""
+    directory = root / 'results/comparison'
+    directory.mkdir(parents=True, exist_ok=True)
+    with (directory / '.run.lock').open('a') as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise RuntimeError('Another comparison is running in this checkout') from error
+        try:
+            yield
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)
+
+
+def file_sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def mark_complete(directory, phase, filenames, fingerprint):
+    """Commit a phase only after all its artifacts have been saved."""
+    save_json(directory / f'{phase}-complete.json', {
+        'fingerprint': fingerprint,
+        'files': {name: file_sha256(directory / name) for name in filenames},
+    })
+
+
+def verify_complete(directory, phase, fingerprint):
+    marker = directory / f'{phase}-complete.json'
+    if not marker.exists():
+        return False
+    saved = json.loads(marker.read_text())
+    if saved['fingerprint'] != fingerprint:
+        raise ValueError(f'Foreign configuration: {marker}')
+    for name, expected in saved['files'].items():
+        path = directory / name
+        if not path.is_file() or file_sha256(path) != expected:
+            raise ValueError(f'Incomplete or altered artifact: {path}')
+    return True
+
+
+def save_predictor(path, trained):
+    # Only reload trusted project artifacts: full modules require pickle.
+    save_torch(path, {
+        'predictor': copy.deepcopy(trained['predictor']).cpu().eval(),
+        'hyperparameters': trained['selected_hyperparameters'],
+        'shape_bounds': trained['shape_bounds'],
+        'selected_indices': trained['selected_indices'],
+        'member_steps': trained['member_steps'],
+    })
+
+
+def preserve_sources(output, config):
+    """Keep exact executed sources, upstream provenance and installed versions."""
+    paths = list(config['source_hashes']) + ['vendor/SOURCE.json', 'data/california/SOURCE.json', 'requirements.txt']
+    upstream = json.loads((ROOT / 'vendor/SOURCE.json').read_text())
+    paths += ['vendor/tabpack/' + entry['path'] for entry in upstream['files']]
+    for name in paths:
+        target = output / 'source_snapshot' / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists():
+            shutil.copy2(ROOT / name, target)
+        if file_sha256(target) != file_sha256(ROOT / name):
+            raise ValueError(f'Source snapshot changed: {name}')
+    freeze = output / 'environment-pip-freeze.txt'
+    if not freeze.exists():
+        freeze.write_text(subprocess.check_output([sys.executable, '-m', 'pip', 'freeze'], text=True))
 
 
 def write_csv(path, rows):
@@ -188,7 +263,7 @@ def train_method(method, datasets, hps, *, device, seed, max_epochs, width, acti
     else:
         result = train_own(
             datasets, hps, seed=seed, device=device, width=width, activation=activation,
-            max_epochs=max_epochs, shape_bounds=bounds, single=single, muon_dtype=muon_dtype,
+            max_epochs=max_epochs, shape_bounds=bounds, single=single, muon_dtype=muon_dtype, reset_peak_memory=False,
         )
         result['predictor'].to(device)
     result['measurement'] = finish(device, start)
@@ -226,10 +301,10 @@ def summarize(output, summaries, rows, config):
             'statistical_equivalence_established': False,
             'evidence_level': 'smoke_only' if config['quick'] else 'exploratory_small_seed_count' if len(seeds) < 5 else 'conditional_comparison',
             'bootstrap_interval_is_descriptive': True,
-            'interpretation': 'Exploratory paired comparison conditional on one initial selection per method; a few seeds cannot establish equivalence.',
+            'interpretation': 'Descriptive differences aligned by nominal seed labels; RNG streams and selected configurations differ. One initial selection per method; no statistical equivalence established.',
         }
     complete = set(config['expected_methods']) == {row['method'] for row in summaries}
-    summary = {'status': 'passed' if complete else 'incomplete', 'quick': config['quick'], 'paper_scale': config['paper'],
+    summary = {'status': 'complete' if complete else 'incomplete', 'quick': config['quick'], 'paper_scale': config['paper'],
                'config': config, 'methods': summaries, 'paired_comparison': paired,
                'full_paper_result_reproduced': False}
     save_json(output / 'summary.json', summary)
@@ -271,6 +346,10 @@ def execute(args):
         expected_methods += ['own_gelu', 'own_silu', 'own_width_128', 'own_width_256',
                              'own_width_512', 'own_varied_widths', 'single_matched']
     config = {
+        'artifact_schema': 2,
+        'main_seed': 0, 'preprocessing_seed': 0,
+        'seed_interpretation': 'same nominal labels; implementation RNG mapping, initial weights and batch permutations differ',
+        'method_order': 'upstream then own; descriptive timing, not a randomized benchmark',
         'quick': args.quick, 'paper': args.paper and not args.quick, 'suite': args.suite,
         'expected_methods': expected_methods,
         'n_models': 4 if args.quick else 64 if args.paper else args.n_models,
@@ -279,8 +358,8 @@ def execute(args):
         'quality_margin': args.quality_margin, 'speed_ratio_limit': args.speed_ratio_limit,
         'environment': environment, 'sources': sources, 'muon': compatibility,
         'source_hashes': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in
-                          ['src/tabpack_own.py', 'src/own_training.py', 'src/seminar_tabpack.py', 'scripts/run_comparison.py']},
-        'timing_boundary': 'training plus selected predictor materialization, excluding preprocessing and file I/O',
+                          ['src/tabpack_own.py', 'src/own_training.py', 'src/seminar_tabpack.py', 'scripts/run_colab_reproduction.py', 'scripts/run_comparison.py']},
+        'timing_boundary': 'train/val device transfer, training and selected predictor materialization; excludes preprocessing and artifact I/O',
         'inference_boundary': 'warmed-up batch, median synchronized wall time; selected ensembles may differ in size',
     }
     fingerprint = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
@@ -290,6 +369,7 @@ def execute(args):
     if existing.exists() and json.loads(existing.read_text()) != config:
         raise ValueError('Каталог результатов уже принадлежит другому эксперименту')
     save_json(existing, config)
+    preserve_sources(output, config)
     with (output / 'run.log').open('a') as log, contextlib.redirect_stdout(Tee(sys.stdout, log)):
         raw = load_raw(ROOT, include_test=True)
         if args.quick:
@@ -298,6 +378,11 @@ def execute(args):
                 raw[split] = {key: value[indices] for key, value in raw[split].items()}
         datasets, preprocessing = preprocess(raw, seed=0)
         hps = sample_hyperparameters(config['n_models'], 0)
+        if not verify_complete(output, 'inputs', fingerprint):
+            save_torch(output / 'preprocessing.pt', preprocessing)
+            save_json(output / 'initial_hyperparameters.json', hps)
+            save_json(output / 'data_shapes.json', {split: {key: list(value.shape) for key, value in values.items()} for split, values in datasets.items()})
+            mark_complete(output, 'inputs', ['preprocessing.pt', 'initial_hyperparameters.json', 'data_shapes.json'], fingerprint)
         variants = [
             {'name': 'upstream', 'engine': 'upstream', 'width': 384, 'activation': 'relu'},
             {'name': 'own_relu', 'engine': 'own', 'width': 384, 'activation': 'relu'},
@@ -327,7 +412,7 @@ def execute(args):
             directory = output / name
             directory.mkdir(exist_ok=True)
             state_path, main_path = directory / 'selection.pt', directory / 'main.json'
-            if state_path.exists() and main_path.exists():
+            if verify_complete(directory, 'main', fingerprint):
                 state = torch.load(state_path, map_location='cpu', weights_only=False)
                 main = json.loads(main_path.read_text())
                 print(f'{name}: основной запуск уже сохранён.', flush=True)
@@ -344,6 +429,8 @@ def execute(args):
                 save_json(directory / 'main_ensemble_history.json', trained['history'])
                 save_json(directory / 'main_model_history.json', trained.get('model_history', []))
                 save_json(main_path, main)
+                save_predictor(directory / 'main-predictor.pt', trained)
+                mark_complete(directory, 'main', ['selection.pt', 'main.json', 'main-predictor.pt', 'main_ensemble_history.json', 'main_model_history.json'], fingerprint)
                 del trained
                 gc.collect()
             method_rows = []
@@ -351,7 +438,7 @@ def execute(args):
             for seed in config['seeds']:
                 row_path = directory / f'seed-{seed}.json'
                 prediction_path = directory / f'seed-{seed}-predictions.npz'
-                if row_path.exists() and prediction_path.exists():
+                if verify_complete(directory, f'seed-{seed}', fingerprint):
                     row = json.loads(row_path.read_text())
                     with np.load(prediction_path, allow_pickle=False) as saved:
                         np.testing.assert_array_equal(saved['y_true'], y_true)
@@ -368,11 +455,15 @@ def execute(args):
                     prediction = prediction * preprocessing['y_std'] + preprocessing['y_mean']
                     row = {'method': name, 'seed': seed, 'test_rmse': rmse(y_true, prediction),
                            **trained['measurement'], 'train_steps': int(trained['train_steps']),
+                           'n_epochs': int(trained['n_epochs']), 'ensemble_members': len(trained['selected_indices']),
+                           'selected_indices': trained['selected_indices'], 'member_steps': trained['member_steps'],
                            'final_parameter_count': int(trained['final_parameter_count']),
                            **inference_time(predictor, datasets['test']['x_num'], device, upstream, 5 if args.quick else 20)}
                     np.savez_compressed(prediction_path, y_true=y_true, y_pred=prediction)
                     save_json(directory / f'seed-{seed}-history.json', trained['history'])
                     save_json(row_path, row)
+                    save_predictor(directory / f'seed-{seed}-predictor.pt', trained)
+                    mark_complete(directory, f'seed-{seed}', [row_path.name, prediction_path.name, f'seed-{seed}-history.json', f'seed-{seed}-predictor.pt'], fingerprint)
                     del trained, predictor
                     gc.collect()
                 rows.append(row)
@@ -381,7 +472,12 @@ def execute(args):
             summaries.append({
                 'method': name, 'n_seeds': len(scores), 'mean_rmse': float(np.mean(scores)), 'std_rmse': float(np.std(scores)),
                 'paper_mean': PAPER_MEAN, 'paper_std': PAPER_STD, 'mean_gap_vs_paper': float(np.mean(scores)) - PAPER_MEAN,
-                'main_train_seconds': main['train_seconds'], 'evaluation_train_seconds': sum(r['train_seconds'] for r in method_rows),
+                'main_train_seconds': main['train_seconds'],
+                'main_peak_gpu_allocated_mib': main['peak_gpu_allocated_mib'],
+                'main_peak_gpu_reserved_mib': main['peak_gpu_reserved_mib'],
+                'evaluation_max_peak_gpu_allocated_mib': max((r['peak_gpu_allocated_mib'] for r in method_rows if r['peak_gpu_allocated_mib'] is not None), default=None),
+                'main_ensemble_members': len(main['selected_indices']),
+                'evaluation_ensemble_members': [r['ensemble_members'] for r in method_rows], 'evaluation_train_seconds': sum(r['train_seconds'] for r in method_rows),
                 'total_train_seconds': main['train_seconds'] + sum(r['train_seconds'] for r in method_rows),
                 'parameter_count': main['parameter_count'],
                 'mean_final_parameter_count': float(np.mean([r['final_parameter_count'] for r in method_rows])),
@@ -391,6 +487,8 @@ def execute(args):
                 'width': str(width), 'activation': variant['activation'],
             })
             summarize(output, summaries, rows, config)
+        mark_complete(output, 'experiment', ['config.json', 'summary.json', 'comparison.csv', 'per_seed.csv', 'report.md'], fingerprint)
+        (ROOT / 'results/comparison').mkdir(parents=True, exist_ok=True)
         save_json(ROOT / 'results/comparison/latest.json', {'run_dir': str(output), 'quick': args.quick, 'suite': args.suite})
         print(f'Готово: {output}', flush=True)
 
@@ -411,4 +509,5 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.seeds < 1 or (args.max_epochs is not None and args.max_epochs < 1):
         parser.error('Число запусков и предел эпох должны быть положительными')
-    execute(args)
+    with comparison_lock():
+        execute(args)

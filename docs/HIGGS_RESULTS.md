@@ -21,3 +21,8 @@ The orchestrator checked the completed artifacts **in the Colab runtime**: SHA-2
 A [Colab copy](https://colab.research.google.com/drive/1IyeX62qqY7Ux_WxEVDPDr8NOY45CPc3E) was checked on Drive: it contains the three summaries and verification code with output. The checked notebook is not a substitute for the separately preserved full archive. The older `results/higgs/summary.json` is a transcription from a different Colab session without the underlying prediction and selection artifacts. Do not treat the new execution as proof of the precise code or preprocessing used in that historical run.
 
 The complete setup, metric definitions, measurement boundaries and resumption procedure are in [HIGGS_STUDY.md](HIGGS_STUDY.md); the execution record is in [HIGGS_EXPERIMENT_LOG.md](HIGGS_EXPERIMENT_LOG.md).
+
+
+The unchanged archive is also available in the private repository's
+[November 16 release](https://github.com/MilordEv/rs-tabPack/releases/tag/experiment-block-2026-11-16).
+See `results/archives/README.md` for download and SHA-256 verification commands.

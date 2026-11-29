@@ -1,0 +1,19 @@
+{
+  "archive": "tabpack-comparison-20261129-verified.zip",
+  "bytes": 110826215,
+  "sha256": "085ab8eab33f7048a7f3cf310584dd22f9dfc7bb130d4a5a903676b38f9497c0",
+  "zip_crc": "passed",
+  "zip_entries": 233,
+  "storage": "local repository results/archives; not published to GitHub",
+  "extracted_root": "results/comparison/imported-20261129",
+  "run_dir": "results/comparison/imported-20261129/results/comparison/20261129-t4",
+  "fingerprint": "ab33f5023bc06400adf95905caab01a47f77042af0ec07257d966039c353d4c9",
+  "verification_cpu": {
+    "status": "passed",
+    "verified_at_utc": "2026-11-29T17:38:20.771328+00:00",
+    "prediction_files_checked": 6,
+    "replay_max_abs_difference": 9.5367431640625e-07,
+    "prediction_atol": 1e-05
+  },
+  "report": "reports/comparison_20261129/report.md"
+}

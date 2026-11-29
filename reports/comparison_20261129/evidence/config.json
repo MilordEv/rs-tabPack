@@ -1,0 +1,68 @@
+{
+  "artifact_schema": 2,
+  "main_seed": 0,
+  "preprocessing_seed": 0,
+  "seed_interpretation": "same nominal labels; implementation RNG mapping, initial weights and batch permutations differ",
+  "method_order": "upstream then own; descriptive timing, not a randomized benchmark",
+  "quick": false,
+  "paper": false,
+  "suite": "reproduction",
+  "expected_methods": [
+    "upstream",
+    "own_relu"
+  ],
+  "n_models": 16,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "max_epochs": null,
+  "quality_margin": 0.005,
+  "speed_ratio_limit": 1.1,
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.6",
+    "sklearn": "1.6.1",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "cuda": "12.6",
+    "threads": 4
+  },
+  "sources": {
+    "code_commit": "efc02e2b4d123bc9b4c54268fb758664de844138",
+    "data_revision": "c2d6629df1192e714e2b35ac4c6df925d938adb0"
+  },
+  "muon": {
+    "effective_dtype": "bfloat16",
+    "adapted": false,
+    "probe": "original_bf16_passed",
+    "shapes": [
+      [
+        2,
+        384,
+        384
+      ],
+      [
+        2,
+        384,
+        256
+      ],
+      [
+        2,
+        256,
+        384
+      ]
+    ]
+  },
+  "source_hashes": {
+    "src/tabpack_own.py": "184b0c00d5a9c2e4e054c20809d89eafc9c22601726c6ef16be02494298e7847",
+    "src/own_training.py": "9233b7396a003a2a7d572eb6f11ac2eca2027238a7330abd89fcb6e6dd8f03f1",
+    "src/seminar_tabpack.py": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b",
+    "scripts/run_colab_reproduction.py": "8f67a327d7c3994330b26400ce94b46e105f9f901fc0276069050e37c17d9a1a",
+    "scripts/run_comparison.py": "ae8386c71a4ec0109ccbe539f6b1b9faaf76d3db984e5b4f016aec3874991e80"
+  },
+  "timing_boundary": "train/val device transfer, training and selected predictor materialization; excludes preprocessing and artifact I/O",
+  "inference_boundary": "warmed-up batch, median synchronized wall time; selected ensembles may differ in size"
+}

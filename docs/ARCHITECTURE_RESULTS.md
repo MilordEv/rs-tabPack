@@ -16,9 +16,10 @@ variants. RMSE is calculated on the test set in original target units.
 | Population SD | 0.016313 | 0.013355 | 0.014220 | 0.016120 | 0.013675 | 0.009430 |
 
 In this small pilot, ReLU obtained lower RMSE than GELU and SiLU in all
-three paired runs. Width and single-network differences change direction or
-are small across seeds; no general superiority or equivalence follows from
-three runs. Multiple variants were inspected on the same test set, so results
+three paired runs. Width 256 improved on width 384 in all three pairs, with
+mean paired RMSE difference −0.002896. Width 512 and the single-network
+comparison changed direction across seeds. These are small-sample observations;
+no general superiority or equivalence follows from three runs. Multiple variants were inspected on the same test set, so results
 are exploratory and must not be treated as an untouched final evaluation.
 
 The single network was matched to the *logical parameter count of the selected
@@ -51,3 +52,11 @@ predictions. The width/single job was interrupted after seed 0 and resumed;
 `run-part-1.log` and `run-part-2.log` preserve that history. The original
 activation job was run by a different session and its text log was not retained;
 its structured artifacts and source fingerprints remain available.
+
+
+The completed pilot is preserved in
+`tabpack-verified-local-20261116-complete-architecture.zip`, available in the
+private repository's [November 16 release](https://github.com/MilordEv/rs-tabPack/releases/tag/experiment-block-2026-11-16).
+Download instructions and checksums are in `results/archives/README.md`.
+Repeating these comparisons at N=16 would be an additional scale extension,
+not completion of missing N=2 pilot cells.

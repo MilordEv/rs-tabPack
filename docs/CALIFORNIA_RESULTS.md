@@ -1,9 +1,46 @@
 # California Housing: current verified results
 
-Snapshot as of 16 November 2026. The raw artifact checks below concern only
-results available locally. The separate T4 archive has been transferred and checked as described below.
+Experiment snapshot: 16 November 2026. Documentation reconciled on
+29 November 2026. The T4 archive and available prediction artifacts have been
+checked locally and are preserved in the repository's
+[November 16 release](https://github.com/MilordEv/rs-tabPack/releases/tag/experiment-block-2026-11-16).
 
 ## Main question: number of initial base models
+
+### T4 paired selection series
+
+The archive contains two complete paired selection seeds (10 and 20) for
+16/32/64 candidates, and an additional N=64 configuration at selection seed 0.
+Each configuration was retrained with seeds 1, 2 and 3. The displayed SD is
+population SD (`ddof=0`) across those three retrainings, conditional on the
+selected configuration; it is not SD across independent selections.
+
+| Selection seed | Initial candidates | Test RMSE, mean ± conditional SD | Main training, s | Main peak allocated, MiB |
+|---:|---:|---:|---:|---:|
+| 10 | 16 | 0.421252 ± 0.001445 | 112.89 | 179.51 |
+| 10 | 32 | 0.416717 ± 0.000693 | 211.30 | 352.76 |
+| 10 | 64 | 0.415851 ± 0.001180 | 365.29 | 690.66 |
+| 20 | 16 | 0.421233 ± 0.000577 | 105.84 | 177.96 |
+| 20 | 32 | 0.420048 ± 0.002692 | 184.25 | 352.76 |
+| 20 | 64 | 0.416543 ± 0.001401 | 403.35 | 696.24 |
+| 0 | 64 | 0.416535 ± 0.001439 | 328.74 | 671.90 |
+
+Within seeds 10 and 20, the N=64 minus N=16 mean RMSE differences are
+−0.005401 and −0.004690. Averaging the two complete pairs gives RMSE
+0.421243 / 0.418383 / 0.416197 at 16/32/64 candidates. The 16 → 64 relative
+RMSE improvement is 1.20%; the ratio of mean main-stage times is 3.51 and
+of mean peak allocated memories is 3.88. Time and memory describe the main
+selection stage, not the sum of all retrainings. With only two selections,
+these observations do not establish a general effect distribution.
+
+All 21 recorded test RMSEs, seven selection hashes and seven summaries were
+checked. The archive lacks predictor weights, completion manifests and the
+exact historical `run_multiseed.py` source. Its recorded hash is not a source
+snapshot, so exact-run reproducibility is incomplete. The numerical values
+and source paths are recorded in
+`reports/block_review_20261116/analysis.json`.
+
+### Separate MPS series
 
 The following two runs use the pinned author's implementation. Each has one
 initial selection (seed 0), followed by three conditional retrainings (seeds
@@ -21,9 +58,9 @@ model count: there is only one selection per size. The fallback includes CPU
 execution for at least `aten::nonzero_static`. MPS memory readings are end
 snapshots rather than GPU peaks, and these times cannot be compared with T4.
 
-The working Colab displayed a 64-model, seed-0 T4 summary and seed-10
-summaries for 16/32/64 models. The local archive has matching SHA-256; 21 saved RMSEs, seven selection hashes and seven summaries were checked independently. See `docs/EXPERIMENT_LOG.md` for the displayed figures and
-provenance. They are separate from the MPS table above.
+These MPS runs are separate from the T4 series above. They must not be
+pooled into the paired T4 analysis or used for a cross-device speed claim.
+See `docs/EXPERIMENT_LOG.md` for provenance.
 
 ## Extension: base-model architecture
 
@@ -74,4 +111,4 @@ numerical discrepancy; their effect on full-run metrics remains unknown.
   separately. The later local archive
   `results/archives/tabpack-verified-local-20261116-complete-architecture.zip`
   includes these results and SiLU. Source hashes and environment are in each
-  run's `config.json`. The separate Colab archive is `results/archives/tabpack-t4-complete.zip`; its SHA-256 is `b6599ab754363cd9f0f0dc5936e845d69c5752c7183fc07003395c9571750eab`. The archive contains seven configurations: selection seeds 10 and 20 for 16/32/64 initial models, plus seed 0 for 64 models. All 21 saved test RMSEs, seven selection hashes and seven summaries passed local checks. It does not include predictor weights or completion manifests, so these checks do not establish that those missing artifacts can be recovered.
+  run's `config.json`. The separate Colab archive is `results/archives/tabpack-t4-complete.zip`; its SHA-256 is `b6599ab754363cd9f0f0dc5936e845d69c5752c7183fc07003395c9571750eab`. The archive contains seven configurations: selection seeds 10 and 20 for 16/32/64 initial models, plus seed 0 for 64 models. All 21 saved test RMSEs, seven selection hashes and seven summaries passed local checks. It does not include predictor weights, completion manifests or the exact historical `run_multiseed.py` source; these metric checks do not recover the missing artifacts.

@@ -101,6 +101,7 @@ def train_own(
     max_ensemble_size: int = 32,
     muon_dtype: str = 'bfloat16',
     print_progress: bool = True,
+    reset_peak_memory: bool = True,
 ) -> dict:
     """Train independently initialized models and rebuild the ensemble each epoch.
 
@@ -134,16 +135,16 @@ def train_own(
             shape_bounds=shape_bounds, single=single, batch_size=batch_size,
             eval_batch_size=eval_batch_size, patience=patience,
             ensemble_patience=ensemble_patience, max_ensemble_size=max_ensemble_size,
-            muon_dtype=muon_dtype, print_progress=print_progress,
+            muon_dtype=muon_dtype, print_progress=print_progress, reset_peak_memory=reset_peak_memory,
         )
 
 
 def _fit(x, y, vx, vy, hp, *, device, width, activation, max_epochs,
          shape_bounds, single, batch_size, eval_batch_size, patience,
-         ensemble_patience, max_ensemble_size, muon_dtype, print_progress):
+         ensemble_patience, max_ensemble_size, muon_dtype, print_progress, reset_peak_memory):
     _sync(device)
     start = time.perf_counter()
-    if device.type == 'cuda':
+    if device.type == 'cuda' and reset_peak_memory:
         torch.cuda.reset_peak_memory_stats(device)
     model = PackedMLP(hp, n_features=x.shape[1], d_out=1, width=width,
                       activation=activation, shape_bounds=shape_bounds).to(device)

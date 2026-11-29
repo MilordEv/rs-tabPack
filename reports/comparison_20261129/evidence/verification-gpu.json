@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-29T16:51:38.409541+00:00",
+  "device": "cuda",
+  "python": "3.13.16",
+  "torch": "2.7.1+cu126",
+  "numpy": "2.2.6",
+  "sklearn": "1.6.1",
+  "manifests": [
+    {
+      "path": "/content/tabpack_comparison_20261129/results/comparison/20261129-t4/inputs-complete.json",
+      "files_checked": 3
+    },
+    {
+      "path": "/content/tabpack_comparison_20261129/results/comparison/20261129-t4/experiment-complete.json",
+      "files_checked": 5
+    },
+    {
+      "path": "/content/tabpack_comparison_20261129/results/comparison/20261129-t4/upstream/main-complete.json",
+      "files_checked": 5
+    },
+    {
+      "path": "/content/tabpack_comparison_20261129/results/comparison/20261129-t4/upstream/seed-1-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/content/tabpack_comparison_20261129/results/comparison/20261129-t4/upstream/seed-2-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/content/tabpack_comparison_20261129/results/comparison/20261129-t4/upstream/seed-3-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/content/tabpack_comparison_20261129/results/comparison/20261129-t4/own_relu/main-complete.json",
+      "files_checked": 5
+    },
+    {
+      "path": "/content/tabpack_comparison_20261129/results/comparison/20261129-t4/own_relu/seed-1-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/content/tabpack_comparison_20261129/results/comparison/20261129-t4/own_relu/seed-2-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/content/tabpack_comparison_20261129/results/comparison/20261129-t4/own_relu/seed-3-complete.json",
+      "files_checked": 4
+    }
+  ],
+  "predictions": [
+    {
+      "method": "upstream",
+      "seed": 1,
+      "rows": 4128,
+      "recorded_rmse": 0.4204533653038441,
+      "recomputed_rmse": 0.4204533653038441,
+      "replayed_rmse": 0.4204533653038441,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "upstream",
+      "seed": 2,
+      "rows": 4128,
+      "recorded_rmse": 0.41932631133273535,
+      "recomputed_rmse": 0.41932631133273535,
+      "replayed_rmse": 0.41932631133273535,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "upstream",
+      "seed": 3,
+      "rows": 4128,
+      "recorded_rmse": 0.42036662435882166,
+      "recomputed_rmse": 0.42036662435882166,
+      "replayed_rmse": 0.42036662435882166,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "own_relu",
+      "seed": 1,
+      "rows": 4128,
+      "recorded_rmse": 0.4217359926815509,
+      "recomputed_rmse": 0.4217359926815509,
+      "replayed_rmse": 0.4217359926815509,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "own_relu",
+      "seed": 2,
+      "rows": 4128,
+      "recorded_rmse": 0.4221029672087017,
+      "recomputed_rmse": 0.4221029672087017,
+      "replayed_rmse": 0.4221029672087017,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "own_relu",
+      "seed": 3,
+      "rows": 4128,
+      "recorded_rmse": 0.4228995604433991,
+      "recomputed_rmse": 0.4228995604433991,
+      "replayed_rmse": 0.4228995604433991,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    }
+  ],
+  "fingerprint": "ab33f5023bc06400adf95905caab01a47f77042af0ec07257d966039c353d4c9",
+  "quick": false,
+  "run_dir": "/content/tabpack_comparison_20261129/results/comparison/20261129-t4",
+  "source_files_checked": 21,
+  "canonical_data_files_checked": 8,
+  "prediction_atol": 1e-06,
+  "comparison": {
+    "quality_differences": [
+      0.001282627377706791,
+      0.0027766558759663718,
+      0.002532936084577442
+    ],
+    "mean_rmse_gap": 0.002197406446083535
+  },
+  "prediction_files_checked": 6,
+  "expected_prediction_files": 6
+}

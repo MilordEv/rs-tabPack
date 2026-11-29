@@ -30,7 +30,7 @@ import venv
 from urllib.request import Request, urlopen
 
 QUICK_TEST = False  # True — короткая проверка всех этапов на небольших данных.
-PAPER_MODE = True  # 64 модели и 10 повторных обучений, как в статье.
+PAPER_MODE = False  # True: 64 модели и 10 повторных обучений; по умолчанию 16 и 3.
 RUN_ABLATIONS = False  # True — дополнительно проверить гипотезы.
 N_MODELS = 16
 N_SEEDS = 3
@@ -50,7 +50,7 @@ DATA = __DATA__
 ENV = WORK / '.venv'
 PYTHON = ENV / 'bin/python'
 if not PYTHON.is_file():
-    venv.EnvBuilder(with_pip=True, system_site_packages=False).create(ENV)
+    venv.EnvBuilder(with_pip=False, system_site_packages=False).create(ENV)
 version_check = """from importlib.metadata import version
 expected = {'torch': '2.7.1', 'numpy': '2.2.6', 'scikit-learn': '1.6.1'}
 assert all(version(name).split('+')[0] == wanted for name, wanted in expected.items())
@@ -59,7 +59,10 @@ ready = subprocess.run([str(PYTHON), '-c', version_check], capture_output=True).
 if not ready:
     if os.environ.get('SLURM_JOB_ID'):
         raise RuntimeError('Сначала выполните разделы 1 и 2 на головном узле: на GPU-узлах ВШЭ нет интернета.')
-    torch_command = [str(PYTHON), '-m', 'pip', 'install', '--disable-pip-version-check', '-q', 'torch==2.7.1']
+    # Colab may omit ensurepip; the host pip can populate a pip-less venv.
+    pip_command = [sys.executable, '-m', 'pip', '--python', str(PYTHON)]
+    subprocess.run(pip_command + ['install', '--disable-pip-version-check', '-q', 'pip'], check=True)
+    torch_command = pip_command + ['install', '--disable-pip-version-check', '-q', 'torch==2.7.1']
     if sys.platform == 'linux':
         torch_command += ['--index-url', 'https://download.pytorch.org/whl/cu126']
     print('Установка библиотек; в первый раз потребуется несколько минут.')
@@ -71,7 +74,7 @@ print('Окружение готово. Перезапуск ядра не ну�
     source_names = [
         'src/seminar_tabpack.py', 'src/tabpack_own.py', 'src/own_training.py',
         'scripts/fetch_data.py', 'scripts/fetch_upstream.py',
-        'scripts/run_colab_reproduction.py', 'scripts/run_comparison.py',
+        'scripts/run_colab_reproduction.py', 'scripts/run_comparison.py', 'scripts/verify_comparison.py', 'requirements.txt',
     ]
     implementation = '# Код эксперимента включён в этот ноутбук целиком.\n'
     for filename in source_names:
@@ -100,6 +103,8 @@ subprocess.run(command, check=True)
     display = '''
 latest = json.loads((WORK / 'results/comparison/latest.json').read_text())
 RESULTS = Path(latest['run_dir'])
+subprocess.run([str(PYTHON), str(WORK / 'scripts/verify_comparison.py'),
+                '--run-dir', str(RESULTS), '--device', 'cpu' if QUICK_TEST else 'cuda'], check=True)
 report_text = (RESULTS / 'report.md').read_text()
 try:
     from IPython.display import display, Markdown
@@ -127,7 +132,7 @@ else:
 
 В Colab выберите GPU и нажмите «Выполнить все». На кластере ВШЭ сначала выполните Python-код разделов 1 и 2 из терминала головного узла, затем запустите весь ноутбук на выделенном GPU-узле из той же папки. Нужен Python 3.11–3.13. После подготовки интернет не требуется.
 
-Сравниваем нашу независимую реализацию и авторский код на одних данных, начальных настройках и видеокарте. По умолчанию выполняем масштаб статьи: 64 исходные модели и десять повторных обучений выбранных конфигураций. Для сокращённого эксперимента отключите `PAPER_MODE`; тогда используются `N_MODELS` и `N_SEEDS`.
+Сравниваем нашу независимую реализацию и авторский код на одних данных, начальных настройках и видеокарте. По умолчанию используем 16 исходных моделей и три повторных обучения выбранных конфигураций. Это ограниченное сравнение двух реализаций. `PAPER_MODE=True` отдельно включает 64 кандидата и десять повторных обучений; совпадение всего протокола статьи этим не устанавливается.
 
 `RUN_ABLATIONS` добавляет проверки функций активации, ширины слоёв и одиночной сети сопоставимого размера. Они занимают дополнительное время. [Статья](https://proceedings.mlr.press/v306/gorishniy26a.html).
 ''', 'intro'),
@@ -137,14 +142,14 @@ else:
             code(implementation, 'implementation'),
             md('''## 3. Провести эксперимент
 
-Для каждой реализации сначала выбираем ансамбль, затем повторно обучаем выбранные конфигурации с одинаковым набором начальных случайных значений. Время измеряется на одном устройстве после его прогрева; отдельно измеряется выдача прогнозов. Подготовка данных и запись файлов во время обучения не включаются.
+Для каждой реализации сначала выбираем ансамбль, затем повторно обучаем выбранные конфигурации с одинаковыми номерами seed. Реализации по-разному используют генераторы случайных чисел, поэтому начальные веса и порядок батчей не совпадают. Время измеряется на одном устройстве после его прогрева; отдельно измеряется выдача прогнозов. Подготовка данных и запись файлов во время обучения не включаются.
 
-Все настройки и результаты отдельных запусков сохраняются. Повторное выполнение использует уже завершённые расчёты. Тестовые ответы не участвуют в выборе моделей.
+Сохраняются веса предикторов, предобработка, точные исходники, окружение и SHA-256 манифесты этапов. Повторное выполнение использует завершённые этапы после проверки манифестов. Результат относится к одному отбору на реализацию и не доказывает статистическую эквивалентность. Тестовые ответы не участвуют в выборе моделей.
 ''', 'train-title'),
             code(launch, 'training'),
             md('## 4. Результаты\n\nТаблица показывает качество, время и число параметров. Близость к статье или преимущество нашей реализации определяются полученными числами, а не заложены в программу.\n', 'report-title'),
             code(display, 'report'),
-            md('## 5. Скачать результаты\n\nВ архиве будут краткий отчёт, общая таблица, отдельные ошибки, прогнозы, настройки и журналы. В Colab начнётся скачивание; на кластере появится путь к архиву.\n', 'export-title'),
+            md('## 5. Скачать результаты\n\nВ архиве будут отчёт, таблицы, прогнозы, веса, предобработка, исходники, окружение, контрольные суммы и журналы. Предикторы сериализованы через pickle: загружайте только собственные доверенные артефакты. В Colab начнётся скачивание; на кластере появится путь к архиву.\n', 'export-title'),
             code(download, 'export'),
         ],
     }

@@ -1,0 +1,42 @@
+{
+  "method": "upstream",
+  "seed": 1,
+  "test_rmse": 0.4204533653038441,
+  "train_seconds": 42.36222641099994,
+  "peak_gpu_allocated_mib": 116.80126953125,
+  "peak_gpu_reserved_mib": 158.0,
+  "train_steps": 2652,
+  "n_epochs": 51,
+  "ensemble_members": 11,
+  "selected_indices": [
+    3,
+    6,
+    3,
+    8,
+    1,
+    2,
+    6,
+    0,
+    0,
+    7,
+    7
+  ],
+  "member_steps": [
+    572,
+    728,
+    780,
+    884,
+    936,
+    936,
+    936,
+    1196,
+    1352,
+    1820,
+    1924
+  ],
+  "final_parameter_count": 2676315,
+  "inference_batch_size": 512,
+  "inference_batch_seconds": 0.0021193319998928928,
+  "inference_rows_per_second": 241585.55621576778,
+  "inference_repeats": 20
+}

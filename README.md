@@ -7,7 +7,7 @@ additional, required extension studies activation functions, hidden width and
 a parameter-matched single network. These experiments do not reproduce the
 17-dataset average in Figure 8.
 
-## New experiment workflows
+## Experiment workflows
 
 - [California scale study](docs/SCALE_STUDY.md): 16, 32 and 64 models with
   independent, paired selection seeds, followed by conditional retrainings.
@@ -15,8 +15,9 @@ a parameter-matched single network. These experiments do not reproduce the
   different widths and a single network selected using validation only.
 - [Higgs Small study](docs/HIGGS_STUDY.md): `python scripts/fetch_higgs_data.py`, then
   `python scripts/run_higgs.py --device cuda --n-models 16`. The data source
-  and SHA-256 checksums are in `data/higgs/SOURCE.json`. The original Higgs
-  summary below remains a transcription; the new pipeline is a fresh run.
+  and SHA-256 checksums are in `data/higgs/SOURCE.json`. The completed T4
+  16/32/64 series has checked prediction artifacts; the older historical
+  checkpoint summary below remains a separate transcription.
 
 On Apple Silicon, `--device mps` is available with
 `PYTORCH_ENABLE_MPS_FALLBACK=1`. Some operations execute on CPU, and MPS peak
@@ -34,11 +35,26 @@ provides short, readable cells for the extension and saves an artifact archive.
 
 ## Independent implementation and comparison
 
-Open [`notebooks/TabPack_comparison.ipynb`](notebooks/TabPack_comparison.ipynb) in Colab, select T4 and run all cells. The notebook compares our implementation with the authors' code. By default it uses 64 models and ten evaluation seeds; disable `PAPER_MODE` for 16 + 3. `RUN_ABLATIONS` adds activation, width and parameter-matched single-network experiments.
+The current bounded comparison protocol is [California N=16, three conditional
+retrainings](docs/COMPARISON_PROTOCOL.md). It uses full fixed splits and a
+common GPU; the notebook defaults below match this reduced-scale protocol. With a compatible
+CUDA environment and the pinned source/data fetched, run from the repository root:
+
+```bash
+python scripts/run_comparison.py --suite reproduction --device cuda --n-models 16 --seeds 3
+```
+
+The source runner's artifact schema 2 saves exact source snapshots, installed
+versions, preprocessing, selected predictors and completion manifests. It
+compares each implementation's independently selected ensemble. Equal integer
+seed labels do not mean identical weights or batch sequences. See the protocol
+for measurement boundaries, operational thresholds and completion checks.
+
+Open [`notebooks/TabPack_comparison.ipynb`](notebooks/TabPack_comparison.ipynb) in Colab, select T4 and run all cells. The notebook compares our implementation with the authors' code. By default `PAPER_MODE=False`: it uses 16 candidates and three conditional retrainings. Setting `PAPER_MODE=True` requests 64 candidates and ten retrainings, outside the current bounded protocol. `RUN_ABLATIONS` is off; enabling it adds activation, width and parameter-matched single-network experiments.
 
 A dedicated [Colab version](notebooks/TabPack_comparison_Colab.ipynb) is available beside it with the same experiment code.
 
-For the HSE cluster, execute the Python code from notebook sections 1 and 2 in a login-server terminal with Python 3.11–3.13, then run the notebook from the same directory in a Slurm GPU allocation. The prepared environment, source and data are reused without internet access. The same experiment is also available through `scripts/run_comparison.py --paper --device cuda`. Both implementations must be measured on the same GPU; timings from different GPUs are not directly comparable.
+For the HSE cluster, execute the Python code from notebook sections 1 and 2 in a login-server terminal with Python 3.11–3.13, then run the notebook from the same directory in a Slurm GPU allocation. The prepared environment, source and data are reused without internet access. The source command above runs the current 16-candidate protocol; `python scripts/run_comparison.py --paper --device cuda` requests the larger paper-scale experiment. Both implementations must be measured on the same GPU; timings from different GPUs are not directly comparable.
 
 - `src/tabpack_own.py` — our model and optimizer.
 - `src/own_training.py` — our training and ensemble selection.
@@ -46,12 +62,39 @@ For the HSE cluster, execute the Python code from notebook sections 1 and 2 in a
 - `scripts/build_comparison_notebook.py` — rebuild the standalone notebook after changing the source.
 - `tests/` — correctness checks, including numerical comparison with the reference.
 
-Run tests with `python -m unittest discover -s tests -v`. One strict BF16 parity
-check is currently an **expected failure**; see the experiment log. Rebuild the
+Run tests with `python -m unittest discover -s tests -v`. The local
+29 November check ran 26 tests: **25 passed and one strict BF16 parity check
+was an expected failure**. The clean Colab snapshot ran 25 tests (24 passed,
+one expected failure); it did not contain the later execution-lock test.
+The historical 16 November suite had 18 tests (17 passed, one expected failure).
+These counts refer to different source snapshots. Exact-score tie handling also differs from the reference; see
+the [agent audit](docs/AGENT_AUDIT.md) and experiment log. Rebuild the
 comparison notebook with `python scripts/build_comparison_notebook.py` after
 source changes. Generated comparison runs are ignored by Git; preserve research
-results deliberately. Full GPU quality and speed parity of our implementation
-has not yet been established.
+results deliberately. The November 29 same-GPU comparison has completed;
+its archive is preserved locally, its SHA-256 and ZIP integrity verified,
+and all six predictors replayed successfully on CPU using archived source.
+See [comparison results](docs/COMPARISON_RESULTS.md) and the
+[locally generated report](reports/comparison_20261129/report.md).
+The experiment measures differences; it does not establish statistical or
+numerical equivalence.
+
+## Same-GPU comparison, 29 November 2026
+
+| Implementation | Test RMSE, mean ± conditional SD | Total measured training, s | Main peak allocated, MiB |
+|---|---:|---:|---:|
+| Author | 0.420049 ± 0.000512 | 206.13 | 179.51 |
+| Own | 0.422246 ± 0.000486 | 217.14 | 185.97 |
+
+California, 16 candidates, one selection and three conditional retrainings per
+implementation, same T4. Own-minus-author mean RMSE is +0.002197 and total
+training-time ratio is 1.05344. The configured operational point limits pass;
+statistical equivalence is not established. All eight training stages and GPU
+verification of six prediction files are complete. The archive is now
+preserved locally and independently verified, including CPU replay of all six
+saved predictors. This November 29 archive has not been published to GitHub.
+Details are in [comparison results](docs/COMPARISON_RESULTS.md) and the
+[local report](reports/comparison_20261129/report.md).
 
 ## Historical checkpoint results
 
@@ -74,22 +117,57 @@ weights were not recovered. The new Higgs runner is a separately recorded
 implementation based on the same sources; its full-run results are not assumed
 to match the old run.
 
-## New results, 16 November 2026
+## Verified results from 16 November 2026
+
+The California T4 series contains two complete paired selection seeds (10 and
+20), each followed by retraining seeds 1–3 at every candidate count:
+
+| Initial candidates | Selection seed 10: test RMSE ± conditional SD | Selection seed 20: test RMSE ± conditional SD |
+|---:|---:|---:|
+| 16 | 0.421252 ± 0.001445 | 0.421233 ± 0.000577 |
+| 32 | 0.416717 ± 0.000693 | 0.420048 ± 0.002692 |
+| 64 | 0.415851 ± 0.001180 | 0.416543 ± 0.001401 |
+
+A seventh configuration, N=64 with selection seed 0, produced RMSE
+0.416535 ± 0.001439. It is not a third complete paired series. All 21 saved
+RMSEs, seven selection hashes and seven summaries were checked locally.
+Across the two complete pairs, 16 → 64 reduced mean RMSE by 1.20%; the ratio
+of mean main-stage time was 3.51 and of mean peak allocated memory was 3.88.
+These are observations on two selections, not a population-wide guarantee.
+[California results](docs/CALIFORNIA_RESULTS.md) gives per-selection costs.
+
+The separate MPS and Higgs runs are:
 
 | Dataset and run | Initial models | Test metric, mean ± population SD | Evidence |
 |---|---:|---:|---|
 | California, author's implementation, MPS | 16 | RMSE 0.423031 ± 0.001175 | Local predictions checked |
 | California, author's implementation, MPS | 32 | RMSE 0.417247 ± 0.000775 | Local predictions checked |
-| Higgs, author's implementation, Colab T4 | 16 | Accuracy 0.729492 ± 0.000568 | Checked in Colab; archive hash verified locally |
-| Higgs, author's implementation, Colab T4 | 32 | Accuracy 0.730478 ± 0.000907 | Checked in Colab; archive hash verified locally |
-| Higgs, author's implementation, Colab T4 | 64 | Accuracy 0.733061 ± 0.000610 | Checked in Colab; archive hash verified locally |
+| Higgs, author's implementation, Colab T4 | 16 | Accuracy 0.729492 ± 0.000568 | Predictions, manifests and summaries checked locally |
+| Higgs, author's implementation, Colab T4 | 32 | Accuracy 0.730478 ± 0.000907 | Predictions, manifests and summaries checked locally |
+| Higgs, author's implementation, Colab T4 | 64 | Accuracy 0.733061 ± 0.000610 | Predictions, manifests and summaries checked locally |
 
-Each row uses one main selection seed and three retrainings conditional on
-that selection. The SD is **not** across independent selections. The T4 California and Higgs archives are stored in `results/archives/` and their SHA-256 hashes match the Colab values. Local checks validated saved predictions and summaries; California model weights and completion manifests are not included in its archive. Higgs log-loss recomputation differs by at most 5.96e-8 in three cases and passes a 1e-7 absolute tolerance. MPS CPU fallback and timing boundaries prevent a
-direct runtime comparison with T4. A two-initial-model architecture pilot with
-three independent paired seeds includes ReLU, GELU, SiLU, widths 256/384/512,
+Every displayed ± value above is population SD across three retrainings
+conditional on one selection, **not** SD across independent selections. The
+[release archives](results/archives/README.md) have SHA-256 hashes matching
+the original files. California T4 lacks predictor weights, completion
+manifests and the exact historical `run_multiseed.py` source. Its metric
+checks do not establish complete training reproducibility. Higgs log-loss
+recomputation differs by at most 5.96e-8 in three cases and passes a 1e-7
+absolute tolerance. MPS CPU fallback and timing boundaries prevent a direct
+runtime comparison with T4.
+
+The completed architecture pilot uses two initial candidates and three
+independent paired seeds. It includes ReLU, GELU, SiLU, widths 256/384/512,
 and a parameter-matched single network; see [architecture results](docs/ARCHITECTURE_RESULTS.md).
-It is exploratory and cannot establish the 17-dataset Figure 8 average.
+ReLU outperformed GELU and SiLU in all three pairs; width 256 improved on
+384 by a small amount in all three pairs; width 512 and the single-network
+comparison were mixed. This is an exploratory result on California/MPS,
+not a ranking established for larger ensembles or other datasets. Equal
+logical parameter counts did not imply equal tuning, time or memory budgets.
+
+The [block review](reports/block_review_20261116/report.html) contains the
+analysis, figures and limitations; [analysis.json](reports/block_review_20261116/analysis.json)
+records the underlying values and verification counts.
 
 ## Reproduce the checkpoint table from saved results
 
@@ -99,7 +177,7 @@ With Python 3.11 or newer, no third-party packages or GPU needed:
 python scripts/make_table.py
 ```
 
-This command checks the saved per-seed values against the California summaries and prints the tables. It does **not** rerun training. `results/california/` preserves the main runs, evaluation outputs, preprocessing and predictions from the Colab archive; `results/higgs/summary.json` is a transcription with its provenance. Reported uncertainty is population standard deviation (`ddof=0`).
+This command checks the saved per-seed values against the California summaries and prints the **historical checkpoint table only**. It does **not** rerun training or regenerate the November 16 scale-study and architecture tables. `results/california/` preserves the main runs, evaluation outputs, preprocessing and predictions from the Colab archive; `results/higgs/summary.json` is a transcription with its provenance. Reported uncertainty is population standard deviation (`ddof=0`).
 
 ## Rerun California Housing in Colab
 
@@ -134,9 +212,18 @@ Authors' code is downloaded from [yandex-research/tabpack](https://github.com/ya
 
 ## Remaining work before final submission
 
-The preserved archives are distributed as [GitHub Release assets](https://github.com/MilordEv/rs-tabPack/releases/tag/experiment-block-2026-11-16); [download instructions and checksums](results/archives/README.md) are tracked in Git. Local checks of archive hashes and available predictions and summaries are complete, but the California archive does not include predictor weights or completion manifests. Repeat complete selection seeds if resources allow;
-the current Higgs summary covers only one selection per scale. Lock transitive
-dependencies, investigate the preprocessing and numerical differences, and
-run a common baseline if feasible. Complete the English 4–6 page MLRC report,
-gap analysis and agent audit; obtain a complete agent trace if required by the
-seminar. Consult the course instructions for deadlines and peer review.
+The November 16 archives are distributed as [GitHub Release assets](https://github.com/MilordEv/rs-tabPack/releases/tag/experiment-block-2026-11-16);
+[download instructions and checksums](results/archives/README.md) are tracked
+in Git. The November 29 own-versus-author comparison is complete, and its
+archive is preserved and verified locally at
+`results/archives/tabpack-comparison-20261129-verified.zip`; it has not been
+published to GitHub. Retain the documented historical November 16 California
+artifact gaps. The measured comparison does not establish end-to-end
+equivalence or training reproducibility across all environments.
+
+Additional independent Higgs selections and architecture runs at N=16 are
+possible extensions, not unfinished cells of the completed pilot. Complete
+the English 4–6 page MLRC report, update the final presentation when authorized,
+and finalize the agent disclosure and human contribution statement. The
+existing agent export is not a complete tool trace. Consult the course
+instructions for deadlines and peer review.

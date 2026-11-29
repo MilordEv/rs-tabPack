@@ -1,0 +1,38 @@
+{
+  "method": "own_relu",
+  "seed": 3,
+  "test_rmse": 0.4228995604433991,
+  "train_seconds": 39.87169248200007,
+  "peak_gpu_allocated_mib": 92.16357421875,
+  "peak_gpu_reserved_mib": 138.0,
+  "train_steps": 2340,
+  "n_epochs": 45,
+  "ensemble_members": 9,
+  "selected_indices": [
+    2,
+    5,
+    4,
+    0,
+    5,
+    1,
+    2,
+    5,
+    6
+  ],
+  "member_steps": [
+    624,
+    780,
+    936,
+    936,
+    1352,
+    2132,
+    780,
+    1040,
+    884
+  ],
+  "final_parameter_count": 2292217,
+  "inference_batch_size": 512,
+  "inference_batch_seconds": 0.002017523500171592,
+  "inference_rows_per_second": 253776.4739575296,
+  "inference_repeats": 20
+}

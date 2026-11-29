@@ -1,0 +1,4 @@
+nominal_seed,upstream_rmse,own_rmse,own_minus_upstream,source
+1,0.4204533653038441,0.4217359926815509,0.001282627377706791,Colab UI observation; local archive not verified
+2,0.41932631133273535,0.4221029672087017,0.0027766558759663718,Colab UI observation; local archive not verified
+3,0.42036662435882166,0.4228995604433991,0.002532936084577442,Colab UI observation; local archive not verified
