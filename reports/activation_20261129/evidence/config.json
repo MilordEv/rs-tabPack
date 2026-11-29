@@ -1,0 +1,111 @@
+{
+  "artifact_schema": 1,
+  "study": "activation_full_selection",
+  "quick": false,
+  "activations": [
+    "relu",
+    "gelu",
+    "silu"
+  ],
+  "selection_seeds": [
+    10,
+    20,
+    30
+  ],
+  "preprocessing_seed": 0,
+  "n_models": 16,
+  "width": 384,
+  "max_epochs": null,
+  "batch_size": 256,
+  "eval_batch_size": 512,
+  "individual_patience": 16,
+  "ensemble_patience": 32,
+  "max_ensemble_size": 32,
+  "conditional_retrainings": 0,
+  "quick_split_limits": null,
+  "execution_order": [
+    {
+      "selection_seed": 10,
+      "activation": "relu"
+    },
+    {
+      "selection_seed": 10,
+      "activation": "gelu"
+    },
+    {
+      "selection_seed": 10,
+      "activation": "silu"
+    },
+    {
+      "selection_seed": 20,
+      "activation": "gelu"
+    },
+    {
+      "selection_seed": 20,
+      "activation": "silu"
+    },
+    {
+      "selection_seed": 20,
+      "activation": "relu"
+    },
+    {
+      "selection_seed": 30,
+      "activation": "silu"
+    },
+    {
+      "selection_seed": 30,
+      "activation": "relu"
+    },
+    {
+      "selection_seed": 30,
+      "activation": "gelu"
+    }
+  ],
+  "sources": {
+    "code_commit": "efc02e2b4d123bc9b4c54268fb758664de844138",
+    "data_revision": "c2d6629df1192e714e2b35ac4c6df925d938adb0"
+  },
+  "muon": {
+    "effective_dtype": "bfloat16",
+    "adapted": false,
+    "probe": "original_bf16_passed",
+    "shapes": [
+      [
+        2,
+        384,
+        384
+      ],
+      [
+        2,
+        384,
+        256
+      ],
+      [
+        2,
+        256,
+        384
+      ]
+    ]
+  },
+  "source_hashes": {
+    "scripts/run_activation_study.py": "51f713319bf674e841a019e6a135828427a08feb4dc009f0bf47bace8bf33b13",
+    "scripts/run_comparison.py": "ae8386c71a4ec0109ccbe539f6b1b9faaf76d3db984e5b4f016aec3874991e80",
+    "scripts/run_colab_reproduction.py": "8f67a327d7c3994330b26400ce94b46e105f9f901fc0276069050e37c17d9a1a",
+    "src/own_training.py": "9233b7396a003a2a7d572eb6f11ac2eca2027238a7330abd89fcb6e6dd8f03f1",
+    "src/tabpack_own.py": "184b0c00d5a9c2e4e054c20809d89eafc9c22601726c6ef16be02494298e7847",
+    "src/seminar_tabpack.py": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.6",
+    "sklearn": "1.6.1",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "cuda": "12.6",
+    "threads": 4
+  },
+  "seed_interpretation": "Same candidate pool and initial parameter tensors within each seed; RNG streams can diverge after different pruning and stopping decisions.",
+  "timing_boundary": "Train/val device transfer, training, progress logging and predictor materialization; excludes preprocessing, initialization audit, evaluation and post-training serialization.",
+  "diversity_scope": "Selected checkpoints only, not the full initial candidate pool; compute separately for validation and test."
+}

@@ -235,3 +235,21 @@ is not yet claimed closed under the protocol's preservation requirements.
 `docs/ACTIVATION_RESULTS.md` records quality, cost, selected-checkpoint diversity
 and limitations. The expected local report path after import is
 `reports/activation_20261129/report.md`. The presentation was not changed.
+
+
+### Activation archive: local preservation and CPU verification
+
+The unchanged activation archive is now preserved at
+`results/archives/tabpack-activation-20261129-verified.zip` and extracted under
+`results/activation/imported-20261129/`. Its 113537786-byte size and SHA-256
+`fd27232b6ba5b5e3e9408cb27c23ded90c347b333417a56586a43e8b4e71ece0`
+match Colab; all 250 ZIP entries passed CRC validation.
+
+Independent CPU verification passed for nine models and 18 validation/test
+arrays, with 22 source files and eight data files checked. Maximum ensemble
+prediction difference was `1.430511474609375e-6`; maximum member prediction
+difference was `5.9604644775390625e-6`, both within the fixed `1e-5`
+tolerance. Maximum RMSE change was `7.208547481152294e-9`. This is saved-model
+replay, not a new full training replication. The local artifact-based report
+is `reports/activation_20261129/report.md`. Archive publication is pending;
+the earlier pending-preservation record above describes the previous stage.

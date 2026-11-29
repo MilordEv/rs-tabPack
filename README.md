@@ -115,9 +115,12 @@ three paired seeds. This is an exploratory negative result under a common
 HP sampler, not evidence of universal activation superiority.
 
 GPU verification passed for nine models and 18 validation/test prediction
-arrays, with replay difference 0. The verified archive exists in Colab;
-local preservation, independent CPU verification and publication of this new
-archive are still pending confirmation. See [activation results](docs/ACTIVATION_RESULTS.md),
+arrays, with replay difference 0. The unchanged archive is preserved locally;
+ZIP integrity and SHA-256 match, and independent CPU replay passed for all nine
+models and 18 validation/test arrays within the fixed tolerance. The
+[local report](reports/activation_20261129/report.md) contains the complete
+seed-level results and plots. Publication of this new archive is pending.
+See [activation results](docs/ACTIVATION_RESULTS.md),
 the [fixed protocol](docs/ACTIVATION_PROTOCOL.md) and
 [standalone notebook](notebooks/TabPack_activation_study.ipynb).
 

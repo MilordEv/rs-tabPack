@@ -3,10 +3,10 @@
   "bytes": 113537786,
   "sha256": "fd27232b6ba5b5e3e9408cb27c23ded90c347b333417a56586a43e8b4e71ece0",
   "fingerprint": "35e85c05bbe9420bb78d11f13485dae10ac551cc576d5a5bfde155d163c15b7a",
-  "storage": "Colab runtime; local transfer pending",
-  "metadata_evidence": "Read from Colab driver_status.json and generated report output on 2026-11-29",
+  "storage": "local repository results/archives; private GitHub Release pending",
+  "metadata_evidence": "Local SHA-256, ZIP CRC and independent CPU replay after Colab GPU verification",
   "colab_path": "/content/tabpack-activation-20261129-verified.zip",
-  "local_archive_verified": false,
+  "local_archive_verified": true,
   "publication": null,
   "full_training_runs": 9,
   "verification_gpu": {
@@ -18,5 +18,23 @@
     "verification_file_sha256": "f0bb16e67d070d9b990a867f827d74942609e70147aff656c109419c06a8286e"
   },
   "reporting_recovery": "Inherited Colab inline backend was unavailable in the isolated venv. Set MPLBACKEND=Agg before importing matplotlib; reran reporting only, with no retraining.",
-  "pending": ["local archive SHA-256 and ZIP CRC", "independent CPU replay", "local report and plots", "private GitHub Release asset"]
+  "pending": [
+    "private GitHub Release asset"
+  ],
+  "zip_crc": "passed",
+  "zip_entries": 250,
+  "extracted_root": "results/activation/imported-20261129",
+  "run_dir": "results/activation/imported-20261129/results/activation/20261129-t4",
+  "report": "reports/activation_20261129/report.md",
+  "verification_cpu": {
+    "status": "passed",
+    "verified_at_utc": "2026-11-29T18:46:56.111671+00:00",
+    "completed_runs": 9,
+    "split_prediction_arrays_checked": 18,
+    "prediction_atol": 1e-05,
+    "source_files_checked": 22,
+    "canonical_data_files_checked": 8,
+    "ensemble_replay_max_abs_difference": 1.430511474609375e-06,
+    "selected_checkpoint_replay_max_abs_difference": 5.9604644775390625e-06
+  }
 }

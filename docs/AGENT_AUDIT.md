@@ -185,10 +185,19 @@ The correction was pushed at `1586bb4`.
 
 The completed archive is 113,537,786 bytes with SHA-256
 `fd27232b6ba5b5e3e9408cb27c23ded90c347b333417a56586a43e8b4e71ece0`.
-At this checkpoint it is confirmed in Colab only. Standard `files.download`
-did not produce a local Downloads file, and browser control was handed to
-the user for a manual download. Google Drive was not mounted. Local integrity
-checking, CPU replay and release publication remain pending; the GPU results
-alone do not satisfy the protocol's off-runtime preservation criterion.
+Standard `files.download` did not produce a local Downloads file, and browser
+control was handed to the user for a manual download. The user subsequently
+provided the archive. Its SHA-256 and size matched Colab, and all 250 ZIP
+entries passed CRC checks. It was preserved unchanged under `results/archives`
+and extracted separately into `results/activation/imported-20261129`.
+Google Drive was not mounted. Independent CPU verification passed for all
+nine predictors and 18 validation/test split arrays, including every selected
+checkpoint. It checked 22 source files and 8 canonical data files. Maximum
+CPU replay differences were `1.430511474609375e-6` for ensemble predictions
+and `5.9604644775390625e-6` for checkpoint predictions, below the fixed `1e-5`
+tolerance; maximum RMSE change was `7.208547481152294e-9`. The local report and
+plots were regenerated from these verified artifacts. The unchanged ZIP
+contains GPU verification; additional CPU evidence is preserved in the Git
+report directory. Private GitHub Release publication remains pending.
 See `results/archives/activation_20261129.json` and
 `docs/ACTIVATION_RESULTS.md` for this explicitly scoped status.

@@ -63,8 +63,11 @@ ReLU/GELU/SiLU at width 384, selection seeds 10/20/30, with GPU replay verified.
 Mean test RMSE was 0.421892 / 0.430354 / 0.431176 respectively; both alternatives
 were worse and slower in all three paired seeds. See the separate
 [activation results](ACTIVATION_RESULTS.md) and [protocol](ACTIVATION_PROTOCOL.md).
-The new archive still requires confirmed preservation outside Colab and local
-verification. These runs use a different device, scale and seeds from this
+The unchanged new archive is preserved locally with verified SHA-256 and ZIP
+integrity; independent CPU replay passed for all nine models and 18 prediction
+arrays. The [local report](../reports/activation_20261129/report.md) contains
+all seed-level results and plots. Archive publication is pending.
+These runs use a different device, scale and seeds from this
 pilot; their means and SD must not be pooled with the N=2 results above.
 
 The N=16 width and parameter-matched single-network comparisons were outside
