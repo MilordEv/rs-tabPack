@@ -9,7 +9,9 @@ contains the table and graph generated from the preserved run.
 The earlier [UI-observation report](../reports/comparison_20261129_ui/report.md)
 is retained as a historical record of what was observed before the archive
 arrived. It is superseded by the local artifact-based report. The new archive
-has not been published to GitHub.
+is now published unchanged in the private
+[comparison-block-2026-11-29 release](https://github.com/MilordEv/rs-tabPack/releases/tag/comparison-block-2026-11-29).
+GitHub reports the same SHA-256 and 110,826,215-byte size as the local archive.
 
 The [fixed protocol](COMPARISON_PROTOCOL.md) uses 16 initial candidates, shared
 preprocessing and initial hyperparameters, one selection per implementation
@@ -88,8 +90,10 @@ at `results/archives/tabpack-comparison-20261129-verified.zip` and was extracted
 under `results/comparison/imported-20261129/`. Local size is **110,826,215 bytes**;
 SHA-256 is
 `085ab8eab33f7048a7f3cf310584dd22f9dfc7bb130d4a5a903676b38f9497c0`, matching the
-Colab value. ZIP CRC validation passed for all 233 entries. This is local
-preservation; no GitHub publication of this archive is claimed.
+Colab value. ZIP CRC validation passed for all 233 entries. The archive is
+also a published asset of the
+[comparison-block-2026-11-29 release](https://github.com/MilordEv/rs-tabPack/releases/tag/comparison-block-2026-11-29);
+the server-reported digest and byte size match the preserved local file.
 
 The local verifier passed at `2026-11-29T17:38:20.771328` UTC on CPU, Python
 3.12.14 and PyTorch 2.7.1, importing the archived source snapshot. It checked

@@ -13,6 +13,9 @@ a parameter-matched single network. These experiments do not reproduce the
   independent, paired selection seeds, followed by conditional retrainings.
 - [Architecture extension](docs/ARCHITECTURE_STUDY.md): ReLU, GELU, SiLU,
   different widths and a single network selected using validation only.
+- [Activation study at N=16](docs/ACTIVATION_PROTOCOL.md): a bounded
+  ReLU/GELU/SiLU experiment with three full selection seeds per activation;
+  [standalone Colab notebook](notebooks/TabPack_activation_study.ipynb).
 - [Higgs Small study](docs/HIGGS_STUDY.md): `python scripts/fetch_higgs_data.py`, then
   `python scripts/run_higgs.py --device cuda --n-models 16`. The data source
   and SHA-256 checksums are in `data/higgs/SOURCE.json`. The completed T4
@@ -62,10 +65,12 @@ For the HSE cluster, execute the Python code from notebook sections 1 and 2 in a
 - `scripts/build_comparison_notebook.py` — rebuild the standalone notebook after changing the source.
 - `tests/` — correctness checks, including numerical comparison with the reference.
 
-Run tests with `python -m unittest discover -s tests -v`. The local
-29 November check ran 26 tests: **25 passed and one strict BF16 parity check
-was an expected failure**. The clean Colab snapshot ran 25 tests (24 passed,
-one expected failure); it did not contain the later execution-lock test.
+Run tests with `python -m unittest discover -s tests -v`. The latest local
+29 November activation-study suite ran **35 tests: 34 passed and one strict
+BF16 parity check was an expected failure**. Its Colab preflight ran nine
+activation-study tests, all passing. The earlier comparison-stage local check
+ran 26 tests (25 passed, one expected failure); its clean Colab snapshot ran
+25 tests (24 passed, one expected failure), without the later execution-lock test.
 The historical 16 November suite had 18 tests (17 passed, one expected failure).
 These counts refer to different source snapshots. Exact-score tie handling also differs from the reference; see
 the [agent audit](docs/AGENT_AUDIT.md) and experiment log. Rebuild the
@@ -92,9 +97,21 @@ training-time ratio is 1.05344. The configured operational point limits pass;
 statistical equivalence is not established. All eight training stages and GPU
 verification of six prediction files are complete. The archive is now
 preserved locally and independently verified, including CPU replay of all six
-saved predictors. This November 29 archive has not been published to GitHub.
+saved predictors. The unchanged archive is published in the private
+[November 29 comparison release](https://github.com/MilordEv/rs-tabPack/releases/tag/comparison-block-2026-11-29);
+its server-reported SHA-256 and size match the local file.
 Details are in [comparison results](docs/COMPARISON_RESULTS.md) and the
 [local report](reports/comparison_20261129/report.md).
+
+## Activation extension currently running
+
+The N=16 ReLU/GELU/SiLU study started around 18:05:43 UTC on November 29
+(21:05:43 Moscow). It uses the own implementation, selection seeds 10/20/30,
+common HP pools within each seed and a rotated execution order: nine complete
+selections, without conditional retrainings. Technical preflight passed; no
+full-study results or conclusions are claimed here yet. See the
+[fixed protocol](docs/ACTIVATION_PROTOCOL.md) and
+[standalone notebook](notebooks/TabPack_activation_study.ipynb).
 
 ## Historical checkpoint results
 
@@ -216,8 +233,8 @@ The November 16 archives are distributed as [GitHub Release assets](https://gith
 [download instructions and checksums](results/archives/README.md) are tracked
 in Git. The November 29 own-versus-author comparison is complete, and its
 archive is preserved and verified locally at
-`results/archives/tabpack-comparison-20261129-verified.zip`; it has not been
-published to GitHub. Retain the documented historical November 16 California
+`results/archives/tabpack-comparison-20261129-verified.zip` and in the
+[November 29 comparison release](https://github.com/MilordEv/rs-tabPack/releases/tag/comparison-block-2026-11-29). Retain the documented historical November 16 California
 artifact gaps. The measured comparison does not establish end-to-end
 equivalence or training reproducibility across all environments.
 

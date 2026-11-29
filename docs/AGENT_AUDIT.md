@@ -3,7 +3,9 @@
 Updated 29 November 2026 to reflect the verified November 16 block and the
 completed same-GPU comparison. Its archive is preserved locally, SHA-256 and
 ZIP integrity checked, and all six saved predictors replayed successfully on
-CPU using archived source. The new archive has not been published to GitHub.
+CPU using archived source. The unchanged archive is published in the private
+[November 29 comparison release](https://github.com/MilordEv/rs-tabPack/releases/tag/comparison-block-2026-11-29);
+its server-reported SHA-256 and size match the local copy.
 
 ## Scope of AI assistance and borrowed code
 
@@ -55,10 +57,13 @@ historical training run can be reconstructed exactly.
 ## Implementation checks and unresolved differences
 
 The recorded November 16 test run executed **18 tests: 17 passed and one was
-an expected failure**. The final November 29 local suite expanded to 26 tests:
-**25 passed and one expected failure**. The clean Colab source snapshot ran
-25 tests: **24 passed and one expected failure**; it did not contain the later
-execution-lock test. These are distinct source snapshots and test counts. The checks cover packed/exported prediction agreement,
+an expected failure**. The November 29 comparison-stage local suite expanded
+to 26 tests: **25 passed and one expected failure**. Its clean Colab source
+snapshot ran 25 tests: **24 passed and one expected failure**; it did not
+contain the later execution-lock test. The subsequent activation-study local
+suite ran **35 tests: 34 passed and one expected failure**; the Colab
+activation preflight ran nine tests, all passing. These are distinct source
+snapshots and test counts. The checks cover packed/exported prediction agreement,
 gradient and input independence, stopped-model freezing, checkpoint selection,
 parameter counts and numerical comparisons against the pinned reference.
 
@@ -151,4 +156,10 @@ Saved-array RMSEs matched; CPU replay differed from GPU predictions by at most
 `9.5367431640625e-7` (tolerance `1e-5`), with maximum absolute RMSE change
 `3.517670710273535e-9`. GPU replay had zero maximum difference. These are
 inference checks of preserved weights, not a new full training replication.
-No claim of GitHub publication is made for the November 29 archive.
+The comparison code/report package was pushed to `main` at commit
+`4d55fffcfce368cb74fbf62a45d34632a987c5d6`. The unchanged archive was then
+published in [comparison-block-2026-11-29](https://github.com/MilordEv/rs-tabPack/releases/tag/comparison-block-2026-11-29)
+with draft status false. The asset size and server SHA-256 matched the local
+file. The separate activation-study implementation was pushed at `a15afc7`;
+its full run was in progress from approximately 18:05:43 UTC. Passing
+activation preflight tests is not a claim of completed experimental results.

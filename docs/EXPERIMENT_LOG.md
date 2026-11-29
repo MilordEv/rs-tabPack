@@ -166,8 +166,10 @@ locally at `results/archives/tabpack-comparison-20261129-verified.zip` and
 extracted under `results/comparison/imported-20261129/`. Local checks confirmed
 110,826,215 bytes, SHA-256
 `085ab8eab33f7048a7f3cf310584dd22f9dfc7bb130d4a5a903676b38f9497c0`
-matching Colab, and valid CRC for all 233 ZIP entries. No GitHub publication
-of this new archive is claimed.
+matching Colab, and valid CRC for all 233 ZIP entries. The unchanged archive
+is now published in the private
+[comparison-block-2026-11-29 release](https://github.com/MilordEv/rs-tabPack/releases/tag/comparison-block-2026-11-29).
+The server-reported asset digest and size match these local values.
 
 The local CPU verifier passed at 17:38:20.771328 UTC using archived source:
 10 completion manifests, 21 source files, 8 canonical data files and all six
@@ -181,3 +183,27 @@ replication.
 report. The separately labelled UI-observation report in
 `reports/comparison_20261129_ui/` is retained with a superseded notice for
 historical provenance. The presentation was not changed.
+
+
+## 29 November 2026: publication and activation-study start
+
+The comparison implementation, verified results and documentation were pushed
+to `main` at commit `4d55fffcfce368cb74fbf62a45d34632a987c5d6`. The
+[comparison release](https://github.com/MilordEv/rs-tabPack/releases/tag/comparison-block-2026-11-29) was published with
+`draft=false`; its `tabpack-comparison-20261129-verified.zip` asset is
+110,826,215 bytes and has server digest
+`sha256:085ab8eab33f7048a7f3cf310584dd22f9dfc7bb130d4a5a903676b38f9497c0`.
+These match the independently checked local archive. The November 16 release
+and its original manifest remain separate.
+
+The new activation implementation was pushed at `a15afc7`. Its full study
+started around **18:05:43 UTC (21:05:43 Moscow)**: California, N=16, width 384,
+ReLU/GELU/SiLU, three full selections at seeds 10/20/30 per activation,
+rotated order and no conditional retraining. The fixed design is in
+`docs/ACTIVATION_PROTOCOL.md`; the standalone notebook is
+`notebooks/TabPack_activation_study.ipynb`.
+
+Local checks ran 35 tests: 34 passed and the known strict BF16 parity check
+was an expected failure. The Colab preflight ran nine activation-study tests,
+all passing. These are technical checks; no full activation result or
+conclusion is asserted by this start record. The presentation was not changed.

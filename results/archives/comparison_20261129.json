@@ -4,7 +4,7 @@
   "sha256": "085ab8eab33f7048a7f3cf310584dd22f9dfc7bb130d4a5a903676b38f9497c0",
   "zip_crc": "passed",
   "zip_entries": 233,
-  "storage": "local repository results/archives; not published to GitHub",
+  "storage": "local repository results/archives and private GitHub Release",
   "extracted_root": "results/comparison/imported-20261129",
   "run_dir": "results/comparison/imported-20261129/results/comparison/20261129-t4",
   "fingerprint": "ab33f5023bc06400adf95905caab01a47f77042af0ec07257d966039c353d4c9",
@@ -15,5 +15,15 @@
     "replay_max_abs_difference": 9.5367431640625e-07,
     "prediction_atol": 1e-05
   },
-  "report": "reports/comparison_20261129/report.md"
+  "report": "reports/comparison_20261129/report.md",
+  "publication": {
+    "release_tag": "comparison-block-2026-11-29",
+    "release_url": "https://github.com/MilordEv/rs-tabPack/releases/tag/comparison-block-2026-11-29",
+    "draft": false,
+    "asset_name": "tabpack-comparison-20261129-verified.zip",
+    "server_bytes": 110826215,
+    "server_digest": "sha256:085ab8eab33f7048a7f3cf310584dd22f9dfc7bb130d4a5a903676b38f9497c0",
+    "matches_local_archive": true,
+    "comparison_commit": "4d55fffcfce368cb74fbf62a45d34632a987c5d6"
+  }
 }
