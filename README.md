@@ -127,7 +127,7 @@ See [activation results](docs/ACTIVATION_RESULTS.md),
 the [fixed protocol](docs/ACTIVATION_PROTOCOL.md) and
 [standalone notebook](notebooks/TabPack_activation_study.ipynb).
 
-## Post-hoc compression: local computation and verification complete
+## Post-hoc compression: verified and published
 
 Three saved ReLU ensembles from the N=16 activation study were compressed to
 exactly 1, 2 or 4 selected checkpoints and compared with their full parents
@@ -141,8 +141,10 @@ selected four checkpoints for seeds 10/20 and the full parent for seed 30.
 The threshold was not adjusted using test results. Independent verification
 passed for all 12 exported predictors and 24 validation/test arrays, including
 actual checkpoint weights. The [report and plots](reports/compression_20261129/report.md)
-and [result interpretation](docs/COMPRESSION_RESULTS.md) are available locally.
-Publication of the separate compression archive is still pending.
+and [result interpretation](docs/COMPRESSION_RESULTS.md) are committed.
+The self-contained archive is published in the private
+[compression-block-2026-11-29 release](https://github.com/MilordEv/rs-tabPack/releases/tag/compression-block-2026-11-29).
+Isolated archive replay passed; GitHub size and SHA-256 match the local ZIP.
 
 This is compression of already selected checkpoints, not a smaller initial
 candidate-pool experiment or an online ensemble-size cap. Training costs are

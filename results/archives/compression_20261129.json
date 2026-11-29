@@ -11,11 +11,19 @@
   "run_dir": "results/compression/20261129-cpu",
   "report": "reports/compression_20261129/report.md",
   "publication": {
-    "status": "pending"
+    "status": "verified",
+    "release_tag": "compression-block-2026-11-29",
+    "release_url": "https://github.com/MilordEv/rs-tabPack/releases/tag/compression-block-2026-11-29",
+    "draft": false,
+    "asset_name": "tabpack-compression-20261129-verified.zip",
+    "asset_state": "uploaded",
+    "server_bytes": 65150312,
+    "server_digest": "sha256:654e93d0dafaf04c673d930d4d6754c907c436a513ec828b49510c81f9370a4a",
+    "matches_local_archive": true,
+    "target_commit": "9236fce8e983f464e6234be9dbafd27fd25fccb7",
+    "verified_utc": "2026-11-29T19:39:10.435035+00:00"
   },
-  "pending": [
-    "GitHub publication and server digest verification"
-  ],
+  "pending": [],
   "isolated_archive_replay": {
     "status": "passed",
     "verified_at_utc": "2026-11-29T19:32:47.939799+00:00",
@@ -26,5 +34,18 @@
     "prediction_atol": 1e-05,
     "ensemble_max_abs_difference": 1.1920928955078125e-06,
     "member_max_abs_difference": 2.6226043701171875e-06
+  },
+  "isolated_report_reproduction": {
+    "status": "passed",
+    "byte_identical_outputs": 7,
+    "files": [
+      "per_condition.csv",
+      "aggregate.csv",
+      "validation_policy.csv",
+      "analysis.json",
+      "report.md",
+      "quality_size.png",
+      "parameters_quality.png"
+    ]
   }
 }

@@ -101,13 +101,20 @@ python scripts/verify_activation_study.py \
 The verifier uses the run's archived `source_snapshot` by default. The
 November 16 `SHA256SUMS` and `manifest.json` do not describe this new archive.
 
-## November 29 post-hoc compression (locally verified)
+## November 29 post-hoc compression (verified and published)
 
 `tabpack-compression-20261129-verified.zip` contains 12 exported predictors:
 exactly 1/2/4 checkpoints and the unchanged full parent for ReLU selection
 seeds 10/20/30. It includes canonical California data, preprocessing, parent
 evidence, frozen sources/protocol, predictions, reports and file hashes.
-No new training was performed. Publication is pending.
+No new training was performed. The archive is published in the private
+[compression-block-2026-11-29 release](https://github.com/MilordEv/rs-tabPack/releases/tag/compression-block-2026-11-29).
+GitHub confirmed draft=false, asset state=uploaded and matching bytes/SHA-256.
+
+```sh
+gh release download compression-block-2026-11-29 --repo MilordEv/rs-tabPack \
+  --pattern tabpack-compression-20261129-verified.zip --dir results/archives
+```
 
 Size: 65,150,312 bytes; SHA-256:
 `654e93d0dafaf04c673d930d4d6754c907c436a513ec828b49510c81f9370a4a`.

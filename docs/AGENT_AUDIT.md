@@ -207,3 +207,41 @@ and CPU evidence. All activation-block completion criteria are satisfied;
 this does not close the separate width or large-single-network hypotheses.
 See `results/archives/activation_20261129.json` and
 `docs/ACTIVATION_RESULTS.md` for this explicitly scoped status.
+
+
+## Post-hoc compression block completed on November 29
+
+The user authorized a bounded one-hour continuation. The scope was frozen
+in protocol commit `39376b2` before evaluation: California ReLU, the three
+existing N=16 parent selections, exact subset sizes 1/2/4/full. Three agents
+prepared the runner/tests, independent verifier/report, and protocol/results
+documentation; the orchestrator reviewed, executed and integrated the work.
+No training, Colab session, presentation edits or unrelated hypotheses were
+added. Untracked CONTRIBUTIONS_AND_PLAN.md and NEXT_STEPS.md were preserved.
+
+Eight tests passed before execution. Selection decisions for every seed were
+saved before test-array evaluation. All 12 reduced/full predictors were
+exported with original checkpoint weights. Independent verification checked
+102 manifest files, exact checkpoint tensors, canonical labels, greedy paths,
+parameter counts and 24 validation/test arrays. Maximum ensemble replay
+difference was 1.1920928955078125e-6; maximum checkpoint replay difference
+was 2.6226043701171875e-6, below the fixed tolerance 1e-5.
+
+K=4 yielded mean test RMSE 0.424936 vs full 0.421892, mean paired relative
+degradation +0.720%, and mean retained logical parameters 43.4%.
+The frozen validation-only policy selected 4/4/full, with mean paired test
+degradation +0.406% and retained logical parameters 68.4%. These are
+exploratory observations, not proof of equivalence. Latency and GPU memory
+were not measured, and past training costs are unchanged.
+
+The 65,150,312-byte archive passed CRC for 122 entries and 121 per-file hashes.
+An isolated extraction replayed all models with archived source/data; seven
+regenerated report/table/plot files were byte-identical. Additional isolated
+verification is committed separately; the ZIP was not altered after packaging.
+Code, results and evidence were published at `9236fce8e983f464e6234be9dbafd27fd25fccb7`.
+The private release is
+[compression-block-2026-11-29](https://github.com/MilordEv/rs-tabPack/releases/tag/compression-block-2026-11-29).
+GitHub confirmed draft=false, uploaded asset state and matching size/SHA-256
+`654e93d0dafaf04c673d930d4d6754c907c436a513ec828b49510c81f9370a4a`.
+See results/archives/compression_20261129.json for machine-readable evidence.
+This closes only the specified post-hoc compression block.
