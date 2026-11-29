@@ -103,14 +103,22 @@ its server-reported SHA-256 and size match the local file.
 Details are in [comparison results](docs/COMPARISON_RESULTS.md) and the
 [local report](reports/comparison_20261129/report.md).
 
-## Activation extension currently running
+## Activation extension: nine full trainings completed
 
-The N=16 ReLU/GELU/SiLU study started around 18:05:43 UTC on November 29
-(21:05:43 Moscow). It uses the own implementation, selection seeds 10/20/30,
-common HP pools within each seed and a rotated execution order: nine complete
-selections, without conditional retrainings. Technical preflight passed; no
-full-study results or conclusions are claimed here yet. See the
-[fixed protocol](docs/ACTIVATION_PROTOCOL.md) and
+The November 29 N=16 study completed all nine full selections on California:
+ReLU/GELU/SiLU, width 384, own implementation, selection seeds 10/20/30,
+common HP pools within each seed and rotated execution order, without
+conditional retraining. Mean test RMSE ± population SD is **0.421892 ±
+0.003383 (ReLU)**, **0.430354 ± 0.001945 (GELU)** and **0.431176 ± 0.001048
+(SiLU)**. Both alternatives were worse on validation/test and slower in all
+three paired seeds. This is an exploratory negative result under a common
+HP sampler, not evidence of universal activation superiority.
+
+GPU verification passed for nine models and 18 validation/test prediction
+arrays, with replay difference 0. The verified archive exists in Colab;
+local preservation, independent CPU verification and publication of this new
+archive are still pending confirmation. See [activation results](docs/ACTIVATION_RESULTS.md),
+the [fixed protocol](docs/ACTIVATION_PROTOCOL.md) and
 [standalone notebook](notebooks/TabPack_activation_study.ipynb).
 
 ## Historical checkpoint results

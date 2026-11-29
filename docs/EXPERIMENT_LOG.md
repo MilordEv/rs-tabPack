@@ -207,3 +207,31 @@ Local checks ran 35 tests: 34 passed and the known strict BF16 parity check
 was an expected failure. The Colab preflight ran nine activation-study tests,
 all passing. These are technical checks; no full activation result or
 conclusion is asserted by this start record. The presentation was not changed.
+
+
+## 29 November 2026: nine activation selections completed and GPU verified
+
+All nine full N=16 activation trainings completed: California, own implementation,
+width 384, ReLU/GELU/SiLU, selection seeds 10/20/30, no conditional retraining.
+The full training stage took 1531.9225 seconds. Mean test RMSE ± population SD
+was 0.421892 ± 0.003383 (ReLU), 0.430354 ± 0.001945 (GELU), and
+0.431176 ± 0.001048 (SiLU). Both alternatives had higher validation/test RMSE
+and longer training time in all three paired seeds. Mean paired test gaps were
++0.008461 (GELU−ReLU) and +0.009284 (SiLU−ReLU). These are exploratory
+observations under the fixed common HP sampler, not a general superiority claim.
+
+GPU verification passed for nine models and 18 validation/test prediction
+arrays; maximum inference replay difference was 0. The report initially failed
+because an inherited matplotlib inline backend was unavailable in the isolated
+venv. The report script now selects Agg before importing matplotlib; report
+generation then succeeded without retraining.
+
+The archive `/content/tabpack-activation-20261129-verified.zip` was created in
+Colab: 113537786 bytes, SHA-256
+`fd27232b6ba5b5e3e9408cb27c23ded90c347b333417a56586a43e8b4e71ece0`.
+At this record's creation, local preservation, independent local verification
+and publication of the activation archive are pending confirmation. The block
+is not yet claimed closed under the protocol's preservation requirements.
+`docs/ACTIVATION_RESULTS.md` records quality, cost, selected-checkpoint diversity
+and limitations. The expected local report path after import is
+`reports/activation_20261129/report.md`. The presentation was not changed.

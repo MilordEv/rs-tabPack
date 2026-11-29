@@ -163,3 +163,32 @@ with draft status false. The asset size and server SHA-256 matched the local
 file. The separate activation-study implementation was pushed at `a15afc7`;
 its full run was in progress from approximately 18:05:43 UTC. Passing
 activation preflight tests is not a claim of completed experimental results.
+
+## Activation block: full training completed on November 29
+
+All nine full selections (California, own implementation, N=16, width 384,
+ReLU/GELU/SiLU, seeds 10/20/30) completed on the same T4. The full stage took
+1531.9225 seconds. GPU verification replayed nine saved predictors on both
+validation and test, including every selected checkpoint: 18 split arrays,
+with zero maximum replay difference. No training was repeated after viewing
+the test results. This block evaluates full selections directly, without
+conditional retrainings.
+
+The report initially failed because Colab exported an inline Matplotlib
+backend absent from the isolated venv. The reporting script now sets
+`MPLBACKEND=Agg` before importing Matplotlib. An existing-smoke subprocess
+test with an invalid inherited backend passed, and the embedded notebook
+sources were rebuilt and checked. Only reporting was rerun on Colab; the
+training source snapshot and experimental artifacts were unchanged. The
+original failure and successful recovery are retained in the logs/status.
+The correction was pushed at `1586bb4`.
+
+The completed archive is 113,537,786 bytes with SHA-256
+`fd27232b6ba5b5e3e9408cb27c23ded90c347b333417a56586a43e8b4e71ece0`.
+At this checkpoint it is confirmed in Colab only. Standard `files.download`
+did not produce a local Downloads file, and browser control was handed to
+the user for a manual download. Google Drive was not mounted. Local integrity
+checking, CPU replay and release publication remain pending; the GPU results
+alone do not satisfy the protocol's off-runtime preservation criterion.
+See `results/archives/activation_20261129.json` and
+`docs/ACTIVATION_RESULTS.md` for this explicitly scoped status.

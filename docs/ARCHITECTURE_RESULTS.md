@@ -58,5 +58,15 @@ The completed pilot is preserved in
 `tabpack-verified-local-20261116-complete-architecture.zip`, available in the
 private repository's [November 16 release](https://github.com/MilordEv/rs-tabPack/releases/tag/experiment-block-2026-11-16).
 Download instructions and checksums are in `results/archives/README.md`.
-Repeating these comparisons at N=16 would be an additional scale extension,
-not completion of missing N=2 pilot cells.
+The N=16 activation extension completed all nine full trainings on November 29:
+ReLU/GELU/SiLU at width 384, selection seeds 10/20/30, with GPU replay verified.
+Mean test RMSE was 0.421892 / 0.430354 / 0.431176 respectively; both alternatives
+were worse and slower in all three paired seeds. See the separate
+[activation results](ACTIVATION_RESULTS.md) and [protocol](ACTIVATION_PROTOCOL.md).
+The new archive still requires confirmed preservation outside Colab and local
+verification. These runs use a different device, scale and seeds from this
+pilot; their means and SD must not be pooled with the N=2 results above.
+
+The N=16 width and parameter-matched single-network comparisons were outside
+that activation block and remain possible additional extensions. They are not
+missing cells of the completed N=2 pilot.
