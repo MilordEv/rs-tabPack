@@ -16,5 +16,6 @@ results/quick-*/
 /results/validation/
 /results/scale_study/
 /results/architecture/
+/results/activation/
 /results/higgs-runs/
 /results/archives/*.zip
