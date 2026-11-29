@@ -17,7 +17,7 @@ a parameter-matched single network. These experiments do not reproduce the
   ReLU/GELU/SiLU experiment with three full selection seeds per activation;
   [standalone Colab notebook](notebooks/TabPack_activation_study.ipynb).
 - [Post-hoc ensemble compression](docs/COMPRESSION_PROTOCOL.md): exact 1/2/4-checkpoint subsets of three saved ReLU ensembles, without retraining; [results](docs/COMPRESSION_RESULTS.md).
-- [N=16 width study](docs/WIDTH_PROTOCOL.md): ReLU widths 256/384/512, three matched pool seeds and fresh width-384 controls; [standalone notebook](notebooks/TabPack_width_study.ipynb). All nine trainings, GPU replay and independent local CPU replay passed; [verified results](docs/WIDTH_RESULTS.md) and [report](reports/width_20261129/report.md). Archive publication is pending.
+- [N=16 width study](docs/WIDTH_PROTOCOL.md): ReLU widths 256/384/512, three matched pool seeds and fresh width-384 controls; [standalone notebook](notebooks/TabPack_width_study.ipynb). All nine trainings, GPU replay and independent local CPU replay passed; [verified results](docs/WIDTH_RESULTS.md) and [report](reports/width_20261129/report.md). The unchanged archive is published in the private [release](https://github.com/MilordEv/rs-tabPack/releases/tag/width-block-2026-11-29); server size and SHA-256 match. This width block is complete.
 - [Higgs Small study](docs/HIGGS_STUDY.md): `python scripts/fetch_higgs_data.py`, then
   `python scripts/run_higgs.py --device cuda --n-models 16`. The data source
   and SHA-256 checksums are in `data/higgs/SOURCE.json`. The completed T4

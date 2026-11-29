@@ -137,12 +137,14 @@ The ZIP's `ARCHIVE_README.md` describes reproduction. The ZIP remains
 unchanged after packaging; the additional isolated-replay evidence is kept
 in Git under `reports/compression_20261129/evidence/verification-isolated.json`.
 
-## Width study: locally verified archive
+## Width study: verified and published archive
 
 `tabpack-width-20261129-verified.zip` preserves the exact downloaded bytes:
 129,882,724 bytes, 251 entries, CRC and 250 payload-file hashes passed.
 SHA-256: `fa631730e69cd08441cdaeed091c05172831d8fe3b1b739a2ee969ede32f8a47`.
-Publication and server digest verification are pending.
+The unchanged ZIP is available in the private [width release](https://github.com/MilordEv/rs-tabPack/releases/tag/width-block-2026-11-29).
+The release is published (not draft), the asset state is uploaded, and the
+server-reported size and SHA-256 match the verified local file. The block is complete.
 
 GPU and independent local CPU replay passed for all nine models and 18 arrays.
 See [metadata](width_20261129.json), [report](../../reports/width_20261129/report.md)

@@ -76,7 +76,8 @@ The N=16 width comparison was subsequently run as a separate block: all nine
 fresh full selections at widths 256/384/512 and seeds 10/20/30 completed on
 T4. GPU replay and independent local CPU replay passed for all nine models
 and 18 split arrays. The unchanged archive passed SHA-256 and integrity checks;
-archive publication is pending. See [width results](WIDTH_RESULTS.md)
+the unchanged archive is published in the private [width release](https://github.com/MilordEv/rs-tabPack/releases/tag/width-block-2026-11-29)
+with matching server size and SHA-256. This width block is complete. See [width results](WIDTH_RESULTS.md)
 for the verified report and limitations. The N=16
 parameter-matched single-network comparison remains unrun. Neither is a
 missing cell of the completed N=2 pilot.

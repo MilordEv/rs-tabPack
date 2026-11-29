@@ -323,3 +323,16 @@ The final report was rebuilt under `reports/width_20261129`; an independent
 agent checked 135/135 preliminary numeric fields, nine unique-model counts
 and both figures against the archive. No scientific source, protocol, original
 ZIP or presentation was changed. Archive publication remains the final step.
+
+
+### Width publication verified — 2026-11-30
+
+The unchanged archive is published in the private [width release](https://github.com/MilordEv/rs-tabPack/releases/tag/width-block-2026-11-29),
+targeting result commit `a0154cb9fd04b058c80119559d6be095058746a7`. GitHub API readback confirmed
+`draft=false`, asset `state=uploaded`, 129,882,724 bytes and server digest
+`sha256:fa631730e69cd08441cdaeed091c05172831d8fe3b1b739a2ee969ede32f8a47` matching the local ZIP. Publication evidence is recorded in
+`results/archives/width_20261129.json`. The width block now meets its completion
+criteria: full runs, GPU replay, local preservation, independent CPU replay,
+final analysis and verified remote archival. Earlier pending entries describe
+historical stages and are superseded by this entry. The N=16 single-network
+experiment remains outside this completed block.

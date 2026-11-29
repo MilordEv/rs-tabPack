@@ -6,16 +6,24 @@
   "zip_crc": "passed",
   "payload_files_checked": 250,
   "imported_utc": "2026-11-29T21:34:29.099747+00:00",
-  "extracted_root": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/width/imported-20261129",
-  "run_dir": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4",
-  "report": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/reports/width_20261129/report.md",
-  "status": "locally_verified",
+  "extracted_root": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/width/imported-20261129",
+  "run_dir": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4",
+  "report": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/reports/width_20261129/report.md",
+  "status": "complete",
   "publication": {
-    "status": "pending"
+    "status": "verified",
+    "release_url": "https://github.com/MilordEv/rs-tabPack/releases/tag/width-block-2026-11-29",
+    "target_commit": "a0154cb9fd04b058c80119559d6be095058746a7",
+    "tag": "width-block-2026-11-29",
+    "asset": {
+      "digest": "sha256:fa631730e69cd08441cdaeed091c05172831d8fe3b1b739a2ee969ede32f8a47",
+      "name": "tabpack-width-20261129-verified.zip",
+      "size": 129882724,
+      "state": "uploaded"
+    },
+    "verified_at_utc": "2026-11-29T21:46:29.919307+00:00"
   },
-  "pending": [
-    "GitHub publication and server digest verification"
-  ],
+  "pending": [],
   "verification_cpu": {
     "status": "passed",
     "verified_at_utc": "2026-11-29T21:34:32.628482+00:00",
@@ -26,47 +34,47 @@
     "sklearn": "1.6.1",
     "manifests": [
       {
-        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/inputs-complete.json",
+        "path": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/inputs-complete.json",
         "files_checked": 3
       },
       {
-        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/experiment-complete.json",
+        "path": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/experiment-complete.json",
         "files_checked": 3
       },
       {
-        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-256/seed-10/run-complete.json",
+        "path": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-256/seed-10/run-complete.json",
         "files_checked": 5
       },
       {
-        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-256/seed-20/run-complete.json",
+        "path": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-256/seed-20/run-complete.json",
         "files_checked": 5
       },
       {
-        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-256/seed-30/run-complete.json",
+        "path": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-256/seed-30/run-complete.json",
         "files_checked": 5
       },
       {
-        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-384/seed-10/run-complete.json",
+        "path": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-384/seed-10/run-complete.json",
         "files_checked": 5
       },
       {
-        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-384/seed-20/run-complete.json",
+        "path": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-384/seed-20/run-complete.json",
         "files_checked": 5
       },
       {
-        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-384/seed-30/run-complete.json",
+        "path": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-384/seed-30/run-complete.json",
         "files_checked": 5
       },
       {
-        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-512/seed-10/run-complete.json",
+        "path": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-512/seed-10/run-complete.json",
         "files_checked": 5
       },
       {
-        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-512/seed-20/run-complete.json",
+        "path": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-512/seed-20/run-complete.json",
         "files_checked": 5
       },
       {
-        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-512/seed-30/run-complete.json",
+        "path": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4/width-512/seed-30/run-complete.json",
         "files_checked": 5
       }
     ],
@@ -690,7 +698,7 @@
     ],
     "fingerprint": "ed38c48c5a8384dd6a1a60aa85789c0f5316e135cd86793dc48b1c31d27a5472",
     "quick": false,
-    "run_dir": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4",
+    "run_dir": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/width/imported-20261129/results/width/20261129-t4",
     "source_files_checked": 25,
     "canonical_data_files_checked": 8,
     "prediction_atol": 1e-05,
