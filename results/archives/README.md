@@ -100,3 +100,32 @@ python scripts/verify_activation_study.py \
 
 The verifier uses the run's archived `source_snapshot` by default. The
 November 16 `SHA256SUMS` and `manifest.json` do not describe this new archive.
+
+## November 29 post-hoc compression (locally verified)
+
+`tabpack-compression-20261129-verified.zip` contains 12 exported predictors:
+exactly 1/2/4 checkpoints and the unchanged full parent for ReLU selection
+seeds 10/20/30. It includes canonical California data, preprocessing, parent
+evidence, frozen sources/protocol, predictions, reports and file hashes.
+No new training was performed. Publication is pending.
+
+Size: 65,150,312 bytes; SHA-256:
+`654e93d0dafaf04c673d930d4d6754c907c436a513ec828b49510c81f9370a4a`.
+All 122 ZIP entries passed CRC checks; 121 payload files also passed their
+individual hashes. After isolated extraction, the archived verifier replayed
+all 12 models and 24 validation/test arrays using only archived sources/data.
+See [compression_20261129.json](compression_20261129.json) for verification
+and publication metadata, and the [report](../../reports/compression_20261129/report.md).
+
+After downloading and extracting into a separate directory, run from its root:
+
+```sh
+python results/compression/20261129-cpu/source_snapshot/scripts/verify_compression_study.py \
+  --run-dir results/compression/20261129-cpu --output verification-local.json
+```
+
+Python 3.12.14, torch 2.7.1, numpy 2.2.6 and scikit-learn 1.6.1 were used
+for local replay. Plot regeneration additionally uses matplotlib 3.11.2.
+The ZIP's `ARCHIVE_README.md` describes reproduction. The ZIP remains
+unchanged after packaging; the additional isolated-replay evidence is kept
+in Git under `reports/compression_20261129/evidence/verification-isolated.json`.

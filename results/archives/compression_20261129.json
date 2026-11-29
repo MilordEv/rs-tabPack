@@ -1,0 +1,30 @@
+{
+  "archive": "tabpack-compression-20261129-verified.zip",
+  "bytes": 65150312,
+  "sha256": "654e93d0dafaf04c673d930d4d6754c907c436a513ec828b49510c81f9370a4a",
+  "zip_entries": 122,
+  "zip_crc": "passed",
+  "archive_file_hashes_checked": 121,
+  "fingerprint": "fbfe4d3cf76619f085ebf4371812b626d8078e99021b9b2a140406d4a62a7636",
+  "completed_conditions": 12,
+  "training_runs": 0,
+  "run_dir": "results/compression/20261129-cpu",
+  "report": "reports/compression_20261129/report.md",
+  "publication": {
+    "status": "pending"
+  },
+  "pending": [
+    "GitHub publication and server digest verification"
+  ],
+  "isolated_archive_replay": {
+    "status": "passed",
+    "verified_at_utc": "2026-11-29T19:32:47.939799+00:00",
+    "completed_conditions": 12,
+    "split_prediction_arrays_checked": 24,
+    "manifest_files_checked": 102,
+    "actual_model_weights_checked": true,
+    "prediction_atol": 1e-05,
+    "ensemble_max_abs_difference": 1.1920928955078125e-06,
+    "member_max_abs_difference": 2.6226043701171875e-06
+  }
+}

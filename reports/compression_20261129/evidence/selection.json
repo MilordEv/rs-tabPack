@@ -1,0 +1,487 @@
+{
+  "fingerprint": "fbfe4d3cf76619f085ebf4371812b626d8078e99021b9b2a140406d4a62a7636",
+  "selection_rule": "Exact-cardinality forward greedy without replacement; float64 validation MSE; ties choose lowest original column index; no early stop",
+  "frozen_utc": "2026-11-29T19:30:09.288481+00:00",
+  "seeds": [
+    {
+      "selection_seed": 10,
+      "candidate_count": 10,
+      "greedy_columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "greedy_trace": [
+        {
+          "size": 1,
+          "selected_column": 0,
+          "validation_mse": 0.2050329839710322,
+          "validation_rmse": 0.4528056801443995
+        },
+        {
+          "size": 2,
+          "selected_column": 1,
+          "validation_mse": 0.1963287702401987,
+          "validation_rmse": 0.4430900249838612
+        },
+        {
+          "size": 3,
+          "selected_column": 2,
+          "validation_mse": 0.19221657711428802,
+          "validation_rmse": 0.4384251100408005
+        },
+        {
+          "size": 4,
+          "selected_column": 3,
+          "validation_mse": 0.18806077103591246,
+          "validation_rmse": 0.4336597410826978
+        }
+      ],
+      "full_validation_rmse": 0.4308624341431556,
+      "conditions": {
+        "1": [
+          0
+        ],
+        "2": [
+          0,
+          1
+        ],
+        "4": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "full": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "validation_rmse_by_size": {
+        "1": 0.4528056801443995,
+        "2": 0.4430900249838612,
+        "4": 0.4336597410826978,
+        "full": 0.4308624341431556
+      },
+      "validation_policy_size_label": "4",
+      "condition_metadata": {
+        "1": {
+          "selected_columns": [
+            0
+          ],
+          "original_model_ids": [
+            7
+          ],
+          "member_steps": [
+            832
+          ]
+        },
+        "2": {
+          "selected_columns": [
+            0,
+            1
+          ],
+          "original_model_ids": [
+            7,
+            13
+          ],
+          "member_steps": [
+            832,
+            2236
+          ]
+        },
+        "4": {
+          "selected_columns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "original_model_ids": [
+            7,
+            13,
+            14,
+            8
+          ],
+          "member_steps": [
+            832,
+            2236,
+            2496,
+            2756
+          ]
+        },
+        "full": {
+          "selected_columns": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "original_model_ids": [
+            7,
+            13,
+            14,
+            8,
+            6,
+            7,
+            3,
+            13,
+            8,
+            14
+          ],
+          "member_steps": [
+            832,
+            2236,
+            2496,
+            2756,
+            728,
+            1612,
+            2704,
+            2028,
+            2340,
+            2392
+          ]
+        }
+      }
+    },
+    {
+      "selection_seed": 20,
+      "candidate_count": 6,
+      "greedy_columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "greedy_trace": [
+        {
+          "size": 1,
+          "selected_column": 0,
+          "validation_mse": 0.2019477631396545,
+          "validation_rmse": 0.4493859845830247
+        },
+        {
+          "size": 2,
+          "selected_column": 1,
+          "validation_mse": 0.19217809707095776,
+          "validation_rmse": 0.43838122344707897
+        },
+        {
+          "size": 3,
+          "selected_column": 2,
+          "validation_mse": 0.18582256702576402,
+          "validation_rmse": 0.4310714175467495
+        },
+        {
+          "size": 4,
+          "selected_column": 3,
+          "validation_mse": 0.1853454296384088,
+          "validation_rmse": 0.430517629881064
+        }
+      ],
+      "full_validation_rmse": 0.42940616221442557,
+      "conditions": {
+        "1": [
+          0
+        ],
+        "2": [
+          0,
+          1
+        ],
+        "4": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "full": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "validation_rmse_by_size": {
+        "1": 0.4493859845830247,
+        "2": 0.43838122344707897,
+        "4": 0.430517629881064,
+        "full": 0.42940616221442557
+      },
+      "validation_policy_size_label": "4",
+      "condition_metadata": {
+        "1": {
+          "selected_columns": [
+            0
+          ],
+          "original_model_ids": [
+            3
+          ],
+          "member_steps": [
+            884
+          ]
+        },
+        "2": {
+          "selected_columns": [
+            0,
+            1
+          ],
+          "original_model_ids": [
+            3,
+            11
+          ],
+          "member_steps": [
+            884,
+            1820
+          ]
+        },
+        "4": {
+          "selected_columns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "original_model_ids": [
+            3,
+            11,
+            10,
+            7
+          ],
+          "member_steps": [
+            884,
+            1820,
+            2912,
+            1144
+          ]
+        },
+        "full": {
+          "selected_columns": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "original_model_ids": [
+            3,
+            11,
+            10,
+            7,
+            12,
+            3
+          ],
+          "member_steps": [
+            884,
+            1820,
+            2912,
+            1144,
+            2236,
+            1560
+          ]
+        }
+      }
+    },
+    {
+      "selection_seed": 30,
+      "candidate_count": 17,
+      "greedy_columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "greedy_trace": [
+        {
+          "size": 1,
+          "selected_column": 0,
+          "validation_mse": 0.19976443308720304,
+          "validation_rmse": 0.4469501460870139
+        },
+        {
+          "size": 2,
+          "selected_column": 1,
+          "validation_mse": 0.19203445746748637,
+          "validation_rmse": 0.438217363265636
+        },
+        {
+          "size": 3,
+          "selected_column": 2,
+          "validation_mse": 0.18919198081000477,
+          "validation_rmse": 0.43496204525223203
+        },
+        {
+          "size": 4,
+          "selected_column": 3,
+          "validation_mse": 0.18697811331553016,
+          "validation_rmse": 0.4324096591376402
+        }
+      ],
+      "full_validation_rmse": 0.4278213589239765,
+      "conditions": {
+        "1": [
+          0
+        ],
+        "2": [
+          0,
+          1
+        ],
+        "4": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "full": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "validation_rmse_by_size": {
+        "1": 0.4469501460870139,
+        "2": 0.438217363265636,
+        "4": 0.4324096591376402,
+        "full": 0.4278213589239765
+      },
+      "validation_policy_size_label": "full",
+      "condition_metadata": {
+        "1": {
+          "selected_columns": [
+            0
+          ],
+          "original_model_ids": [
+            13
+          ],
+          "member_steps": [
+            572
+          ]
+        },
+        "2": {
+          "selected_columns": [
+            0,
+            1
+          ],
+          "original_model_ids": [
+            13,
+            11
+          ],
+          "member_steps": [
+            572,
+            728
+          ]
+        },
+        "4": {
+          "selected_columns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "original_model_ids": [
+            13,
+            11,
+            0,
+            13
+          ],
+          "member_steps": [
+            572,
+            728,
+            1196,
+            1352
+          ]
+        },
+        "full": {
+          "selected_columns": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "original_model_ids": [
+            13,
+            11,
+            0,
+            13,
+            15,
+            0,
+            1,
+            13,
+            14,
+            10,
+            13,
+            11,
+            0,
+            1,
+            13,
+            8,
+            0
+          ],
+          "member_steps": [
+            572,
+            728,
+            1196,
+            1352,
+            2652,
+            780,
+            1196,
+            832,
+            1404,
+            1248,
+            1404,
+            1040,
+            1508,
+            1976,
+            624,
+            1092,
+            1352
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -16,6 +16,7 @@ a parameter-matched single network. These experiments do not reproduce the
 - [Activation study at N=16](docs/ACTIVATION_PROTOCOL.md): a bounded
   ReLU/GELU/SiLU experiment with three full selection seeds per activation;
   [standalone Colab notebook](notebooks/TabPack_activation_study.ipynb).
+- [Post-hoc ensemble compression](docs/COMPRESSION_PROTOCOL.md): exact 1/2/4-checkpoint subsets of three saved ReLU ensembles, without retraining; [results](docs/COMPRESSION_RESULTS.md).
 - [Higgs Small study](docs/HIGGS_STUDY.md): `python scripts/fetch_higgs_data.py`, then
   `python scripts/run_higgs.py --device cuda --n-models 16`. The data source
   and SHA-256 checksums are in `data/higgs/SOURCE.json`. The completed T4
@@ -125,6 +126,28 @@ verified file. This activation block is complete under its protocol criteria.
 See [activation results](docs/ACTIVATION_RESULTS.md),
 the [fixed protocol](docs/ACTIVATION_PROTOCOL.md) and
 [standalone notebook](notebooks/TabPack_activation_study.ipynb).
+
+## Post-hoc compression: local computation and verification complete
+
+Three saved ReLU ensembles from the N=16 activation study were compressed to
+exactly 1, 2 or 4 selected checkpoints and compared with their full parents
+(10/6/17 checkpoints). No models were trained. Four checkpoints gave mean
+relative test RMSE degradation **+0.720%** (maximum **+0.942%** across seeds),
+while retaining mean **43.4% of logical parameters** and **42.6% of serialized
+model size**. These are averages of within-seed ratios.
+
+The fixed validation-only rule allowing at most 1% validation RMSE degradation
+selected four checkpoints for seeds 10/20 and the full parent for seed 30.
+The threshold was not adjusted using test results. Independent verification
+passed for all 12 exported predictors and 24 validation/test arrays, including
+actual checkpoint weights. The [report and plots](reports/compression_20261129/report.md)
+and [result interpretation](docs/COMPRESSION_RESULTS.md) are available locally.
+Publication of the separate compression archive is still pending.
+
+This is compression of already selected checkpoints, not a smaller initial
+candidate-pool experiment or an online ensemble-size cap. Training costs are
+unchanged; inference latency and GPU memory were not measured. Parameter/file
+reductions do not by themselves establish a speed or memory improvement.
 
 ## Historical checkpoint results
 

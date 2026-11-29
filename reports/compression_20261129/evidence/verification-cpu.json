@@ -1,0 +1,211 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-29T19:30:22.162939+00:00",
+  "device": "cpu",
+  "fingerprint": "fbfe4d3cf76619f085ebf4371812b626d8078e99021b9b2a140406d4a62a7636",
+  "completed_conditions": 12,
+  "split_prediction_arrays_checked": 24,
+  "manifest_files_checked": 102,
+  "selection_seeds_checked": [
+    10,
+    20,
+    30
+  ],
+  "actual_model_weights_checked": true,
+  "prediction_atol": 1e-05,
+  "predictions": [
+    {
+      "selection_seed": 10,
+      "size_label": "1",
+      "split": "val",
+      "rows": 3303,
+      "replay_max_abs_difference": 1.0728836059570312e-06,
+      "member_replay_max_abs_difference": 1.0728836059570312e-06
+    },
+    {
+      "selection_seed": 10,
+      "size_label": "1",
+      "split": "test",
+      "rows": 4128,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "member_replay_max_abs_difference": 9.5367431640625e-07
+    },
+    {
+      "selection_seed": 10,
+      "size_label": "2",
+      "split": "val",
+      "rows": 3303,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "member_replay_max_abs_difference": 1.0728836059570312e-06
+    },
+    {
+      "selection_seed": 10,
+      "size_label": "2",
+      "split": "test",
+      "rows": 4128,
+      "replay_max_abs_difference": 1.1920928955078125e-06,
+      "member_replay_max_abs_difference": 1.0728836059570312e-06
+    },
+    {
+      "selection_seed": 10,
+      "size_label": "4",
+      "split": "val",
+      "rows": 3303,
+      "replay_max_abs_difference": 7.152557373046875e-07,
+      "member_replay_max_abs_difference": 2.5033950805664062e-06
+    },
+    {
+      "selection_seed": 10,
+      "size_label": "4",
+      "split": "test",
+      "rows": 4128,
+      "replay_max_abs_difference": 8.344650268554688e-07,
+      "member_replay_max_abs_difference": 2.6226043701171875e-06
+    },
+    {
+      "selection_seed": 10,
+      "size_label": "full",
+      "split": "val",
+      "rows": 3303,
+      "replay_max_abs_difference": 6.198883060193339e-07,
+      "member_replay_max_abs_difference": 1.9073486328125e-06
+    },
+    {
+      "selection_seed": 10,
+      "size_label": "full",
+      "split": "test",
+      "rows": 4128,
+      "replay_max_abs_difference": 7.152557373046875e-07,
+      "member_replay_max_abs_difference": 1.430511474609375e-06
+    },
+    {
+      "selection_seed": 20,
+      "size_label": "1",
+      "split": "val",
+      "rows": 3303,
+      "replay_max_abs_difference": 1.1920928955078125e-06,
+      "member_replay_max_abs_difference": 1.1920928955078125e-06
+    },
+    {
+      "selection_seed": 20,
+      "size_label": "1",
+      "split": "test",
+      "rows": 4128,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "member_replay_max_abs_difference": 9.5367431640625e-07
+    },
+    {
+      "selection_seed": 20,
+      "size_label": "2",
+      "split": "val",
+      "rows": 3303,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "member_replay_max_abs_difference": 1.430511474609375e-06
+    },
+    {
+      "selection_seed": 20,
+      "size_label": "2",
+      "split": "test",
+      "rows": 4128,
+      "replay_max_abs_difference": 1.1920928955078125e-06,
+      "member_replay_max_abs_difference": 1.430511474609375e-06
+    },
+    {
+      "selection_seed": 20,
+      "size_label": "4",
+      "split": "val",
+      "rows": 3303,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "member_replay_max_abs_difference": 1.430511474609375e-06
+    },
+    {
+      "selection_seed": 20,
+      "size_label": "4",
+      "split": "test",
+      "rows": 4128,
+      "replay_max_abs_difference": 1.0728836059570312e-06,
+      "member_replay_max_abs_difference": 1.430511474609375e-06
+    },
+    {
+      "selection_seed": 20,
+      "size_label": "full",
+      "split": "val",
+      "rows": 3303,
+      "replay_max_abs_difference": 7.947285967091489e-07,
+      "member_replay_max_abs_difference": 1.430511474609375e-06
+    },
+    {
+      "selection_seed": 20,
+      "size_label": "full",
+      "split": "test",
+      "rows": 4128,
+      "replay_max_abs_difference": 8.742014570017886e-07,
+      "member_replay_max_abs_difference": 1.430511474609375e-06
+    },
+    {
+      "selection_seed": 30,
+      "size_label": "1",
+      "split": "val",
+      "rows": 3303,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "member_replay_max_abs_difference": 9.5367431640625e-07
+    },
+    {
+      "selection_seed": 30,
+      "size_label": "1",
+      "split": "test",
+      "rows": 4128,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "member_replay_max_abs_difference": 9.5367431640625e-07
+    },
+    {
+      "selection_seed": 30,
+      "size_label": "2",
+      "split": "val",
+      "rows": 3303,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "member_replay_max_abs_difference": 1.1920928955078125e-06
+    },
+    {
+      "selection_seed": 30,
+      "size_label": "2",
+      "split": "test",
+      "rows": 4128,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "member_replay_max_abs_difference": 1.430511474609375e-06
+    },
+    {
+      "selection_seed": 30,
+      "size_label": "4",
+      "split": "val",
+      "rows": 3303,
+      "replay_max_abs_difference": 7.748603820800781e-07,
+      "member_replay_max_abs_difference": 1.430511474609375e-06
+    },
+    {
+      "selection_seed": 30,
+      "size_label": "4",
+      "split": "test",
+      "rows": 4128,
+      "replay_max_abs_difference": 8.344650268554688e-07,
+      "member_replay_max_abs_difference": 1.430511474609375e-06
+    },
+    {
+      "selection_seed": 30,
+      "size_label": "full",
+      "split": "val",
+      "rows": 3303,
+      "replay_max_abs_difference": 8.695265822922238e-07,
+      "member_replay_max_abs_difference": 1.9073486328125e-06
+    },
+    {
+      "selection_seed": 30,
+      "size_label": "full",
+      "split": "test",
+      "rows": 4128,
+      "replay_max_abs_difference": 7.012311149523498e-07,
+      "member_replay_max_abs_difference": 1.9073486328125e-06
+    }
+  ],
+  "training_runs": 0
+}

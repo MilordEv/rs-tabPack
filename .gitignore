@@ -19,3 +19,5 @@ results/quick-*/
 /results/activation/
 /results/higgs-runs/
 /results/archives/*.zip
+
+/results/compression/

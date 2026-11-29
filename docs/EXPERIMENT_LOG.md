@@ -273,3 +273,39 @@ artifact-based report with all seeds and plots, and verified remote archive
 publication. This closes only the specified N=16 activation extension.
 N=16 width, single-network and other additional hypotheses were not run or
 closed by this block. The presentation was not changed.
+
+
+## 29 November 2026: post-hoc compression computed and locally verified
+
+The pre-fixed `docs/COMPRESSION_PROTOCOL.md` was applied to the three saved
+ReLU predictors from the completed N=16 activation study. Parent selection
+seeds 10/20/30 contain 10/6/17 final checkpoints. Exact sizes 1/2/4/full give
+12 conditions; no training or weight updates were performed. Offline greedy
+selection uses only validation predictions and persists all selections before
+test evaluation. It does not revisit the original 16-candidate pool.
+
+Mean test RMSE at sizes 1/2/4/full is 0.436338 / 0.435176 / 0.424936 /
+0.421892. Mean relative degradation is +3.420% / +3.150% / +0.720% / 0%.
+Four checkpoints retain mean 43.4% of logical parameters and 42.6% of file
+size, calculated as averages of within-seed ratios. Their individual test
+RMSE changes are +0.823%, +0.395% and +0.942%. The validation-only 1% rule
+chooses size 4 for seeds 10/20 and full for seed 30; K=4 has +1.072%
+validation degradation on seed 30, so test outcomes did not override it.
+
+Actual reduced predictors were exported; full parents retain their original
+packing and subsets use minimal shape bounds. Independent CPU verification
+passed: 12 conditions, 24 validation/test prediction arrays, 102 manifest
+files, independently recomputed selections/policy, canonical labels and
+exported checkpoint weights. Maximum ensemble replay difference is
+1.1920929e-6 at fixed tolerance 1e-5. Fingerprint:
+`fbfe4d3cf76619f085ebf4371812b626d8078e99021b9b2a140406d4a62a7636`.
+Artifacts are in `results/compression/20261129-cpu/`; report/plots and compact
+evidence are in `reports/compression_20261129/`.
+
+At this record's creation, the local study and independent verification are
+complete; separate archive publication is still pending. This does not yet
+claim closure of the publication criterion. Inference latency and GPU peak
+memory were not measured, and prior training cost is not recovered. The
+analysis is exploratory on three already selected ensembles, with reused
+validation and historically inspected test. No other hypothesis or
+presentation work was included.
