@@ -245,3 +245,63 @@ GitHub confirmed draft=false, uploaded asset state and matching size/SHA-256
 `654e93d0dafaf04c673d930d4d6754c907c436a513ec828b49510c81f9370a4a`.
 See results/archives/compression_20261129.json for machine-readable evidence.
 This closes only the specified post-hoc compression block.
+
+## N=16 width extension: preparation and launch on November 29
+
+After the user asked to continue, a separate width block was selected:
+California Housing, ReLU, widths 256/384/512, selection seeds 10/20/30,
+16 initial candidates and nine fresh full selections including all width-384
+controls. Historical activation measurements are not pooled with these runs.
+The frozen protocol and execution pipeline were committed at
+`b524a557caf0336ec9266fd37bfd8fcf60097723` before full training began and
+published while the full job was running.
+
+Three agents prepared the runner/notebook, independent verification/report,
+and protocol review. Eight tests passed. A local CPU smoke completed all nine
+reduced conditions and replayed all 18 validation/test arrays. The first
+smoke preceded a portability correction and is preserved separately; neither
+smoke is a full scientific result. The final smoke passed with the corrected
+pipeline. Its graphics were inspected; smoke-only wording imperfections are
+not used as scientific findings.
+
+Before full training, verification found that Linux and macOS initial-weight
+hashes differ under the same nominal seed. The verification now reconstructs
+initial hashes strictly only with matching OS, processor architecture and
+PyTorch version, recording skips explicitly. Initial/final parameter counts
+and replay of the actual final models remain mandatory on both platforms.
+This correction was made before full training, not in response to test RMSE.
+
+Colab supplied a new Tesla T4 runtime. The isolated environment uses Python
+3.13, torch 2.7.1+cu126, numpy 2.2.6, scikit-learn 1.6.1 and matplotlib 3.11.2.
+The uploaded 694,091-byte input bundle contains 42 files and has SHA-256
+`8dfc90d8042d88a0a68ca4d2c8a6e5e9e3bc21977783c447bad1dec54b567b97`.
+It was checked in Colab before extraction. Driver PID 5246 started at
+20:41:47 UTC. Tests, GPU smoke and GPU smoke replay passed before the full
+stage. Full conditions run sequentially with a rotated width order.
+
+A tiny file was used to test delivery before training. Neither Colab's
+`files.download` nor its file-panel download produced a confirmed local file.
+An explicit data-link export was rejected by browser URL policy; that path
+was not pursued further. Google Drive was not mounted and no new credential
+permissions were requested. The local importer was prepared and three archive
+integrity tests passed; it requires a trusted job SHA-256, full GPU evidence,
+safe isolated extraction, CPU replay and report regeneration. These launch
+facts alone do not establish completion or local preservation of the full run.
+
+The full job subsequently completed all nine selections in 1115.016 seconds.
+GPU verification passed for nine models, 18 split arrays, all nine original
+initialization hashes, 25 source files and eight canonical data files. Ensemble
+and checkpoint replay differences were zero. Report generation and archive
+CRC also passed. The 129,882,724-byte ZIP remains in Colab; no local model
+replay or archive publication is claimed. Archive SHA-256 reported by Colab:
+`fa631730e69cd08441cdaeed091c05172831d8fe3b1b739a2ee969ede32f8a47`.
+
+The displayed compact metrics were copied into
+`reports/width_20261129_remote/observed_metrics.json`. Reconstructed canonical
+JSON matched the SHA-256 displayed in Colab:
+`bb6727aea505f8f8f153ad29df7080de070426ac3cf4335798fd3afa095853dc`.
+This validates transcription of the visible numbers, not transfer of weights.
+An agent independently recomputed paired comparisons, generated the explicitly
+preliminary report and two figures; the orchestrator reviewed both images and
+checked the numbers against the Colab-generated full report. The limitation
+is prominently preserved before the report table and on both graphics.

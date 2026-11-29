@@ -136,3 +136,22 @@ for local replay. Plot regeneration additionally uses matplotlib 3.11.2.
 The ZIP's `ARCHIVE_README.md` describes reproduction. The ZIP remains
 unchanged after packaging; the additional isolated-replay evidence is kept
 in Git under `reports/compression_20261129/evidence/verification-isolated.json`.
+
+## Width study: archive still in Colab
+
+The full width-study ZIP is **not yet present in this local archive directory
+or a GitHub Release**. Colab reports:
+
+- `tabpack-width-20261129-t4-verified.zip`
+- 129,882,724 bytes, 251 ZIP entries, CRC passed
+- SHA-256 `fa631730e69cd08441cdaeed091c05172831d8fe3b1b739a2ee969ede32f8a47`
+
+Training and GPU replay of all nine models are complete. Download the file
+from the Colab Files panel, then run the local import command in
+[WIDTH_RESULTS.md](../../docs/WIDTH_RESULTS.md). The importer preserves exact
+bytes under the canonical local name `tabpack-width-20261129-verified.zip`,
+checks all archive hashes, replays the models on CPU and rebuilds the report.
+Archive publication and server digest verification follow that local check.
+The preliminary [metrics report](../../reports/width_20261129_remote/report.md)
+is based on checksum-matched visible Colab output and does not substitute for
+the missing archive transfer.

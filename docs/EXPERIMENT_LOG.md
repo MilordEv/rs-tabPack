@@ -321,3 +321,36 @@ release `compression-block-2026-11-29` targets commit `9236fce8e983f464e6234be9d
 The API confirmed draft=false, uploaded asset state and matching size/SHA-256:
 `654e93d0dafaf04c673d930d4d6754c907c436a513ec828b49510c81f9370a4a`.
 All completion criteria of this bounded compression study are now satisfied.
+
+## November 29–30: N=16 width grid completed on T4; delivery pending
+
+Nine fresh full selections completed for ReLU widths 256/384/512 at pool
+seeds 10/20/30 on one Tesla T4. Full-stage elapsed time was 1115.016 seconds.
+The job finished at 2026-11-29 21:00:56 UTC (November 30, 00:00:56 Moscow).
+GPU verification replayed all nine models and 18 validation/test arrays,
+including individual checkpoints, with zero maximum discrepancy. It also
+reconstructed all nine initialization hashes in the original environment.
+
+Mean test RMSE is 0.422705 / 0.421892 / 0.421535 for 256/384/512.
+Relative to fresh width-384 controls, mean paired changes for 256 are
++0.195% RMSE, -40.1% training time and -34.9% peak allocated memory.
+For 512 they are -0.081%, +73.6% and +44.5%. Both alternatives improve
+test RMSE in two of three seeds, and worsen it on seed 20. The historical
+N=2 width-256 3/3 trend was not reproduced as a consistent improvement;
+device and seed differences prevent attributing that change solely to N.
+
+These metrics were read from the completed Colab output, copied locally and
+checked against its canonical compact-record SHA-256
+`bb6727aea505f8f8f153ad29df7080de070426ac3cf4335798fd3afa095853dc`.
+The preliminary report and plots under `reports/width_20261129_remote/`
+explicitly distinguish this check from local model replay. New width-384
+test metrics equal the historical activation ReLU metrics exactly, but those
+runs are not pooled into six independent observations.
+
+Colab produced `tabpack-width-20261129-t4-verified.zip`, 129,882,724 bytes,
+251 entries, CRC passed, SHA-256
+`fa631730e69cd08441cdaeed091c05172831d8fe3b1b739a2ee969ede32f8a47`.
+The whole ZIP has not been transferred locally. Local SHA-256/CPU replay and
+GitHub archive publication remain pending; the entire block is therefore
+not yet closed under its protocol. No presentation, Higgs or single-network
+experiment was included. See `docs/WIDTH_RESULTS.md` for the exact next step.
