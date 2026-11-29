@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
 import shutil
 import statistics
@@ -84,6 +85,8 @@ def analyze(config, rows):
 
 
 def figures(output, config, rows):
+    # Colab exports an inline backend unavailable in the isolated reporting venv.
+    os.environ['MPLBACKEND'] = 'Agg'
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
