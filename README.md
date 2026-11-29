@@ -119,7 +119,9 @@ arrays, with replay difference 0. The unchanged archive is preserved locally;
 ZIP integrity and SHA-256 match, and independent CPU replay passed for all nine
 models and 18 validation/test arrays within the fixed tolerance. The
 [local report](reports/activation_20261129/report.md) contains the complete
-seed-level results and plots. Publication of this new archive is pending.
+seed-level results and plots. The unchanged archive is published in the private
+[activation release](https://github.com/MilordEv/rs-tabPack/releases/tag/activation-block-2026-11-29); GitHub's asset size and SHA-256 match the locally
+verified file. This activation block is complete under its protocol criteria.
 See [activation results](docs/ACTIVATION_RESULTS.md),
 the [fixed protocol](docs/ACTIVATION_PROTOCOL.md) and
 [standalone notebook](notebooks/TabPack_activation_study.ipynb).

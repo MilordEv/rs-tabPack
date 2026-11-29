@@ -3,11 +3,22 @@
   "bytes": 113537786,
   "sha256": "fd27232b6ba5b5e3e9408cb27c23ded90c347b333417a56586a43e8b4e71ece0",
   "fingerprint": "35e85c05bbe9420bb78d11f13485dae10ac551cc576d5a5bfde155d163c15b7a",
-  "storage": "local repository results/archives; private GitHub Release pending",
+  "storage": "local repository results/archives and private GitHub Release",
   "metadata_evidence": "Local SHA-256, ZIP CRC and independent CPU replay after Colab GPU verification",
   "colab_path": "/content/tabpack-activation-20261129-verified.zip",
   "local_archive_verified": true,
-  "publication": null,
+  "publication": {
+    "release_tag": "activation-block-2026-11-29",
+    "release_url": "https://github.com/MilordEv/rs-tabPack/releases/tag/activation-block-2026-11-29",
+    "draft": false,
+    "asset_name": "tabpack-activation-20261129-verified.zip",
+    "asset_state": "uploaded",
+    "server_bytes": 113537786,
+    "server_digest": "sha256:fd27232b6ba5b5e3e9408cb27c23ded90c347b333417a56586a43e8b4e71ece0",
+    "matches_local_archive": true,
+    "target_commit": "ff0f4eeb5bdb4ddf2a7d29a8c26cfd6c00fd3df5",
+    "verified_utc": "2026-11-29T19:03:47Z"
+  },
   "full_training_runs": 9,
   "verification_gpu": {
     "status": "passed",
@@ -18,9 +29,7 @@
     "verification_file_sha256": "f0bb16e67d070d9b990a867f827d74942609e70147aff656c109419c06a8286e"
   },
   "reporting_recovery": "Inherited Colab inline backend was unavailable in the isolated venv. Set MPLBACKEND=Agg before importing matplotlib; reran reporting only, with no retraining.",
-  "pending": [
-    "private GitHub Release asset"
-  ],
+  "pending": [],
   "zip_crc": "passed",
   "zip_entries": 250,
   "extracted_root": "results/activation/imported-20261129",

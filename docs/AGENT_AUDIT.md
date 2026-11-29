@@ -198,6 +198,12 @@ and `5.9604644775390625e-6` for checkpoint predictions, below the fixed `1e-5`
 tolerance; maximum RMSE change was `7.208547481152294e-9`. The local report and
 plots were regenerated from these verified artifacts. The unchanged ZIP
 contains GPU verification; additional CPU evidence is preserved in the Git
-report directory. Private GitHub Release publication remains pending.
+report directory. The unchanged archive was then published in the private
+[activation-block-2026-11-29 release](https://github.com/MilordEv/rs-tabPack/releases/tag/activation-block-2026-11-29).
+GitHub API confirmed `draft=false`, asset `state=uploaded`, size 113,537,786
+bytes and a server SHA-256 identical to the local file. The release targets
+`ff0f4eeb5bdb4ddf2a7d29a8c26cfd6c00fd3df5`, which contains the local report
+and CPU evidence. All activation-block completion criteria are satisfied;
+this does not close the separate width or large-single-network hypotheses.
 See `results/archives/activation_20261129.json` and
 `docs/ACTIVATION_RESULTS.md` for this explicitly scoped status.

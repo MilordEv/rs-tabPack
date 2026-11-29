@@ -66,8 +66,10 @@ were worse and slower in all three paired seeds. See the separate
 The unchanged new archive is preserved locally with verified SHA-256 and ZIP
 integrity; independent CPU replay passed for all nine models and 18 prediction
 arrays. The [local report](../reports/activation_20261129/report.md) contains
-all seed-level results and plots. Archive publication is pending.
-These runs use a different device, scale and seeds from this
+all seed-level results and plots. The unchanged archive is published in the
+private [activation release](https://github.com/MilordEv/rs-tabPack/releases/tag/activation-block-2026-11-29), with server-reported size and SHA-256
+matching the verified local file. This activation block is complete under its
+protocol criteria. These runs use a different device, scale and seeds from this
 pilot; their means and SD must not be pooled with the N=2 results above.
 
 The N=16 width and parameter-matched single-network comparisons were outside

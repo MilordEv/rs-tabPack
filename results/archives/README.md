@@ -60,3 +60,43 @@ python scripts/verify_comparison.py \
   --data-root results/comparison/imported-20261129/data/california \
   --device cpu
 ```
+
+## November 29 activation study (verified and published)
+
+The unchanged `tabpack-activation-20261129-verified.zip` is preserved locally
+and published in the private [activation-block-2026-11-29 release](https://github.com/MilordEv/rs-tabPack/releases/tag/activation-block-2026-11-29).
+It contains nine complete California N=16 selections: ReLU/GELU/SiLU at
+seeds 10/20/30, width 384, with saved predictors, checkpoint/ensemble
+predictions, preprocessing, canonical data, sources and logs. This block
+has no conditional retrainings. The reporting backend error and its recovery
+are recorded; no training was repeated for that correction.
+
+All 250 ZIP entries passed local CRC checks. Size is 113,537,786 bytes;
+SHA-256 is `fd27232b6ba5b5e3e9408cb27c23ded90c347b333417a56586a43e8b4e71ece0`.
+GitHub confirmed the same size/digest, uploaded asset state and draft=false.
+See [activation_20261129.json](activation_20261129.json) for the full record.
+
+```sh
+gh release download activation-block-2026-11-29 --repo MilordEv/rs-tabPack \
+  --pattern tabpack-activation-20261129-verified.zip --dir results/archives
+```
+
+Extract into a separate directory. Our isolated extraction is
+`results/activation/imported-20261129`; it did not overwrite current sources.
+The original ZIP contains GPU verification. Independent local CPU replay of
+all nine predictors on validation/test, including every selected checkpoint,
+passed at tolerance 1e-5. Additional CPU evidence and plots are committed under
+[reports/activation_20261129](../../reports/activation_20261129/report.md).
+
+To repeat the independent CPU verification after extraction:
+
+```sh
+python scripts/verify_activation_study.py \
+  --run-dir results/activation/imported-20261129/results/activation/20261129-t4 \
+  --data-root results/activation/imported-20261129/data/california \
+  --device cpu \
+  --output results/activation/imported-20261129/results/activation/20261129-t4/verification-cpu.json
+```
+
+The verifier uses the run's archived `source_snapshot` by default. The
+November 16 `SHA256SUMS` and `manifest.json` do not describe this new archive.

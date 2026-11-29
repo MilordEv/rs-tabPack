@@ -251,5 +251,25 @@ prediction difference was `1.430511474609375e-6`; maximum member prediction
 difference was `5.9604644775390625e-6`, both within the fixed `1e-5`
 tolerance. Maximum RMSE change was `7.208547481152294e-9`. This is saved-model
 replay, not a new full training replication. The local artifact-based report
-is `reports/activation_20261129/report.md`. Archive publication is pending;
-the earlier pending-preservation record above describes the previous stage.
+is `reports/activation_20261129/report.md`. At this local-verification stage,
+archive publication was still pending; the subsequent publication record
+below supersedes that status. The earlier pending-preservation record above
+also describes a previous stage.
+
+
+### Activation block: release published and completion criteria satisfied
+
+GitHub API confirmed the private
+[activation-block-2026-11-29 release](https://github.com/MilordEv/rs-tabPack/releases/tag/activation-block-2026-11-29) with `draft=false` and target
+commit `ff0f4eeb5bdb4ddf2a7d29a8c26cfd6c00fd3df5`. Its
+`tabpack-activation-20261129-verified.zip` asset has `state=uploaded`,
+size 113537786 bytes and digest
+`sha256:fd27232b6ba5b5e3e9408cb27c23ded90c347b333417a56586a43e8b4e71ece0`.
+Both match the independently verified local archive.
+
+All criteria for this activation block are complete: nine full selections,
+GPU and independent CPU artifact checks/replay, local preservation, an
+artifact-based report with all seeds and plots, and verified remote archive
+publication. This closes only the specified N=16 activation extension.
+N=16 width, single-network and other additional hypotheses were not run or
+closed by this block. The presentation was not changed.
