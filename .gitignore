@@ -21,3 +21,5 @@ results/quick-*/
 /results/archives/*.zip
 
 /results/compression/
+
+/results/width/
