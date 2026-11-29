@@ -305,3 +305,21 @@ An agent independently recomputed paired comparisons, generated the explicitly
 preliminary report and two figures; the orchestrator reviewed both images and
 checked the numbers against the Colab-generated full report. The limitation
 is prominently preserved before the report table and on both graphics.
+
+
+## 2026-11-30 — Width archive received and independently verified
+
+The user supplied `tabpack-width-20261129-t4-verified.zip`. Import preserved
+its exact bytes as `results/archives/tabpack-width-20261129-verified.zip`:
+129,882,724 bytes; SHA-256
+`fa631730e69cd08441cdaeed091c05172831d8fe3b1b739a2ee969ede32f8a47`.
+CRC, safe paths and exact hash coverage passed (251 entries, 250 payload files).
+Independent archived-code CPU replay passed for nine predictors / 18 split
+arrays. Maximum ensemble/member differences were 9.5367431640625e-7 /
+2.1457672119140625e-6, below the unchanged 1e-5 tolerance. Maximum RMSE
+difference was 6.644856664905774e-9. Cross-platform initialization hash checks
+were explicitly skipped on macOS; all nine passed in the original GPU environment.
+The final report was rebuilt under `reports/width_20261129`; an independent
+agent checked 135/135 preliminary numeric fields, nine unique-model counts
+and both figures against the archive. No scientific source, protocol, original
+ZIP or presentation was changed. Archive publication remains the final step.

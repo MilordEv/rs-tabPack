@@ -137,21 +137,29 @@ The ZIP's `ARCHIVE_README.md` describes reproduction. The ZIP remains
 unchanged after packaging; the additional isolated-replay evidence is kept
 in Git under `reports/compression_20261129/evidence/verification-isolated.json`.
 
-## Width study: archive still in Colab
+## Width study: locally verified archive
 
-The full width-study ZIP is **not yet present in this local archive directory
-or a GitHub Release**. Colab reports:
+`tabpack-width-20261129-verified.zip` preserves the exact downloaded bytes:
+129,882,724 bytes, 251 entries, CRC and 250 payload-file hashes passed.
+SHA-256: `fa631730e69cd08441cdaeed091c05172831d8fe3b1b739a2ee969ede32f8a47`.
+Publication and server digest verification are pending.
 
-- `tabpack-width-20261129-t4-verified.zip`
-- 129,882,724 bytes, 251 ZIP entries, CRC passed
-- SHA-256 `fa631730e69cd08441cdaeed091c05172831d8fe3b1b739a2ee969ede32f8a47`
+GPU and independent local CPU replay passed for all nine models and 18 arrays.
+See [metadata](width_20261129.json), [report](../../reports/width_20261129/report.md)
+and [interpretation](../../reports/width_20261129/interpretation.md).
+The local CPU evidence is stored separately in Git; the original ZIP is unchanged.
 
-Training and GPU replay of all nine models are complete. Download the file
-from the Colab Files panel, then run the local import command in
-[WIDTH_RESULTS.md](../../docs/WIDTH_RESULTS.md). The importer preserves exact
-bytes under the canonical local name `tabpack-width-20261129-verified.zip`,
-checks all archive hashes, replays the models on CPU and rebuilds the report.
-Archive publication and server digest verification follow that local check.
-The preliminary [metrics report](../../reports/width_20261129_remote/report.md)
-is based on checksum-matched visible Colab output and does not substitute for
-the missing archive transfer.
+To verify a downloaded archive in a fresh checkout:
+
+```sh
+python scripts/import_width_archive.py \
+  --archive /path/to/tabpack-width-20261129-verified.zip \
+  --sha256 fa631730e69cd08441cdaeed091c05172831d8fe3b1b739a2ee969ede32f8a47
+```
+
+The importer verifies paths, CRC and complete hash coverage, extracts separately,
+runs the archived verifier on CPU and rebuilds the report from archived sources.
+Local replay used Python 3.12.14, torch 2.7.1, numpy 2.2.6 and scikit-learn 1.6.1.
+Initial hashes are checked only on matching OS, CPU architecture and torch;
+all nine passed in the original GPU environment. Cross-platform CPU replay
+checks parameter counts and actual final predictions with the fixed 1e-5 tolerance.

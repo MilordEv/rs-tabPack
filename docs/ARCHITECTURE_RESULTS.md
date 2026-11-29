@@ -74,8 +74,9 @@ pilot; their means and SD must not be pooled with the N=2 results above.
 
 The N=16 width comparison was subsequently run as a separate block: all nine
 fresh full selections at widths 256/384/512 and seeds 10/20/30 completed on
-T4, and GPU replay passed for all models. Local archive transfer, CPU replay
-and archive publication are still pending. See [width results](WIDTH_RESULTS.md)
-for the observed metrics and explicit delivery boundary. The N=16
+T4. GPU replay and independent local CPU replay passed for all nine models
+and 18 split arrays. The unchanged archive passed SHA-256 and integrity checks;
+archive publication is pending. See [width results](WIDTH_RESULTS.md)
+for the verified report and limitations. The N=16
 parameter-matched single-network comparison remains unrun. Neither is a
 missing cell of the completed N=2 pilot.

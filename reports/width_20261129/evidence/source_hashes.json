@@ -1,0 +1,11 @@
+{
+  "scripts/run_width_study.py": "5c4be13a22a9e20034655e786912294d1db0ba34adfd16e83416312f3838b90a",
+  "scripts/run_comparison.py": "ae8386c71a4ec0109ccbe539f6b1b9faaf76d3db984e5b4f016aec3874991e80",
+  "scripts/verify_width_study.py": "72572ebbc8bf36192d59663489fcd0011d5ab70d272d0e0c5963ee6325573959",
+  "scripts/summarize_width_study.py": "58d1d568807461b4d752eb4f2d3288ac45f68c8bdf256a956facd148bc5d90e3",
+  "docs/WIDTH_PROTOCOL.md": "0ed061fbae2d961a994b5edf9119af3330bf886dce873068d3bc635726b07b57",
+  "scripts/run_colab_reproduction.py": "8f67a327d7c3994330b26400ce94b46e105f9f901fc0276069050e37c17d9a1a",
+  "src/own_training.py": "9233b7396a003a2a7d572eb6f11ac2eca2027238a7330abd89fcb6e6dd8f03f1",
+  "src/tabpack_own.py": "184b0c00d5a9c2e4e054c20809d89eafc9c22601726c6ef16be02494298e7847",
+  "src/seminar_tabpack.py": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b"
+}
