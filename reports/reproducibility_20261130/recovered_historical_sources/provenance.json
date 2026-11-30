@@ -1,0 +1,132 @@
+{
+  "status": "recorded_source_files_recovered",
+  "training_performed": false,
+  "historical_archives_modified": false,
+  "higgs": {
+    "archive": "higgs-t4-results.zip",
+    "matching_configurations": [
+      "results/higgs-runs/ddfcffba5d8b4795ee58/config.json",
+      "results/higgs-runs/32f57b649cd2a66e36ca/config.json",
+      "results/higgs-runs/81445d989e5f1612c71b/config.json"
+    ],
+    "files": [
+      {
+        "path": "src/higgs_experiment.py",
+        "sha256": "db5c4c23959ccf62c8d8c49bbda61207a0c6c08f8b4c36300570259c1a4f313d",
+        "bytes": 4940,
+        "method": "current bytes and Git history exact SHA match",
+        "matching_git_commits": [
+          "85b7c632eab9273018f98e48087598d36fbfb4de"
+        ]
+      },
+      {
+        "path": "src/seminar_tabpack.py",
+        "sha256": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b",
+        "bytes": 8495,
+        "method": "current bytes and Git history exact SHA match",
+        "matching_git_commits": [
+          "04d4547fd8fb689c4104b2f4d079f212b7b69636"
+        ]
+      },
+      {
+        "path": "scripts/run_higgs.py",
+        "sha256": "838fba25b53a748173e2cadf815f031ba3272cc08c62e196f504989a17901dc8",
+        "bytes": 15656,
+        "method": "inverse tolerance-only edit with exact SHA match",
+        "matching_git_commits": []
+      },
+      {
+        "path": "scripts/run_colab_reproduction.py",
+        "sha256": "8f67a327d7c3994330b26400ce94b46e105f9f901fc0276069050e37c17d9a1a",
+        "bytes": 24632,
+        "method": "current bytes and Git history exact SHA match",
+        "matching_git_commits": [
+          "85b7c632eab9273018f98e48087598d36fbfb4de"
+        ]
+      },
+      {
+        "path": "data/higgs/SOURCE.json",
+        "sha256": "7f956d5732a4336b685b43b5128ecd4ca776eb96bac7384302267e6e955219ac",
+        "bytes": 1715,
+        "method": "current bytes and Git history exact SHA match",
+        "matching_git_commits": [
+          "85b7c632eab9273018f98e48087598d36fbfb4de"
+        ]
+      }
+    ],
+    "reconstruction": {
+      "input_path": "scripts/run_higgs.py",
+      "input_sha256": "138510b566597ce691b40dd0f393ef0a9c1ac8950865667e619e835b2061572d",
+      "replace_exact": "        # Float32 reductions can differ by one rounding step across platforms.\n        loss_tolerance = 1e-7 if proba.dtype == np.float32 else 1e-12\n        if not np.isclose(row['log_loss'], log_loss, rtol=0, atol=loss_tolerance):",
+      "with_exact": "        if not np.isclose(row['log_loss'], log_loss, rtol=0, atol=1e-12):",
+      "replacement_count": 1,
+      "output_sha256": "838fba25b53a748173e2cadf815f031ba3272cc08c62e196f504989a17901dc8"
+    }
+  },
+  "california_n64_main0": {
+    "archive": "tabpack-t4-complete.zip",
+    "matching_configuration": "full-eea638bc565df923e2a3/config.json",
+    "files": [
+      {
+        "path": "src/seminar_tabpack.py",
+        "sha256": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b",
+        "bytes": 8495,
+        "method": "current bytes exact SHA match"
+      },
+      {
+        "path": "scripts/run_colab_reproduction.py",
+        "sha256": "8d88be020df16ffbca9e8d40720a8625f84cedd816bfe1e33dee993616e851de",
+        "bytes": 22598,
+        "method": "git 04d4547 exact bytes"
+      },
+      {
+        "path": "vendor/SOURCE.json",
+        "sha256": "f351e850924d6d9e66c635d022049c8966d18cf51bcf8af268a67c9db7206426",
+        "bytes": 2483,
+        "method": "current bytes exact SHA match"
+      },
+      {
+        "path": "data/california/SOURCE.json",
+        "sha256": "0faee5df5300f560c82d5e0fca34a747a771d5a49f3a13a759d3de28ffdc12be",
+        "bytes": 3082,
+        "method": "current bytes exact SHA match"
+      }
+    ]
+  },
+  "california_multiseed": {
+    "status": "not_recovered",
+    "configurations": [
+      {
+        "config": "full-5d14a6907b48414c99b3/config.json",
+        "source_sha256": "3d45f9c334ec78aa887d8f01e23e63ffd7d426f7ad261c1c7cf5b4e68055be96"
+      },
+      {
+        "config": "full-fe4f677d89296d853dad/config.json",
+        "source_sha256": "3d45f9c334ec78aa887d8f01e23e63ffd7d426f7ad261c1c7cf5b4e68055be96"
+      },
+      {
+        "config": "full-14eb3ca3a64d79a1fd3a/config.json",
+        "source_sha256": "3d45f9c334ec78aa887d8f01e23e63ffd7d426f7ad261c1c7cf5b4e68055be96"
+      },
+      {
+        "config": "full-2455917cac38b6766361/config.json",
+        "source_sha256": "3d45f9c334ec78aa887d8f01e23e63ffd7d426f7ad261c1c7cf5b4e68055be96"
+      },
+      {
+        "config": "full-9720b386d04611894dd5/config.json",
+        "source_sha256": "3d45f9c334ec78aa887d8f01e23e63ffd7d426f7ad261c1c7cf5b4e68055be96"
+      },
+      {
+        "config": "full-60d027f517e88d83d222/config.json",
+        "source_sha256": "3d45f9c334ec78aa887d8f01e23e63ffd7d426f7ad261c1c7cf5b4e68055be96"
+      }
+    ],
+    "search": "No run_multiseed.py Git object, notebook or source-snapshot file found. Bounded literal candidates from the original runner did not match; none were saved as recovered sources."
+  },
+  "limits": [
+    "Recovered only the source files recorded by these configs; environment and transitive dependencies remain separate evidence.",
+    "No model training or numerical equivalence test performed.",
+    "California predictor weights and completion manifests are still missing.",
+    "Historical strict Higgs float32 log-loss validation can fail on cross-platform rounding; recovered source is preserved, not substituted for current verification code."
+  ]
+}

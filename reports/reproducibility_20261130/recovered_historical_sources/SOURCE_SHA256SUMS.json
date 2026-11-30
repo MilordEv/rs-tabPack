@@ -1,0 +1,11 @@
+{
+  "california_n64_main0/data/california/SOURCE.json": "0faee5df5300f560c82d5e0fca34a747a771d5a49f3a13a759d3de28ffdc12be",
+  "california_n64_main0/scripts/run_colab_reproduction.py": "8d88be020df16ffbca9e8d40720a8625f84cedd816bfe1e33dee993616e851de",
+  "california_n64_main0/src/seminar_tabpack.py": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b",
+  "california_n64_main0/vendor/SOURCE.json": "f351e850924d6d9e66c635d022049c8966d18cf51bcf8af268a67c9db7206426",
+  "higgs/data/higgs/SOURCE.json": "7f956d5732a4336b685b43b5128ecd4ca776eb96bac7384302267e6e955219ac",
+  "higgs/scripts/run_colab_reproduction.py": "8f67a327d7c3994330b26400ce94b46e105f9f901fc0276069050e37c17d9a1a",
+  "higgs/scripts/run_higgs.py": "838fba25b53a748173e2cadf815f031ba3272cc08c62e196f504989a17901dc8",
+  "higgs/src/higgs_experiment.py": "db5c4c23959ccf62c8d8c49bbda61207a0c6c08f8b4c36300570259c1a4f313d",
+  "higgs/src/seminar_tabpack.py": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b"
+}

@@ -1,6 +1,6 @@
 {
-  "status": "running_in_colab",
-  "observed_utc": "2026-11-30T09:20:00Z",
+  "status": "runtime_unavailable_gpu_quota",
+  "observed_utc": "2026-11-30T09:42:00Z",
   "notebook": "https://colab.research.google.com/drive/1XayfnMtKD3pViY80NdX2bfC5_5SNHr_N",
   "driver_started_utc": "2026-11-30T09:13:21.832340+00:00",
   "full_n16_started_utc": "2026-11-30T09:13:33.840580+00:00",
@@ -17,5 +17,18 @@
   "launch_decision": "T4 became available around 09:10; start cutoff extended by five minutes before any new training results were inspected. End remains within user hour; training protocol unchanged.",
   "final_results_verified": false,
   "archive_preserved_locally": false,
-  "publication": "pending final results"
+  "publication": "protocol and observed execution status only; no new completed result",
+  "current_stage": "last_observed_full-n64",
+  "full_n16_completed": true,
+  "full_n16_wall_seconds": 644.0863203289999,
+  "full_n64_started_utc": "2026-11-30T09:24:17.927797+00:00",
+  "last_observed_training_utc": "2026-11-30T09:31:00Z",
+  "last_observed_n64_main_epoch": 14,
+  "last_observed_n64_main_elapsed_seconds": 437,
+  "runtime_access_error": "Colab UI: Невозможно подключиться к ускорителю (GPU) из-за лимитов на использование в Colab.",
+  "full_n64_completed": null,
+  "final_driver_exit": null,
+  "remote_artifact_survival": "unknown; runtime inaccessible",
+  "runtime_reset_requested": false,
+  "new_results_in_main_analysis": false
 }

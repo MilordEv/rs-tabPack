@@ -1,0 +1,114 @@
+{
+  "source_url": "https://huggingface.co/datasets/rototoHF/tabm-data/resolve/c2d6629df1192e714e2b35ac4c6df925d938adb0/data.tar",
+  "hf_revision": "c2d6629df1192e714e2b35ac4c6df925d938adb0",
+  "archive_sha256": "d8038250c20a83f241bab822c32b71c622c032b8c25559e9ab26caeafca5385d",
+  "files": [
+    {
+      "path": "california/READY",
+      "offset_data": 791552,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "california/X_num_test.npy",
+      "offset_data": 793088,
+      "size": 132224,
+      "sha256": "509dbf1d10a85301b2a560d1cce38b4acb96327e20414e7aea4ff1c0848b6827",
+      "npy_header": {
+        "descr": "<f4",
+        "fortran_order": false,
+        "shape": [
+          4128,
+          8
+        ]
+      }
+    },
+    {
+      "path": "california/X_num_train.npy",
+      "offset_data": 927232,
+      "size": 422816,
+      "sha256": "1579afba8fc21fe576de46ab0e04692162542cd6a54a29aa8b8db35b34633831",
+      "npy_header": {
+        "descr": "<f4",
+        "fortran_order": false,
+        "shape": [
+          13209,
+          8
+        ]
+      }
+    },
+    {
+      "path": "california/X_num_val.npy",
+      "offset_data": 1351680,
+      "size": 105824,
+      "sha256": "fcdc5aa78d48174953959f09f418abb6ce17133cf0297c2f3c52bbe533abb4b3",
+      "npy_header": {
+        "descr": "<f4",
+        "fortran_order": false,
+        "shape": [
+          3303,
+          8
+        ]
+      }
+    },
+    {
+      "path": "california/Y_test.npy",
+      "offset_data": 1459200,
+      "size": 16640,
+      "sha256": "93bfc0e8af7908026ab9d20cc3798579d97f4e5bfa558d39e5b03f5968ae078c",
+      "npy_header": {
+        "descr": "<f4",
+        "fortran_order": false,
+        "shape": [
+          4128
+        ]
+      }
+    },
+    {
+      "path": "california/Y_train.npy",
+      "offset_data": 1477632,
+      "size": 52964,
+      "sha256": "219117b4a5c0b18aea5aa5c1ddb591b60664c51b8e5c983c486ab43ab69dd945",
+      "npy_header": {
+        "descr": "<f4",
+        "fortran_order": false,
+        "shape": [
+          13209
+        ]
+      }
+    },
+    {
+      "path": "california/Y_val.npy",
+      "offset_data": 1532416,
+      "size": 13340,
+      "sha256": "4e766e32aef456f619ab69f146ebfb9dc41a9eeb4ef3a873ca392b7ddce35825",
+      "npy_header": {
+        "descr": "<f4",
+        "fortran_order": false,
+        "shape": [
+          3303
+        ]
+      }
+    },
+    {
+      "path": "california/info.json",
+      "offset_data": 1547776,
+      "size": 246,
+      "sha256": "83e2064930dd791fcaaee1b76792da6e3f4a11c6fbc9b7256b984224df2d51c4",
+      "info": {
+        "name": "California Housing",
+        "id": "california--default",
+        "task_type": "regression",
+        "n_num_features": 8,
+        "n_cat_features": 0,
+        "train_size": 13209,
+        "val_size": 3303,
+        "test_size": 4128,
+        "n_bin_features": 0
+      }
+    }
+  ],
+  "range_requests": 15,
+  "downloaded_bytes": 1284130,
+  "archive_sha256_provenance": "Hugging Face metadata; full archive was not downloaded or independently hashed"
+}
