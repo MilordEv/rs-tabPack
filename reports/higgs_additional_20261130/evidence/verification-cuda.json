@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "verified_utc": "2026-11-30T12:07:09.193318+00:00",
+  "device": "cuda",
+  "python": "3.13.16",
+  "torch": "2.7.1+cu126",
+  "smoke": false,
+  "prediction_absolute_tolerance": 1e-05,
+  "frozen_input_files_checked": 33,
+  "completed_attempts": [
+    "results/higgs-runs/0910ec4f9db1cb165b0b/common/attempt-0001",
+    "results/higgs-runs/0910ec4f9db1cb165b0b/main/attempt-0001",
+    "results/higgs-runs/0910ec4f9db1cb165b0b/seed-1/attempt-0001",
+    "results/higgs-runs/0910ec4f9db1cb165b0b/seed-2/attempt-0001",
+    "results/higgs-runs/0910ec4f9db1cb165b0b/seed-3/attempt-0001",
+    "results/higgs-runs/ed08229daae7739ec494/common/attempt-0001",
+    "results/higgs-runs/ed08229daae7739ec494/main/attempt-0001",
+    "results/higgs-runs/ed08229daae7739ec494/seed-1/attempt-0001",
+    "results/higgs-runs/ed08229daae7739ec494/seed-2/attempt-0001",
+    "results/higgs-runs/ed08229daae7739ec494/seed-3/attempt-0001"
+  ],
+  "predictors_verified": 6,
+  "predictions": [
+    {
+      "n_models": 16,
+      "evaluation_seed": 1,
+      "rows": 19610,
+      "accuracy": 0.730188679245283,
+      "log_loss": 0.5254876613616943,
+      "replay_max_abs_difference": 0.0,
+      "replayed_accuracy": 0.730188679245283,
+      "predictor": "results/higgs-runs/0910ec4f9db1cb165b0b/seed-1/attempt-0001/predictor.pt"
+    },
+    {
+      "n_models": 16,
+      "evaluation_seed": 2,
+      "rows": 19610,
+      "accuracy": 0.7290158082610912,
+      "log_loss": 0.5251810550689697,
+      "replay_max_abs_difference": 0.0,
+      "replayed_accuracy": 0.7290158082610912,
+      "predictor": "results/higgs-runs/0910ec4f9db1cb165b0b/seed-2/attempt-0001/predictor.pt"
+    },
+    {
+      "n_models": 16,
+      "evaluation_seed": 3,
+      "rows": 19610,
+      "accuracy": 0.7296277409484957,
+      "log_loss": 0.5254651308059692,
+      "replay_max_abs_difference": 0.0,
+      "replayed_accuracy": 0.7296277409484957,
+      "predictor": "results/higgs-runs/0910ec4f9db1cb165b0b/seed-3/attempt-0001/predictor.pt"
+    },
+    {
+      "n_models": 64,
+      "evaluation_seed": 1,
+      "rows": 19610,
+      "accuracy": 0.7300356960734319,
+      "log_loss": 0.5246410965919495,
+      "replay_max_abs_difference": 0.0,
+      "replayed_accuracy": 0.7300356960734319,
+      "predictor": "results/higgs-runs/ed08229daae7739ec494/seed-1/attempt-0001/predictor.pt"
+    },
+    {
+      "n_models": 64,
+      "evaluation_seed": 2,
+      "rows": 19610,
+      "accuracy": 0.7299847016828149,
+      "log_loss": 0.5257849097251892,
+      "replay_max_abs_difference": 0.0,
+      "replayed_accuracy": 0.7299847016828149,
+      "predictor": "results/higgs-runs/ed08229daae7739ec494/seed-2/attempt-0001/predictor.pt"
+    },
+    {
+      "n_models": 64,
+      "evaluation_seed": 3,
+      "rows": 19610,
+      "accuracy": 0.7299337072921979,
+      "log_loss": 0.5244042277336121,
+      "replay_max_abs_difference": 0.0,
+      "replayed_accuracy": 0.7299337072921979,
+      "predictor": "results/higgs-runs/ed08229daae7739ec494/seed-3/attempt-0001/predictor.pt"
+    }
+  ],
+  "hp_prefix_pairing": true
+}

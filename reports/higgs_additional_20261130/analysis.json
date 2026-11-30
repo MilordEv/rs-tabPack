@@ -1,0 +1,554 @@
+{
+  "new": [
+    {
+      "provenance": "new_main_seed_10",
+      "main_seed": 10,
+      "n_models": 16,
+      "mean_accuracy": 0.72961074281829,
+      "conditional_sd_ddof0": 0.00047897340824766874,
+      "mean_log_loss": 0.5253779490788778,
+      "main_training_seconds": 277.12266760400007,
+      "retraining_seconds": 354.71316835699986,
+      "total_training_seconds": 631.8358359609999,
+      "main_peak_allocated_mib": 371.033203125,
+      "main_peak_reserved_mib": 478.0,
+      "largest_retraining_peak_allocated_mib": 156.8271484375,
+      "source": "results/higgs-runs/0910ec4f9db1cb165b0b"
+    },
+    {
+      "provenance": "new_main_seed_10",
+      "main_seed": 10,
+      "n_models": 64,
+      "mean_accuracy": 0.7299847016828149,
+      "conditional_sd_ddof0": 4.163674558528126e-05,
+      "mean_log_loss": 0.5249434113502502,
+      "main_training_seconds": 998.4023215709999,
+      "retraining_seconds": 298.1033489239999,
+      "total_training_seconds": 1296.5056704949998,
+      "main_peak_allocated_mib": 1442.52783203125,
+      "main_peak_reserved_mib": 1908.0,
+      "largest_retraining_peak_allocated_mib": 156.82763671875,
+      "source": "results/higgs-runs/ed08229daae7739ec494"
+    }
+  ],
+  "paired_effect": {
+    "main_seed": 10,
+    "mean_accuracy_n64_minus_n16": 0.0003739588645249592,
+    "mean_accuracy_difference_percentage_points": 0.03739588645249592,
+    "main_time_ratio_n64_over_n16": 3.6027450594466948,
+    "total_time_ratio_n64_over_n16": 2.0519660277310177,
+    "main_memory_ratio_n64_over_n16": 3.8878672309692632
+  },
+  "historical_separate": [
+    {
+      "provenance": "historical_main_seed_0",
+      "main_seed": 0,
+      "n_models": 16,
+      "mean_accuracy": 0.7294917559068502,
+      "conditional_sd_ddof0": 0.0005683580995172943,
+      "mean_log_loss": 0.5238591233889262,
+      "main_training_seconds": 208.90957827400007,
+      "retraining_seconds": 233.43627762000142,
+      "total_training_seconds": 442.3458558940015,
+      "main_peak_allocated_mib": 378.8388671875,
+      "main_peak_reserved_mib": 474.0,
+      "largest_retraining_peak_allocated_mib": 156.8271484375,
+      "source": "results/higgs-runs/ddfcffba5d8b4795ee58"
+    },
+    {
+      "provenance": "historical_main_seed_0",
+      "main_seed": 0,
+      "n_models": 32,
+      "mean_accuracy": 0.7304776474587795,
+      "conditional_sd_ddof0": 0.0009068147998197821,
+      "mean_log_loss": 0.5248740911483765,
+      "main_training_seconds": 455.29007168599946,
+      "retraining_seconds": 122.1842176529999,
+      "total_training_seconds": 577.4742893389994,
+      "main_peak_allocated_mib": 710.794921875,
+      "main_peak_reserved_mib": 946.0,
+      "largest_retraining_peak_allocated_mib": 91.3125,
+      "source": "results/higgs-runs/81445d989e5f1612c71b"
+    },
+    {
+      "provenance": "historical_main_seed_0",
+      "main_seed": 0,
+      "n_models": 64,
+      "mean_accuracy": 0.7330613632500425,
+      "conditional_sd_ddof0": 0.0006095672642203202,
+      "mean_log_loss": 0.5226002931594849,
+      "main_training_seconds": 978.1488208849996,
+      "retraining_seconds": 748.7690519560001,
+      "total_training_seconds": 1726.9178728409997,
+      "main_peak_allocated_mib": 1421.96630859375,
+      "main_peak_reserved_mib": 1914.0,
+      "largest_retraining_peak_allocated_mib": 284.94677734375,
+      "source": "results/higgs-runs/32f57b649cd2a66e36ca"
+    }
+  ],
+  "historical_provenance": {
+    "status": "archive_integrity_verified",
+    "archive": {
+      "file": "higgs-t4-results.zip",
+      "bytes": 121719441,
+      "sha256": "03af07d41ea3b6e961f28e49dbde55215e39a8c0b16741cfbc814732a2cdce58"
+    },
+    "configs": [
+      {
+        "dataset": "Higgs Small",
+        "smoke": false,
+        "n_models": 64,
+        "main_seed": 0,
+        "evaluation_seeds": [
+          1,
+          2,
+          3
+        ],
+        "max_epochs": null,
+        "batch_size": 512,
+        "preprocessing_seed": 0,
+        "data_revision": "c2d6629df1192e714e2b35ac4c6df925d938adb0",
+        "upstream_commit": "efc02e2b4d123bc9b4c54268fb758664de844138",
+        "source_sha256": {
+          "src/higgs_experiment.py": "db5c4c23959ccf62c8d8c49bbda61207a0c6c08f8b4c36300570259c1a4f313d",
+          "src/seminar_tabpack.py": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b",
+          "scripts/run_higgs.py": "838fba25b53a748173e2cadf815f031ba3272cc08c62e196f504989a17901dc8",
+          "scripts/run_colab_reproduction.py": "8f67a327d7c3994330b26400ce94b46e105f9f901fc0276069050e37c17d9a1a",
+          "data/higgs/SOURCE.json": "7f956d5732a4336b685b43b5128ecd4ca776eb96bac7384302267e6e955219ac"
+        },
+        "python": "3.13.16",
+        "torch": "2.7.1+cu126",
+        "numpy": "2.2.6",
+        "sklearn": "1.6.1",
+        "device": "cuda",
+        "mps_fallback_env": null,
+        "gpu": "Tesla T4",
+        "muon": {
+          "effective_dtype": "bfloat16",
+          "adapted": false,
+          "probe": "original_bf16_passed",
+          "shapes": [
+            [
+              2,
+              384,
+              384
+            ],
+            [
+              2,
+              384,
+              256
+            ],
+            [
+              2,
+              256,
+              384
+            ]
+          ]
+        },
+        "threads": 4,
+        "training_boundary": "train call only; device sync before and after; excludes preprocessing, predictor export, inference and file I/O",
+        "memory_boundary": "CUDA allocator peaks during the same train call; MPS peak not measured"
+      },
+      {
+        "dataset": "Higgs Small",
+        "smoke": false,
+        "n_models": 32,
+        "main_seed": 0,
+        "evaluation_seeds": [
+          1,
+          2,
+          3
+        ],
+        "max_epochs": null,
+        "batch_size": 512,
+        "preprocessing_seed": 0,
+        "data_revision": "c2d6629df1192e714e2b35ac4c6df925d938adb0",
+        "upstream_commit": "efc02e2b4d123bc9b4c54268fb758664de844138",
+        "source_sha256": {
+          "src/higgs_experiment.py": "db5c4c23959ccf62c8d8c49bbda61207a0c6c08f8b4c36300570259c1a4f313d",
+          "src/seminar_tabpack.py": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b",
+          "scripts/run_higgs.py": "838fba25b53a748173e2cadf815f031ba3272cc08c62e196f504989a17901dc8",
+          "scripts/run_colab_reproduction.py": "8f67a327d7c3994330b26400ce94b46e105f9f901fc0276069050e37c17d9a1a",
+          "data/higgs/SOURCE.json": "7f956d5732a4336b685b43b5128ecd4ca776eb96bac7384302267e6e955219ac"
+        },
+        "python": "3.13.16",
+        "torch": "2.7.1+cu126",
+        "numpy": "2.2.6",
+        "sklearn": "1.6.1",
+        "device": "cuda",
+        "mps_fallback_env": null,
+        "gpu": "Tesla T4",
+        "muon": {
+          "effective_dtype": "bfloat16",
+          "adapted": false,
+          "probe": "original_bf16_passed",
+          "shapes": [
+            [
+              2,
+              384,
+              384
+            ],
+            [
+              2,
+              384,
+              256
+            ],
+            [
+              2,
+              256,
+              384
+            ]
+          ]
+        },
+        "threads": 4,
+        "training_boundary": "train call only; device sync before and after; excludes preprocessing, predictor export, inference and file I/O",
+        "memory_boundary": "CUDA allocator peaks during the same train call; MPS peak not measured"
+      },
+      {
+        "dataset": "Higgs Small",
+        "smoke": false,
+        "n_models": 16,
+        "main_seed": 0,
+        "evaluation_seeds": [
+          1,
+          2,
+          3
+        ],
+        "max_epochs": null,
+        "batch_size": 512,
+        "preprocessing_seed": 0,
+        "data_revision": "c2d6629df1192e714e2b35ac4c6df925d938adb0",
+        "upstream_commit": "efc02e2b4d123bc9b4c54268fb758664de844138",
+        "source_sha256": {
+          "src/higgs_experiment.py": "db5c4c23959ccf62c8d8c49bbda61207a0c6c08f8b4c36300570259c1a4f313d",
+          "src/seminar_tabpack.py": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b",
+          "scripts/run_higgs.py": "838fba25b53a748173e2cadf815f031ba3272cc08c62e196f504989a17901dc8",
+          "scripts/run_colab_reproduction.py": "8f67a327d7c3994330b26400ce94b46e105f9f901fc0276069050e37c17d9a1a",
+          "data/higgs/SOURCE.json": "7f956d5732a4336b685b43b5128ecd4ca776eb96bac7384302267e6e955219ac"
+        },
+        "python": "3.13.16",
+        "torch": "2.7.1+cu126",
+        "numpy": "2.2.6",
+        "sklearn": "1.6.1",
+        "device": "cuda",
+        "mps_fallback_env": null,
+        "gpu": "Tesla T4",
+        "muon": {
+          "effective_dtype": "bfloat16",
+          "adapted": false,
+          "probe": "original_bf16_passed",
+          "shapes": [
+            [
+              2,
+              384,
+              384
+            ],
+            [
+              2,
+              384,
+              256
+            ],
+            [
+              2,
+              256,
+              384
+            ]
+          ]
+        },
+        "threads": 4,
+        "training_boundary": "train call only; device sync before and after; excludes preprocessing, predictor export, inference and file I/O",
+        "memory_boundary": "CUDA allocator peaks during the same train call; MPS peak not measured"
+      }
+    ],
+    "note": "Historical metrics were independently recomputed and CPU-replayed in reproducibility_20261130; this import rechecks ZIP integrity and summary aggregation."
+  },
+  "new_configs": [
+    {
+      "dataset": "Higgs Small",
+      "smoke": false,
+      "n_models": 16,
+      "main_seed": 10,
+      "evaluation_seeds": [
+        1,
+        2,
+        3
+      ],
+      "max_epochs": null,
+      "batch_size": 512,
+      "preprocessing_seed": 0,
+      "data_revision": "c2d6629df1192e714e2b35ac4c6df925d938adb0",
+      "upstream_commit": "efc02e2b4d123bc9b4c54268fb758664de844138",
+      "source_sha256": {
+        "src/higgs_experiment.py": "db5c4c23959ccf62c8d8c49bbda61207a0c6c08f8b4c36300570259c1a4f313d",
+        "src/seminar_tabpack.py": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b",
+        "scripts/run_higgs.py": "138510b566597ce691b40dd0f393ef0a9c1ac8950865667e619e835b2061572d",
+        "scripts/run_colab_reproduction.py": "8f67a327d7c3994330b26400ce94b46e105f9f901fc0276069050e37c17d9a1a",
+        "data/higgs/SOURCE.json": "7f956d5732a4336b685b43b5128ecd4ca776eb96bac7384302267e6e955219ac"
+      },
+      "python": "3.13.16",
+      "torch": "2.7.1+cu126",
+      "numpy": "2.2.6",
+      "sklearn": "1.6.1",
+      "device": "cuda",
+      "mps_fallback_env": null,
+      "gpu": "Tesla T4",
+      "muon": {
+        "effective_dtype": "bfloat16",
+        "adapted": false,
+        "probe": "original_bf16_passed",
+        "shapes": [
+          [
+            2,
+            384,
+            384
+          ],
+          [
+            2,
+            384,
+            256
+          ],
+          [
+            2,
+            256,
+            384
+          ]
+        ]
+      },
+      "threads": 4,
+      "training_boundary": "train call only; device sync before and after; excludes preprocessing, predictor export, inference and file I/O",
+      "memory_boundary": "CUDA allocator peaks during the same train call; MPS peak not measured"
+    },
+    {
+      "dataset": "Higgs Small",
+      "smoke": false,
+      "n_models": 64,
+      "main_seed": 10,
+      "evaluation_seeds": [
+        1,
+        2,
+        3
+      ],
+      "max_epochs": null,
+      "batch_size": 512,
+      "preprocessing_seed": 0,
+      "data_revision": "c2d6629df1192e714e2b35ac4c6df925d938adb0",
+      "upstream_commit": "efc02e2b4d123bc9b4c54268fb758664de844138",
+      "source_sha256": {
+        "src/higgs_experiment.py": "db5c4c23959ccf62c8d8c49bbda61207a0c6c08f8b4c36300570259c1a4f313d",
+        "src/seminar_tabpack.py": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b",
+        "scripts/run_higgs.py": "138510b566597ce691b40dd0f393ef0a9c1ac8950865667e619e835b2061572d",
+        "scripts/run_colab_reproduction.py": "8f67a327d7c3994330b26400ce94b46e105f9f901fc0276069050e37c17d9a1a",
+        "data/higgs/SOURCE.json": "7f956d5732a4336b685b43b5128ecd4ca776eb96bac7384302267e6e955219ac"
+      },
+      "python": "3.13.16",
+      "torch": "2.7.1+cu126",
+      "numpy": "2.2.6",
+      "sklearn": "1.6.1",
+      "device": "cuda",
+      "mps_fallback_env": null,
+      "gpu": "Tesla T4",
+      "muon": {
+        "effective_dtype": "bfloat16",
+        "adapted": false,
+        "probe": "original_bf16_passed",
+        "shapes": [
+          [
+            2,
+            384,
+            384
+          ],
+          [
+            2,
+            384,
+            256
+          ],
+          [
+            2,
+            256,
+            384
+          ]
+        ]
+      },
+      "threads": 4,
+      "training_boundary": "train call only; device sync before and after; excludes preprocessing, predictor export, inference and file I/O",
+      "memory_boundary": "CUDA allocator peaks during the same train call; MPS peak not measured"
+    }
+  ],
+  "archive": {
+    "file": "tabpack-higgs-additional-20261130-verified.zip",
+    "sha256": "1c2f66383aa213519497971f6e6b7782572a10114c65d7851d14ffbcdf0bdc49",
+    "bytes": 87077062
+  },
+  "cpu_verification": {
+    "status": "passed",
+    "verified_utc": "2026-11-30T12:39:17.279108+00:00",
+    "device": "cpu",
+    "python": "3.12.14",
+    "torch": "2.7.1",
+    "smoke": false,
+    "prediction_absolute_tolerance": 1e-05,
+    "frozen_input_files_checked": 33,
+    "completed_attempts": [
+      "results/higgs-runs/0910ec4f9db1cb165b0b/common/attempt-0001",
+      "results/higgs-runs/0910ec4f9db1cb165b0b/main/attempt-0001",
+      "results/higgs-runs/0910ec4f9db1cb165b0b/seed-1/attempt-0001",
+      "results/higgs-runs/0910ec4f9db1cb165b0b/seed-2/attempt-0001",
+      "results/higgs-runs/0910ec4f9db1cb165b0b/seed-3/attempt-0001",
+      "results/higgs-runs/ed08229daae7739ec494/common/attempt-0001",
+      "results/higgs-runs/ed08229daae7739ec494/main/attempt-0001",
+      "results/higgs-runs/ed08229daae7739ec494/seed-1/attempt-0001",
+      "results/higgs-runs/ed08229daae7739ec494/seed-2/attempt-0001",
+      "results/higgs-runs/ed08229daae7739ec494/seed-3/attempt-0001"
+    ],
+    "predictors_verified": 6,
+    "predictions": [
+      {
+        "n_models": 16,
+        "evaluation_seed": 1,
+        "rows": 19610,
+        "accuracy": 0.730188679245283,
+        "log_loss": 0.5254876613616943,
+        "replay_max_abs_difference": 2.384185791015625e-07,
+        "replayed_accuracy": 0.730188679245283,
+        "predictor": "results/higgs-runs/0910ec4f9db1cb165b0b/seed-1/attempt-0001/predictor.pt"
+      },
+      {
+        "n_models": 16,
+        "evaluation_seed": 2,
+        "rows": 19610,
+        "accuracy": 0.7290158082610912,
+        "log_loss": 0.525180995464325,
+        "replay_max_abs_difference": 2.384185791015625e-07,
+        "replayed_accuracy": 0.7290158082610912,
+        "predictor": "results/higgs-runs/0910ec4f9db1cb165b0b/seed-2/attempt-0001/predictor.pt"
+      },
+      {
+        "n_models": 16,
+        "evaluation_seed": 3,
+        "rows": 19610,
+        "accuracy": 0.7296277409484957,
+        "log_loss": 0.5254651308059692,
+        "replay_max_abs_difference": 2.980232238769531e-07,
+        "replayed_accuracy": 0.7296277409484957,
+        "predictor": "results/higgs-runs/0910ec4f9db1cb165b0b/seed-3/attempt-0001/predictor.pt"
+      },
+      {
+        "n_models": 64,
+        "evaluation_seed": 1,
+        "rows": 19610,
+        "accuracy": 0.7300356960734319,
+        "log_loss": 0.5246410965919495,
+        "replay_max_abs_difference": 2.980232238769531e-07,
+        "replayed_accuracy": 0.7300356960734319,
+        "predictor": "results/higgs-runs/ed08229daae7739ec494/seed-1/attempt-0001/predictor.pt"
+      },
+      {
+        "n_models": 64,
+        "evaluation_seed": 2,
+        "rows": 19610,
+        "accuracy": 0.7299847016828149,
+        "log_loss": 0.5257849097251892,
+        "replay_max_abs_difference": 2.086162567138672e-07,
+        "replayed_accuracy": 0.7299847016828149,
+        "predictor": "results/higgs-runs/ed08229daae7739ec494/seed-2/attempt-0001/predictor.pt"
+      },
+      {
+        "n_models": 64,
+        "evaluation_seed": 3,
+        "rows": 19610,
+        "accuracy": 0.7299337072921979,
+        "log_loss": 0.5244042277336121,
+        "replay_max_abs_difference": 2.384185791015625e-07,
+        "replayed_accuracy": 0.7299337072921979,
+        "predictor": "results/higgs-runs/ed08229daae7739ec494/seed-3/attempt-0001/predictor.pt"
+      }
+    ],
+    "hp_prefix_pairing": true
+  },
+  "gpu_verification": {
+    "status": "passed",
+    "verified_utc": "2026-11-30T12:07:09.193318+00:00",
+    "device": "cuda",
+    "python": "3.13.16",
+    "torch": "2.7.1+cu126",
+    "smoke": false,
+    "prediction_absolute_tolerance": 1e-05,
+    "frozen_input_files_checked": 33,
+    "completed_attempts": [
+      "results/higgs-runs/0910ec4f9db1cb165b0b/common/attempt-0001",
+      "results/higgs-runs/0910ec4f9db1cb165b0b/main/attempt-0001",
+      "results/higgs-runs/0910ec4f9db1cb165b0b/seed-1/attempt-0001",
+      "results/higgs-runs/0910ec4f9db1cb165b0b/seed-2/attempt-0001",
+      "results/higgs-runs/0910ec4f9db1cb165b0b/seed-3/attempt-0001",
+      "results/higgs-runs/ed08229daae7739ec494/common/attempt-0001",
+      "results/higgs-runs/ed08229daae7739ec494/main/attempt-0001",
+      "results/higgs-runs/ed08229daae7739ec494/seed-1/attempt-0001",
+      "results/higgs-runs/ed08229daae7739ec494/seed-2/attempt-0001",
+      "results/higgs-runs/ed08229daae7739ec494/seed-3/attempt-0001"
+    ],
+    "predictors_verified": 6,
+    "predictions": [
+      {
+        "n_models": 16,
+        "evaluation_seed": 1,
+        "rows": 19610,
+        "accuracy": 0.730188679245283,
+        "log_loss": 0.5254876613616943,
+        "replay_max_abs_difference": 0.0,
+        "replayed_accuracy": 0.730188679245283,
+        "predictor": "results/higgs-runs/0910ec4f9db1cb165b0b/seed-1/attempt-0001/predictor.pt"
+      },
+      {
+        "n_models": 16,
+        "evaluation_seed": 2,
+        "rows": 19610,
+        "accuracy": 0.7290158082610912,
+        "log_loss": 0.5251810550689697,
+        "replay_max_abs_difference": 0.0,
+        "replayed_accuracy": 0.7290158082610912,
+        "predictor": "results/higgs-runs/0910ec4f9db1cb165b0b/seed-2/attempt-0001/predictor.pt"
+      },
+      {
+        "n_models": 16,
+        "evaluation_seed": 3,
+        "rows": 19610,
+        "accuracy": 0.7296277409484957,
+        "log_loss": 0.5254651308059692,
+        "replay_max_abs_difference": 0.0,
+        "replayed_accuracy": 0.7296277409484957,
+        "predictor": "results/higgs-runs/0910ec4f9db1cb165b0b/seed-3/attempt-0001/predictor.pt"
+      },
+      {
+        "n_models": 64,
+        "evaluation_seed": 1,
+        "rows": 19610,
+        "accuracy": 0.7300356960734319,
+        "log_loss": 0.5246410965919495,
+        "replay_max_abs_difference": 0.0,
+        "replayed_accuracy": 0.7300356960734319,
+        "predictor": "results/higgs-runs/ed08229daae7739ec494/seed-1/attempt-0001/predictor.pt"
+      },
+      {
+        "n_models": 64,
+        "evaluation_seed": 2,
+        "rows": 19610,
+        "accuracy": 0.7299847016828149,
+        "log_loss": 0.5257849097251892,
+        "replay_max_abs_difference": 0.0,
+        "replayed_accuracy": 0.7299847016828149,
+        "predictor": "results/higgs-runs/ed08229daae7739ec494/seed-2/attempt-0001/predictor.pt"
+      },
+      {
+        "n_models": 64,
+        "evaluation_seed": 3,
+        "rows": 19610,
+        "accuracy": 0.7299337072921979,
+        "log_loss": 0.5244042277336121,
+        "replay_max_abs_difference": 0.0,
+        "replayed_accuracy": 0.7299337072921979,
+        "predictor": "results/higgs-runs/ed08229daae7739ec494/seed-3/attempt-0001/predictor.pt"
+      }
+    ],
+    "hp_prefix_pairing": true
+  }
+}

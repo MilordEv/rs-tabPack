@@ -1,0 +1,3 @@
+provenance,main_seed,n_models,mean_accuracy,conditional_sd_ddof0,mean_log_loss,main_training_seconds,retraining_seconds,total_training_seconds,main_peak_allocated_mib,main_peak_reserved_mib,largest_retraining_peak_allocated_mib,source
+new_main_seed_10,10,16,0.72961074281829,0.00047897340824766874,0.5253779490788778,277.12266760400007,354.71316835699986,631.8358359609999,371.033203125,478.0,156.8271484375,results/higgs-runs/0910ec4f9db1cb165b0b
+new_main_seed_10,10,64,0.7299847016828149,4.163674558528126e-05,0.5249434113502502,998.4023215709999,298.1033489239999,1296.5056704949998,1442.52783203125,1908.0,156.82763671875,results/higgs-runs/ed08229daae7739ec494

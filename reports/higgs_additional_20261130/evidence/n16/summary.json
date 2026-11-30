@@ -1,0 +1,63 @@
+{
+  "status": "complete",
+  "fingerprint": "0910ec4f9db1cb165b0b",
+  "smoke": false,
+  "note": "Evaluation seeds share one initial selection; not independent selections.",
+  "main": {
+    "member_ids": [
+      14,
+      3,
+      2,
+      11,
+      15,
+      10
+    ],
+    "member_steps": [
+      1230,
+      2337,
+      2583,
+      3813,
+      3813,
+      5658
+    ],
+    "training_steps": 7503,
+    "wall_seconds": 277.12266760400007,
+    "peak_cuda_allocated_mib": 371.033203125,
+    "peak_cuda_reserved_mib": 478.0,
+    "mps_peak_memory": null
+  },
+  "evaluation": [
+    {
+      "seed": 1,
+      "accuracy": 0.730188679245283,
+      "log_loss": 0.5254876613616943,
+      "training_steps": 6765,
+      "wall_seconds": 116.64703521599995,
+      "peak_cuda_allocated_mib": 156.8271484375,
+      "peak_cuda_reserved_mib": 478.0,
+      "mps_peak_memory": null
+    },
+    {
+      "seed": 2,
+      "accuracy": 0.7290158082610912,
+      "log_loss": 0.5251810550689697,
+      "training_steps": 7134,
+      "wall_seconds": 117.33440476300007,
+      "peak_cuda_allocated_mib": 156.8271484375,
+      "peak_cuda_reserved_mib": 478.0,
+      "mps_peak_memory": null
+    },
+    {
+      "seed": 3,
+      "accuracy": 0.7296277409484957,
+      "log_loss": 0.5254651308059692,
+      "training_steps": 7626,
+      "wall_seconds": 120.73172837799984,
+      "peak_cuda_allocated_mib": 156.8271484375,
+      "peak_cuda_reserved_mib": 478.0,
+      "mps_peak_memory": null
+    }
+  ],
+  "mean_accuracy": 0.72961074281829,
+  "std_accuracy_ddof0": 0.00047897340824766874
+}

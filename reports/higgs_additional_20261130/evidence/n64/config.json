@@ -1,0 +1,55 @@
+{
+  "dataset": "Higgs Small",
+  "smoke": false,
+  "n_models": 64,
+  "main_seed": 10,
+  "evaluation_seeds": [
+    1,
+    2,
+    3
+  ],
+  "max_epochs": null,
+  "batch_size": 512,
+  "preprocessing_seed": 0,
+  "data_revision": "c2d6629df1192e714e2b35ac4c6df925d938adb0",
+  "upstream_commit": "efc02e2b4d123bc9b4c54268fb758664de844138",
+  "source_sha256": {
+    "src/higgs_experiment.py": "db5c4c23959ccf62c8d8c49bbda61207a0c6c08f8b4c36300570259c1a4f313d",
+    "src/seminar_tabpack.py": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b",
+    "scripts/run_higgs.py": "138510b566597ce691b40dd0f393ef0a9c1ac8950865667e619e835b2061572d",
+    "scripts/run_colab_reproduction.py": "8f67a327d7c3994330b26400ce94b46e105f9f901fc0276069050e37c17d9a1a",
+    "data/higgs/SOURCE.json": "7f956d5732a4336b685b43b5128ecd4ca776eb96bac7384302267e6e955219ac"
+  },
+  "python": "3.13.16",
+  "torch": "2.7.1+cu126",
+  "numpy": "2.2.6",
+  "sklearn": "1.6.1",
+  "device": "cuda",
+  "mps_fallback_env": null,
+  "gpu": "Tesla T4",
+  "muon": {
+    "effective_dtype": "bfloat16",
+    "adapted": false,
+    "probe": "original_bf16_passed",
+    "shapes": [
+      [
+        2,
+        384,
+        384
+      ],
+      [
+        2,
+        384,
+        256
+      ],
+      [
+        2,
+        256,
+        384
+      ]
+    ]
+  },
+  "threads": 4,
+  "training_boundary": "train call only; device sync before and after; excludes preprocessing, predictor export, inference and file I/O",
+  "memory_boundary": "CUDA allocator peaks during the same train call; MPS peak not measured"
+}

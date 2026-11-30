@@ -1,0 +1,95 @@
+{
+  "status": "verified",
+  "started_utc": "2026-11-30T11:34:32.814306+00:00",
+  "deadline_utc": "2026-11-30T12:33:58.730303+00:00",
+  "scope": "N16/N64 main seed 10, eval seeds 1/2/3",
+  "completed_stages": [
+    {
+      "name": "smoke",
+      "seconds": 8.001684213999965,
+      "command": [
+        "/content/tabpack_higgs_additional_oy3ia11a/venv/bin/python",
+        "scripts/run_higgs.py",
+        "--smoke",
+        "--device",
+        "cuda",
+        "--n-models",
+        "2",
+        "--main-seed",
+        "10",
+        "--seeds",
+        "1"
+      ],
+      "log": "higgs-smoke.log"
+    },
+    {
+      "name": "smoke-verification",
+      "seconds": 4.001153297999963,
+      "command": [
+        "/content/tabpack_higgs_additional_oy3ia11a/venv/bin/python",
+        "scripts/verify_higgs_additional.py",
+        "--smoke",
+        "--device",
+        "cuda",
+        "--output",
+        "higgs-verification-smoke.json"
+      ],
+      "log": "higgs-smoke-verification.log"
+    },
+    {
+      "name": "full-n16",
+      "seconds": 638.066700069,
+      "command": [
+        "/content/tabpack_higgs_additional_oy3ia11a/venv/bin/python",
+        "scripts/run_higgs.py",
+        "--device",
+        "cuda",
+        "--n-models",
+        "16",
+        "--main-seed",
+        "10",
+        "--seeds",
+        "1",
+        "2",
+        "3"
+      ],
+      "log": "higgs-full-n16.log"
+    },
+    {
+      "name": "full-n64",
+      "seconds": 1302.1233179609999,
+      "command": [
+        "/content/tabpack_higgs_additional_oy3ia11a/venv/bin/python",
+        "scripts/run_higgs.py",
+        "--device",
+        "cuda",
+        "--n-models",
+        "64",
+        "--main-seed",
+        "10",
+        "--seeds",
+        "1",
+        "2",
+        "3"
+      ],
+      "log": "higgs-full-n64.log"
+    },
+    {
+      "name": "full-verification",
+      "seconds": 6.001325137000094,
+      "command": [
+        "/content/tabpack_higgs_additional_oy3ia11a/venv/bin/python",
+        "scripts/verify_higgs_additional.py",
+        "--device",
+        "cuda",
+        "--output",
+        "higgs-verification-cuda.json"
+      ],
+      "log": "higgs-full-verification.log"
+    }
+  ],
+  "stage": "packaging",
+  "updated_utc": "2026-11-30T12:07:05.009771+00:00",
+  "finished_training_utc": "2026-11-30T12:07:11.011784+00:00",
+  "delivery": "pending external preservation"
+}

@@ -51,5 +51,52 @@
     "california": "Means of two complete selection-level series (10, 20), each conditional on 3 retrainings.",
     "higgs": "One selection per N; SD is over 3 conditional retrainings, not independent selections.",
     "cost": "Main selection only. Ratios of within-dataset means; no cross-device timing comparisons."
+  },
+  "higgs_followup_separate": {
+    "source": "reports/higgs_additional_20261130/analysis.json",
+    "source_sha256": "b1be8215fa65b4042bf878ba0039e5b960f902dbb50f896f58c8d93740dcb5ab",
+    "archive": {
+      "file": "tabpack-higgs-additional-20261130-verified.zip",
+      "sha256": "1c2f66383aa213519497971f6e6b7782572a10114c65d7851d14ffbcdf0bdc49",
+      "bytes": 87077062
+    },
+    "selections": [
+      {
+        "models": 16,
+        "main_seed": 10,
+        "mean": 0.72961074281829,
+        "sd": 0.00047897340824766874,
+        "seconds": 277.12266760400007,
+        "memory": 371.033203125
+      },
+      {
+        "models": 64,
+        "main_seed": 10,
+        "mean": 0.7299847016828149,
+        "sd": 4.163674558528126e-05,
+        "seconds": 998.4023215709999,
+        "memory": 1442.52783203125
+      }
+    ],
+    "paired_effects_separate": [
+      {
+        "main_seed": 0,
+        "provenance": "historical_main_seed_0",
+        "mean_accuracy_n64_minus_n16": 0.003569607343192338,
+        "difference_percentage_points": 0.3569607343192338
+      },
+      {
+        "main_seed": 10,
+        "provenance": "new_main_seed_10",
+        "mean_accuracy_n64_minus_n16": 0.0003739588645249592,
+        "difference_percentage_points": 0.03739588645249592
+      }
+    ],
+    "new_pair_cost_ratios": {
+      "main_time_ratio_n64_over_n16": 3.6027450594466948,
+      "total_time_ratio_n64_over_n16": 2.0519660277310177,
+      "main_memory_ratio_n64_over_n16": 3.8878672309692632
+    },
+    "interpretation": "Two separate selections for N16/N64; only historical seed 0 has N32. Source/environment provenance differs: no pooled mean or SD. Bars show population SD over three conditional retrainings, not selection uncertainty. Costs are normalized within each session. Two seeds do not establish significance."
   }
 }

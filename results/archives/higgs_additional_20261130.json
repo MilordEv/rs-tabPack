@@ -1,0 +1,122 @@
+{
+  "archive": "tabpack-higgs-additional-20261130-verified.zip",
+  "bytes": 87077062,
+  "sha256": "1c2f66383aa213519497971f6e6b7782572a10114c65d7851d14ffbcdf0bdc49",
+  "zip_entries": 120,
+  "zip_crc": "passed",
+  "payload_files_checked": 119,
+  "imported_utc": "2026-11-30T12:39:12.139504+00:00",
+  "extracted_root": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/higgs-additional/imported-20261130",
+  "report": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/reports/higgs_additional_20261130/report.md",
+  "status": "locally_verified",
+  "publication": {
+    "status": "pending"
+  },
+  "pending": [
+    "GitHub publication and server digest verification"
+  ],
+  "verification_cpu": {
+    "status": "passed",
+    "verified_utc": "2026-11-30T12:39:17.279108+00:00",
+    "device": "cpu",
+    "python": "3.12.14",
+    "torch": "2.7.1",
+    "smoke": false,
+    "prediction_absolute_tolerance": 1e-05,
+    "frozen_input_files_checked": 33,
+    "completed_attempts": [
+      "results/higgs-runs/0910ec4f9db1cb165b0b/common/attempt-0001",
+      "results/higgs-runs/0910ec4f9db1cb165b0b/main/attempt-0001",
+      "results/higgs-runs/0910ec4f9db1cb165b0b/seed-1/attempt-0001",
+      "results/higgs-runs/0910ec4f9db1cb165b0b/seed-2/attempt-0001",
+      "results/higgs-runs/0910ec4f9db1cb165b0b/seed-3/attempt-0001",
+      "results/higgs-runs/ed08229daae7739ec494/common/attempt-0001",
+      "results/higgs-runs/ed08229daae7739ec494/main/attempt-0001",
+      "results/higgs-runs/ed08229daae7739ec494/seed-1/attempt-0001",
+      "results/higgs-runs/ed08229daae7739ec494/seed-2/attempt-0001",
+      "results/higgs-runs/ed08229daae7739ec494/seed-3/attempt-0001"
+    ],
+    "predictors_verified": 6,
+    "predictions": [
+      {
+        "n_models": 16,
+        "evaluation_seed": 1,
+        "rows": 19610,
+        "accuracy": 0.730188679245283,
+        "log_loss": 0.5254876613616943,
+        "replay_max_abs_difference": 2.384185791015625e-07,
+        "replayed_accuracy": 0.730188679245283,
+        "predictor": "results/higgs-runs/0910ec4f9db1cb165b0b/seed-1/attempt-0001/predictor.pt"
+      },
+      {
+        "n_models": 16,
+        "evaluation_seed": 2,
+        "rows": 19610,
+        "accuracy": 0.7290158082610912,
+        "log_loss": 0.525180995464325,
+        "replay_max_abs_difference": 2.384185791015625e-07,
+        "replayed_accuracy": 0.7290158082610912,
+        "predictor": "results/higgs-runs/0910ec4f9db1cb165b0b/seed-2/attempt-0001/predictor.pt"
+      },
+      {
+        "n_models": 16,
+        "evaluation_seed": 3,
+        "rows": 19610,
+        "accuracy": 0.7296277409484957,
+        "log_loss": 0.5254651308059692,
+        "replay_max_abs_difference": 2.980232238769531e-07,
+        "replayed_accuracy": 0.7296277409484957,
+        "predictor": "results/higgs-runs/0910ec4f9db1cb165b0b/seed-3/attempt-0001/predictor.pt"
+      },
+      {
+        "n_models": 64,
+        "evaluation_seed": 1,
+        "rows": 19610,
+        "accuracy": 0.7300356960734319,
+        "log_loss": 0.5246410965919495,
+        "replay_max_abs_difference": 2.980232238769531e-07,
+        "replayed_accuracy": 0.7300356960734319,
+        "predictor": "results/higgs-runs/ed08229daae7739ec494/seed-1/attempt-0001/predictor.pt"
+      },
+      {
+        "n_models": 64,
+        "evaluation_seed": 2,
+        "rows": 19610,
+        "accuracy": 0.7299847016828149,
+        "log_loss": 0.5257849097251892,
+        "replay_max_abs_difference": 2.086162567138672e-07,
+        "replayed_accuracy": 0.7299847016828149,
+        "predictor": "results/higgs-runs/ed08229daae7739ec494/seed-2/attempt-0001/predictor.pt"
+      },
+      {
+        "n_models": 64,
+        "evaluation_seed": 3,
+        "rows": 19610,
+        "accuracy": 0.7299337072921979,
+        "log_loss": 0.5244042277336121,
+        "replay_max_abs_difference": 2.384185791015625e-07,
+        "replayed_accuracy": 0.7299337072921979,
+        "predictor": "results/higgs-runs/ed08229daae7739ec494/seed-3/attempt-0001/predictor.pt"
+      }
+    ],
+    "hp_prefix_pairing": true
+  },
+  "source_manifest_sha256": "23b51853b0140105907c89eab1324099acd219506bd50bee8dee2818046bda42",
+  "frozen_input_files": 33,
+  "cpu_command": [
+    "/tmp/tabpack-py312-01a1/bin/python",
+    "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/higgs-additional/imported-20261130/scripts/verify_higgs_additional.py",
+    "--device",
+    "cpu",
+    "--output",
+    "/Users/amandrov/Институт/seminar-impl/rs-tabPack/reports/higgs_additional_20261130/evidence/verification-cpu.json"
+  ],
+  "paired_effect": {
+    "main_seed": 10,
+    "mean_accuracy_n64_minus_n16": 0.0003739588645249592,
+    "mean_accuracy_difference_percentage_points": 0.03739588645249592,
+    "main_time_ratio_n64_over_n16": 3.6027450594466948,
+    "total_time_ratio_n64_over_n16": 2.0519660277310177,
+    "main_memory_ratio_n64_over_n16": 3.8878672309692632
+  }
+}
