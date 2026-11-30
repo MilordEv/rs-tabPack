@@ -53,7 +53,17 @@ while i<len(source):
         t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e9eef3')),('VALIGN',(0,0),(-1,-1),'TOP'),('LINEBELOW',(0,0),(-1,0),.6,colors.HexColor('#6d8296')),('LINEBELOW',(0,1),(-1,-1),.25,colors.HexColor('#cbd5df')),('LEFTPADDING',(0,0),(-1,-1),4),('RIGHTPADDING',(0,0),(-1,-1),4),('TOPPADDING',(0,0),(-1,-1),4),('BOTTOMPADDING',(0,0),(-1,-1),4)]))
         body.extend([t,Spacer(1,7)]);continue
     if line.startswith('!['):
-        items=[Image(str(OUT/'main_quality_cost.png'),width=440,height=300)]
+        match = re.fullmatch(r'!\[[^\]]*\]\(([^)]+)\)', line)
+        if match is None:
+            raise ValueError(f'Unsupported Markdown image: {line}')
+        image_path = (OUT / match.group(1)).resolve()
+        if not image_path.is_relative_to(OUT) or not image_path.is_file():
+            raise ValueError(f'Expected a local report image: {image_path}')
+        figure = Image(str(image_path))
+        scale = min(440 / figure.imageWidth, 300 / figure.imageHeight)
+        figure.drawWidth = figure.imageWidth * scale
+        figure.drawHeight = figure.imageHeight * scale
+        items=[figure]
         i+=1
         while i<len(source) and not source[i].strip(): i+=1
         if i<len(source) and source[i].strip().startswith('*Figure'):

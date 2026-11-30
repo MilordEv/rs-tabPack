@@ -3,11 +3,14 @@
 No training, archive loading, or test-based selection is performed here.
 The input table is produced by scripts/audit_main_archives.py directly from
 verified original archives. This renderer does not replace that audit.
+An optional locally verified Higgs follow-up is kept in a separate figure
+and aggregate section; the historical table and figure are not replaced.
 """
 from pathlib import Path
 import csv
 import hashlib
 import json
+import math
 
 import matplotlib
 matplotlib.use('Agg')
@@ -17,6 +20,99 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
 SOURCE = ROOT / 'reports/reproducibility_20261130/main_results.csv'
+FOLLOWUP_SOURCE = ROOT / 'reports/higgs_additional_20261130/analysis.json'
+
+
+def load_followup(historical):
+    """Read the importer's completed evidence, without pooling either selection."""
+    if not FOLLOWUP_SOURCE.exists():
+        return None
+    analysis = json.loads(FOLLOWUP_SOURCE.read_text())
+    for key, device in [('cpu_verification', 'cpu'), ('gpu_verification', 'cuda')]:
+        verification = analysis[key]
+        if (verification['status'] != 'passed' or verification['device'] != device
+                or verification['predictors_verified'] != 6 or verification['smoke'] is not False):
+            raise ValueError(f'Follow-up lacks completed six-predictor {device} verification')
+    selections = sorted(analysis['new'], key=lambda row: row['n_models'])
+    if ([row['n_models'] for row in selections] != [16, 64]
+            or any(row['main_seed'] != 10 or row['provenance'] != 'new_main_seed_10'
+                   for row in selections)):
+        raise ValueError('Expected exactly the separate main-seed-10 N16/N64 pair')
+    rows = [{
+        'models': row['n_models'], 'main_seed': row['main_seed'],
+        'mean': row['mean_accuracy'], 'sd': row['conditional_sd_ddof0'],
+        'seconds': row['main_training_seconds'], 'memory': row['main_peak_allocated_mib'],
+    } for row in selections]
+    for row in rows:
+        if (not all(math.isfinite(row[key]) for key in ('mean', 'sd', 'seconds', 'memory'))
+                or not 0 <= row['mean'] <= 1 or row['sd'] < 0
+                or row['seconds'] <= 0 or row['memory'] <= 0):
+            raise ValueError('Invalid follow-up metric or cost')
+    new_delta = rows[1]['mean'] - rows[0]['mean']
+    effect = analysis['paired_effect']
+    if (effect['main_seed'] != 10
+            or not math.isclose(new_delta, effect['mean_accuracy_n64_minus_n16'], abs_tol=1e-12)):
+        raise ValueError('Follow-up paired effect differs from selection means')
+    old = {row['models']: row for row in historical}
+    return {
+        'source': str(FOLLOWUP_SOURCE.relative_to(ROOT)),
+        'source_sha256': hashlib.sha256(FOLLOWUP_SOURCE.read_bytes()).hexdigest(),
+        'archive': analysis['archive'],
+        'selections': rows,
+        'paired_effects_separate': [
+            {'main_seed': 0, 'provenance': 'historical_main_seed_0',
+             'mean_accuracy_n64_minus_n16': old[64]['mean'] - old[16]['mean'],
+             'difference_percentage_points': 100 * (old[64]['mean'] - old[16]['mean'])},
+            {'main_seed': 10, 'provenance': 'new_main_seed_10',
+             'mean_accuracy_n64_minus_n16': new_delta,
+             'difference_percentage_points': 100 * new_delta},
+        ],
+        'new_pair_cost_ratios': {key: effect[key] for key in (
+            'main_time_ratio_n64_over_n16', 'total_time_ratio_n64_over_n16',
+            'main_memory_ratio_n64_over_n16')},
+        'interpretation': (
+            'Two separate selections for N16/N64; only historical seed 0 has N32. '
+            'Source/environment provenance differs: no pooled mean or SD. '
+            'Bars show population SD over three conditional retrainings, not selection uncertainty. '
+            'Costs are normalized within each session. Two seeds do not establish significance.'),
+    }
+
+
+def render_followup(historical, followup):
+    """Show each source in its own panels, with common quality/cost axis limits."""
+    fig, axes = plt.subplots(2, 2, figsize=(11, 7.5), constrained_layout=True,
+                             sharey='row')
+    series = [(historical, 'Historical selection seed 0', '#307d62'),
+              (followup['selections'], 'Follow-up selection seed 10', '#173f67')]
+    for column, (rows, title, color) in enumerate(series):
+        sizes = [row['models'] for row in rows]
+        quality, cost = axes[:, column]
+        quality.errorbar(sizes, [row['mean'] for row in rows],
+                         yerr=[row['sd'] for row in rows], fmt='o-',
+                         color=color, capsize=4, lw=2)
+        delta = followup['paired_effects_separate'][column]['difference_percentage_points']
+        quality.set(title=f'{title}\nN64 - N16: {delta:+.4f} percentage points',
+                    ylabel='Test accuracy (higher is better)')
+        for key, label, line_color, style in [
+                ('seconds', 'Main training time', '#ae5733', 'o-'),
+                ('memory', 'Main peak allocated memory', '#7755a3', 's--')]:
+            cost.plot(sizes, [row[key] / rows[0][key] for row in rows],
+                      style, color=line_color, label=label)
+        cost.set(title='Main-stage cost within this session', ylabel='Ratio to N=16',
+                 xlabel='Initial candidate count N')
+        cost.legend(fontsize=8)
+    axes[0, 1].text(.03, .04, 'N32 not measured for seed 10',
+                    transform=axes[0, 1].transAxes, fontsize=9)
+    for ax in axes.flat:
+        ax.set_xticks([16, 32, 64])
+        ax.grid(alpha=.18)
+    fig.suptitle('Higgs follow-up: separate source/environment provenance; no pooling\n'
+                 'Bars: conditional retraining SD. Two selections do not establish significance.',
+                 fontsize=12)
+    path = OUT / 'higgs_followup_quality_cost.png'
+    fig.savefig(path, dpi=180, facecolor='white')
+    plt.close(fig)
+    print(path)
 
 
 def main():
@@ -47,6 +143,9 @@ def main():
             'cost': 'Main selection only. Ratios of within-dataset means; no cross-device timing comparisons.',
         },
     }
+    followup = load_followup(higgs)
+    if followup is not None:
+        summary['higgs_followup_separate'] = followup
     (OUT / 'aggregate.json').write_text(json.dumps(summary, indent=2) + '\n')
     plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False})
     fig, axes = plt.subplots(2, 2, figsize=(11, 7.5), constrained_layout=True)
@@ -75,6 +174,8 @@ def main():
     fig.savefig(OUT / 'main_quality_cost.png', dpi=180, facecolor='white')
     plt.close(fig)
     print(OUT / 'main_quality_cost.png')
+    if followup is not None:
+        render_followup(higgs, followup)
 
 
 if __name__ == '__main__':

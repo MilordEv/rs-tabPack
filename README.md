@@ -16,11 +16,17 @@ and [English report draft](reports/main_summary_20261130/final_report_draft.md)
 summarize the verified evidence and its limitations. A [six-page PDF draft](reports/main_summary_20261130/final_report_draft.pdf)
 and [source/requirements review](reports/main_summary_20261130/requirements_review.md)
 are available; final MLRC formatting and human approval remain pending. See the [updated plan](docs/NEXT_STEPS.md)
-for additional independent Higgs selections and the remaining reproduction/report work.
+for preservation of the completed Higgs follow-up and the remaining reproduction/report work.
 The [fresh macOS CPU environment check](reports/reproducibility_20261130/fresh_environment/README.md)
 installed pinned requirements from PyPI and reproduced all four audit outputs
 byte-for-byte; it does not replay training or a fresh CUDA setup.
-No new Higgs result is claimed merely from launching a job. The presentation is unchanged.
+The additional Higgs N16/N64 pair (selection seed 10, conditional seeds 1/2/3)
+finished in Colab on November 30 at 15:07 Moscow time, with six of six GPU
+predictor checks passed and an archive packaged. Automatic downloads did not
+produce a local file: transfer, independent CPU replay and archive publication
+remain pending. The [separate UI evidence report](reports/higgs_additional_20261130_ui/report.md)
+records the visible output; it is not a locally verified archive result and is
+not pooled into the primary tables. The presentation is unchanged.
 
 ## Experiment workflows
 

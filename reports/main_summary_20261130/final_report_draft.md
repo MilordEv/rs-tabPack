@@ -3,7 +3,7 @@
 **Research Seminar report — working draft, 30 November 2026**  
 Alexander Mandrov and Ivan Tsarikov
 
-This is an English content draft, not a finished submission. It covers verified existing experiments. A new Higgs selection follow-up is not counted as completed here. Final MLRC formatting, participant review, and incorporation of any verified follow-up remain outstanding. The supplied paper and seminar PDF were checked directly for the claims and requirements referenced here. The presentation is unchanged.
+This is an English content draft, not a finished submission. The abstract and primary tables cover locally verified experiments. A Higgs follow-up has completed training and GPU replay in Colab; its separate provisional subsection records visible output only, pending archive transfer and independent local verification. Final MLRC formatting and participant review remain outstanding. The supplied paper and seminar PDF were checked directly. The presentation is unchanged.
 
 ## Abstract
 
@@ -36,7 +36,7 @@ Validation controls early stopping and ensemble selection. Test labels do not en
 
 For the primary study, each configuration first performs a complete selection and then retrains the selected configurations using evaluation seeds 1, 2, and 3. A shared selection-seed label permits comparisons across candidate counts under the sampling protocol; it does not guarantee identical initial weights when tensor shapes differ.
 
-The preserved California T4 archive contains complete N=16/32/64 series for selection seeds 10 and 20, plus an additional N=64 result for seed 0. The extra row is reported in the detailed results but excluded from the paired aggregate. Higgs has one complete selection series, seed 0. The three evaluation runs per configuration are conditional on that selection; treating them as three independent selections would exaggerate the replication level.
+The preserved California T4 archive contains complete N=16/32/64 series for selection seeds 10 and 20, plus an additional N=64 result for seed 0. The extra row is reported in the detailed results but excluded from the paired aggregate. The locally preserved Higgs series uses selection seed 0. A seed-10 N=16/64 pair has finished in Colab but is not yet imported locally. The three evaluation runs per configuration are conditional on one selection; treating them as independent selections would exaggerate the replication level.
 
 We report population standard deviation (`ddof=0`) across conditional retrainings where available. For California's paired summary, we first average the three retrainings within each selection and then average the two selection-level means. We do not attach a confidence interval or a significance claim to this two-selection summary. Runs on Apple MPS are retained separately and are not pooled with T4 observations.
 
@@ -63,7 +63,7 @@ The later implementation comparison uses its own explicit timing boundary: train
 
 California's N=64 minus N=16 RMSE differences are −0.005401 and −0.004690 for selection seeds 10 and 20. Both point in the same direction. The aggregate relative RMSE reduction is 1.20%, accompanied by 3.51 times the main-stage training time and 3.88 times the peak allocated memory. These limited observations support a measured quality–cost trade-off, not a universal scaling law.
 
-On Higgs, N=64 improves accuracy by 0.003570, or **0.357 percentage points**, compared with N=16. Main-stage time and peak allocated memory increase by factors of 4.68 and 3.75. The direction is consistent with the motivating expectation, but only one selection per size is available. Additional complete selections are the highest-priority way to strengthen this part of the study.
+In the locally preserved Higgs seed-0 series, N=64 improves accuracy by 0.003570, or **0.357 percentage points**, compared with N=16. Main-stage time and peak allocated memory increase by factors of 4.68 and 3.75. This table has one selection per size. The completed seed-10 follow-up below still requires archive transfer and independent local verification before incorporation into the main analysis.
 
 Table 14 in the supplied paper gives the following reference values, each summarized across ten seeds (caption p. 19; California p. 19, Higgs p. 20). The conservative main-selection/retraining distinction is described in paper Section 4.2, p. 7.
 
@@ -75,6 +75,12 @@ Table 14 in the supplied paper gives the following reference values, each summar
 California's two N=64 selection results are 0.415851 ± 0.001180 and 0.416543 ± 0.001401, each SD across three conditional retrainings. The paper's 0.4233 ± 0.0024 California row belongs to MLP† HPE, not TabPack†.
 
 The verified Higgs paper reference is accuracy 0.7317 ± 0.0010 for TabPack† with 64 candidates and ten evaluation seeds. Our N=64 value is approximately 0.136 percentage points higher. This numerical gap is not evidence that our reproduction outperforms the paper: evaluation seed counts differ, preprocessing agreement is unestablished, and the complete protocols are not identical. The appropriate conclusion is a limited consistency check, with the gap and its possible protocol causes stated explicitly.
+
+### Provisional Higgs follow-up: GPU-complete, local verification pending
+
+Visible Colab output reports a completed seed-10 N=16/64 pair, three conditional retrainings per size, and **6/6 predictors passing GPU replay**. Mean accuracy is 0.729611 ± 0.000479 for N=16 and 0.729985 ± 0.000042 for N=64 (conditional population SD). The gain is **+0.0374 percentage points**, versus historical seed 0's +0.3570 points: the direction repeats, but its magnitude is about 9.5 times smaller. Main-selection time and peak allocated memory rise 3.603× and 3.888×; total measured training time, including retrainings, rises 2.052×.
+
+These are [UI-observed values](../higgs_additional_20261130_ui/report.md), with local mean/SD checks, **not independently replayed local artifacts**. Colab created an 87,077,062-byte ZIP and reported successful CRC/SHA-256 checks; transfer, CPU replay and release publication remain pending. These values do not replace the primary tables or abstract. The two sessions/source fingerprints are kept separate, without pooled mean/SD or significance claims; N=32 has no new selection. Even after verification, two selections and conditional SD cannot establish a stable effect size or explain the paper gap causally.
 
 ## 4. Independent implementation comparison
 
@@ -124,7 +130,7 @@ The small number of independent selections, prior inspection of test data, recon
 
 | Hypothesis | Test that would distinguish it | Evidence so far |
 |---|---|---|
-| Selection/retraining variability contributes to the paper-versus-project gap | Repeat complete selections at fixed N and preprocessing, keeping conditional seeds distinct | California has two paired selections with the same 16→64 direction. Higgs has only one; this does not isolate the cause of its paper gap. |
+| Selection/retraining variability contributes to the paper-versus-project gap | Repeat complete selections at fixed N and preprocessing, keeping conditional seeds distinct | California has two paired selections with the same 16→64 direction. Higgs seed 10 has a smaller provisional gain than seed 0; local verification is pending. No cause is isolated. |
 | Reconstructed preprocessing changes the metrics | Compare original author-preprocessing output/checksums and train with both under one fixed protocol | Train-only processing and file provenance are checked; exact author-preprocessing parity is unverified. |
 | Implementation and selection behavior contribute to the gap | Same data/GPU comparison, then controlled ablations of RNG, ties, and arithmetic | The full own-versus-reference comparison measured +0.002197 RMSE for ours. CPU numerical probes exist; no single cause is established. |
 
@@ -138,9 +144,9 @@ The two datasets have fixed numerical-feature splits and available reference cod
 
 The preserved primary results show that a larger initial candidate pool can improve quality while substantially increasing main-stage time and memory on the two studied datasets. The implementation comparison shows a small observed gap under one reduced-scale protocol; it does not prove equivalence. The project now has stronger artifact preservation for new experiments than for its earliest California series.
 
-The follow-up attempted on 30 November lost runtime access; Colab refused reconnection because of GPU usage limits. The last saved output showed N=16 completed and N=64 at main-stage epoch 14. Pair completion and remote artifact survival are unknown; no new archive was preserved locally, and no new result enters this report.
+The first follow-up attempt on 30 November lost runtime access because of Colab GPU limits; its outcome and artifact survival remain unknown. A separate retry of the same seed 10 completed N=16/64, six GPU predictor replays and archive creation at 15:07 Moscow. It is not another independent seed. The archive remains in Colab: automatic download did not deliver a local file, and CPU replay and release publication are pending.
 
-The next main-study step is a bounded additional Higgs pair at N=16 and N=64 with a new complete selection seed, followed by independent artifact verification and an updated paired analysis. A second new seed may follow in a separate budget. The archive audit has passed from a clean checkout and a freshly installed macOS CPU environment; any new follow-up artifacts still need independent checks. The large single-network comparison is a separate extension and should first fix its parameter target, validation-only tuning budget, and actual time/memory measurements.
+The immediate step is to transfer the existing Higgs ZIP, verify its SHA-256, CRC, manifests and frozen inputs, replay all six predictors independently on CPU, then update the primary analysis and publish the unchanged archive with server digest verification. New training is not needed to close this pair. Another selection seed would require a separate budget. The completed clean-checkout and fresh macOS CPU audits do not cover this new ZIP. The large single-network comparison remains a separate extension requiring a fixed parameter target, validation-only tuning budget and measured time/memory.
 
 ## 10. Agent audit and disclosure
 

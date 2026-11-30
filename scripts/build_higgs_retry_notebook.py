@@ -46,6 +46,34 @@ print(json.dumps(decision, ensure_ascii=False, indent=2))
 ''',
     }
     for cell in notebook['cells']:
+        if cell['id'] == 'upload':
+            # The Files panel uses the standard browser chooser when the
+            # embedded files.upload widget is unavailable. All checks below
+            # remain identical to the frozen input notebook.
+            source = ''.join(cell['source'])
+            source = source.replace(
+                "print('Загрузите один файл:', INPUT_NAME)\nuploaded = files.upload()\n"
+                "if set(uploaded) != {INPUT_NAME}:\n"
+                "    raise ValueError('Нужен ровно указанный входной ZIP; ничего не распаковано.')\n"
+                "input_bytes = uploaded[INPUT_NAME]",
+                "panel_upload = Path('/content') / INPUT_NAME\n"
+                "if panel_upload.is_file():\n"
+                "    input_bytes = panel_upload.read_bytes()\n"
+                "else:\n"
+                "    print('Загрузите один файл:', INPUT_NAME)\n"
+                "    uploaded = files.upload()\n"
+                "    if set(uploaded) != {INPUT_NAME}:\n"
+                "        raise ValueError('Нужен ровно указанный входной ZIP; ничего не распаковано.')\n"
+                "    input_bytes = uploaded[INPUT_NAME]\n"
+                "    del uploaded",
+            ).replace('del uploaded, input_bytes', 'del input_bytes')
+            cell['source'] = source.splitlines(True)
+        if cell['id'] == 'upload-title':
+            cell['source'] += [
+                '\nЕсли встроенный выбор файла не работает, загрузите ZIP через '
+                '**Файлы → Загрузить в сессионное хранилище** до выполнения '
+                'ячейки. Она проверит тот же архив из `/content`.\n'
+            ]
         if cell['id'] in replacements:
             cell['source'] = replacements[cell['id']].splitlines(True)
         if cell['id'] == 'intro':

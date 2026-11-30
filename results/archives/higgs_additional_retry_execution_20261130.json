@@ -1,0 +1,65 @@
+{
+  "status": "gpu_verified_local_transfer_pending",
+  "notebook": "https://colab.research.google.com/drive/1wRxjYviSBhn3EoIbeKj6HfthIW9CNEVQ?authuser=1",
+  "previous_attempt": "results/archives/higgs_additional_execution_20261130.json",
+  "attempt_kind": "retry_same_main_seed_10",
+  "source_commit": "da850c3c55ed962ded4d95e575d34a8259c8357c",
+  "recorded_utc": "2026-11-30T11:33:58.730303+00:00",
+  "driver_started_utc": "2026-11-30T11:34:32.814306+00:00",
+  "deadline_utc": "2026-11-30T12:33:58.730303+00:00",
+  "actual_latest_full_start_utc": "2026-11-30T11:38:58.730303+00:00",
+  "input_sha256": "c67a031f3159fc4599588f09f7ad219d1f245ee2a1c1f3bcf9bde5c8f11f276e",
+  "input_bytes": 9420154,
+  "input_payload_files_verified": 33,
+  "scientific_protocol_changed": false,
+  "scope": {
+    "n_models": [
+      16,
+      64
+    ],
+    "main_seed": 10,
+    "evaluation_seeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "device": "Tesla T4",
+  "runtime_session": "/content/tabpack_higgs_additional_oy3ia11a",
+  "driver_pid": 3684,
+  "input_transport": "Colab Files panel; embedded files.upload chooser did not complete. Exact size, SHA256, CRC, safe paths and 33 payload hashes verified before extraction; extracted payload reverified before launch.",
+  "notebook_adjustment": "Runtime upload cell replaced with read-only validation after successful extraction. Training input and frozen driver unchanged. Repository retry generator now supports Files-panel upload.",
+  "final_results_verified": false,
+  "archive_preserved_locally": false,
+  "new_results_in_main_analysis": false,
+  "current_stage": "external_preservation_pending",
+  "full_n16_completed": true,
+  "full_n16_wall_seconds": 638.066700069,
+  "full_n64_started_utc": "2026-11-30T11:45:22.885663+00:00",
+  "smoke_gpu": "passed",
+  "smoke_predictor_replay": "passed",
+  "full_n64_completed": true,
+  "full_n64_wall_seconds": 1302.1233179609999,
+  "finished_training_utc": "2026-11-30T12:07:11.011784+00:00",
+  "driver_exit": 0,
+  "gpu_predictors_verified": 6,
+  "archive": {
+    "name": "tabpack-higgs-additional-20261130-verified.zip",
+    "bytes": 87077062,
+    "sha256": "1c2f66383aa213519497971f6e6b7782572a10114c65d7851d14ffbcdf0bdc49",
+    "entries": 120,
+    "crc": "passed"
+  },
+  "download_attempts": [
+    "files.download: transfer indicator completed, no download event or local file",
+    "Files panel Download: 55-second event timeout, no local file"
+  ],
+  "ui_evidence": "reports/higgs_additional_20261130_ui/metrics.json",
+  "manual_download_path": "/content/tabpack-higgs-additional-20261130-verified.zip",
+  "remaining": [
+    "Local archive preservation and integrity checks",
+    "Independent CPU predictor replay",
+    "Consolidated reports",
+    "Release asset publication and digest verification"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "evidence_level": "visible_Colab_output_only_not_local_archive_replay",
+  "notebook": "https://colab.research.google.com/drive/1wRxjYviSBhn3EoIbeKj6HfthIW9CNEVQ?authuser=1",
+  "scope": "N16/N64 main seed 10, eval seeds 1/2/3",
+  "finished_utc": "2026-11-30T12:07:11.011784+00:00",
+  "gpu_verification_status": "passed",
+  "predictors_verified": 6,
+  "archive": {
+    "name": "tabpack-higgs-additional-20261130-verified.zip",
+    "bytes": 87077062,
+    "sha256": "1c2f66383aa213519497971f6e6b7782572a10114c65d7851d14ffbcdf0bdc49",
+    "entries": 120,
+    "crc": "passed",
+    "local_preservation": false
+  },
+  "selections": [
+    {
+      "n_models": 16,
+      "main_seed": 10,
+      "status": "complete",
+      "mean_accuracy": 0.72961074281829,
+      "std_accuracy_ddof0": 0.00047897340824766874,
+      "main": {
+        "wall_seconds": 277.12266760400007,
+        "peak_cuda_allocated_mib": 371.033203125,
+        "peak_cuda_reserved_mib": 478.0
+      },
+      "evaluation": [
+        {
+          "seed": 1,
+          "accuracy": 0.730188679245283,
+          "log_loss": 0.5254876613616943,
+          "wall_seconds": 116.64703521599995,
+          "peak_cuda_allocated_mib": 156.8271484375,
+          "peak_cuda_reserved_mib": 478.0
+        },
+        {
+          "seed": 2,
+          "accuracy": 0.7290158082610912,
+          "log_loss": 0.5251810550689697,
+          "wall_seconds": 117.33440476300007,
+          "peak_cuda_allocated_mib": 156.8271484375,
+          "peak_cuda_reserved_mib": 478.0
+        },
+        {
+          "seed": 3,
+          "accuracy": 0.7296277409484957,
+          "log_loss": 0.5254651308059692,
+          "wall_seconds": 120.73172837799984,
+          "peak_cuda_allocated_mib": 156.8271484375,
+          "peak_cuda_reserved_mib": 478.0
+        }
+      ],
+      "derived_mean_log_loss": 0.5253779490788778,
+      "derived_total_training_seconds": 631.8358359609999
+    },
+    {
+      "n_models": 64,
+      "main_seed": 10,
+      "status": "complete",
+      "mean_accuracy": 0.7299847016828149,
+      "std_accuracy_ddof0": 4.1636745585281264e-05,
+      "main": {
+        "wall_seconds": 998.4023215709999,
+        "peak_cuda_allocated_mib": 1442.52783203125,
+        "peak_cuda_reserved_mib": 1908.0
+      },
+      "evaluation": [
+        {
+          "seed": 1,
+          "accuracy": 0.7300356960734319,
+          "log_loss": 0.5246410965919495,
+          "wall_seconds": 96.09984151500021,
+          "peak_cuda_allocated_mib": 156.82763671875,
+          "peak_cuda_reserved_mib": 1916.0
+        },
+        {
+          "seed": 2,
+          "accuracy": 0.7299847016828149,
+          "log_loss": 0.5257849097251892,
+          "wall_seconds": 98.73228465299962,
+          "peak_cuda_allocated_mib": 156.82763671875,
+          "peak_cuda_reserved_mib": 1916.0
+        },
+        {
+          "seed": 3,
+          "accuracy": 0.7299337072921979,
+          "log_loss": 0.5244042277336121,
+          "wall_seconds": 103.27122275600004,
+          "peak_cuda_allocated_mib": 156.82763671875,
+          "peak_cuda_reserved_mib": 1916.0
+        }
+      ],
+      "derived_mean_log_loss": 0.5249434113502502,
+      "derived_total_training_seconds": 1296.5056704949998
+    }
+  ],
+  "derived_effect": {
+    "accuracy_difference_pp": 0.03739588645249592,
+    "main_time_ratio": 3.6027450594466948,
+    "main_memory_ratio": 3.8878672309692632,
+    "total_time_ratio": 2.0519660277310177
+  }
+}

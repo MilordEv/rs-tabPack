@@ -368,3 +368,36 @@ passed; full N16 started 09:13:33 UTC. Launch is not a completed result. Current
 execution metadata: results/archives/higgs_additional_execution_20261130.json.
 The prepared deterministic input ZIP and actual uploaded ZIP differ only in
 ZIP metadata; all 33 payload source/data files match exactly.
+
+
+## 2026-11-30 — Higgs retry completed on GPU; local transfer pending
+
+After access was restored, a fresh T4 session repeated the same main seed10,
+N16/N64 and conditional seeds1/2/3. It is not a third independent seed.
+All 33 frozen input files matched before launch. The driver ran from
+11:34:32 UTC to 12:07:11 UTC, exited0, completed both selections/retrainings
+and replayed all six predictors on GPU. N16/N64 stage durations were
+638.0667/1302.1233 seconds, including their runner overhead.
+
+Colab packaged120 entries (87,077,062 bytes), CRC passed, SHA256
+`1c2f66383aa213519497971f6e6b7782572a10114c65d7851d14ffbcdf0bdc49`.
+Both files.download and Files-panel Download produced no local file.
+The exact archive remains in Colab, including a hash-checked copy at
+/content/tabpack-higgs-additional-20261130-verified.zip for manual download.
+Drive was not mounted and permissions were not broadened.
+
+Visible summary metrics were preserved separately under
+reports/higgs_additional_20261130_ui/; means and conditional SD were
+recomputed locally from those six displayed evaluation rows. They indicate
+N64-N16 accuracy +0.0374 percentage points, smaller than historical+0.3570.
+This is UI evidence, not a local archive/predictor verification; it is not
+included in the primary verified aggregate. The original failed attempt
+remains recorded unchanged. Local replay, final analysis and release-asset
+publication await transfer. No presentation or large-MLP changes were made.
+
+The retry notebook now accepts a Files-panel input with the same hash/path
+checks; both upload branches were exercised against the frozen archive.
+A separate reviewer found no material issue. The summary renderer is ready
+for the importer's verified analysis.json, retaining historical output
+byte-identically when that input is absent. The PDF renderer now respects
+local Markdown image paths instead of always substituting the original chart.
