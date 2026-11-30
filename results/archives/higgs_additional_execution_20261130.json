@@ -1,0 +1,21 @@
+{
+  "status": "running_in_colab",
+  "observed_utc": "2026-11-30T09:20:00Z",
+  "notebook": "https://colab.research.google.com/drive/1XayfnMtKD3pViY80NdX2bfC5_5SNHr_N",
+  "driver_started_utc": "2026-11-30T09:13:21.832340+00:00",
+  "full_n16_started_utc": "2026-11-30T09:13:33.840580+00:00",
+  "source_commit": "7213e6744add93d837a2678fed9f8982f6b961e3",
+  "actual_input_archive_sha256": "420d0b8df5f406499eb72e3797e2277ca6a57d9e8b99cc0bc87ebe94cc0901d2",
+  "actual_input_archive_bytes": 9420154,
+  "deterministic_input_archive_sha256": "c67a031f3159fc4599588f09f7ad219d1f245ee2a1c1f3bcf9bde5c8f11f276e",
+  "input_payload_files_identical": true,
+  "smoke_gpu": "passed",
+  "smoke_predictor_replay": "passed",
+  "latest_full_start_override_utc": "2026-11-30T09:15:00Z",
+  "original_latest_full_start_utc": "2026-11-30T09:10:00Z",
+  "deadline_utc": "2026-11-30T09:53:00Z",
+  "launch_decision": "T4 became available around 09:10; start cutoff extended by five minutes before any new training results were inspected. End remains within user hour; training protocol unchanged.",
+  "final_results_verified": false,
+  "archive_preserved_locally": false,
+  "publication": "pending final results"
+}

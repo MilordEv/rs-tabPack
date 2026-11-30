@@ -13,8 +13,13 @@ The [current status](docs/PROJECT_STATUS.md) separates the main candidate-count
 study from completed architecture extensions and the still-unrun N=16 large
 single-network comparison. The [consolidated results](reports/main_summary_20261130/report.md)
 and [English report draft](reports/main_summary_20261130/final_report_draft.md)
-summarize the verified evidence and its limitations. See the [updated plan](docs/NEXT_STEPS.md)
+summarize the verified evidence and its limitations. A [six-page PDF draft](reports/main_summary_20261130/final_report_draft.pdf)
+and [source/requirements review](reports/main_summary_20261130/requirements_review.md)
+are available; final MLRC formatting and human approval remain pending. See the [updated plan](docs/NEXT_STEPS.md)
 for additional independent Higgs selections and the remaining reproduction/report work.
+The [fresh macOS CPU environment check](reports/reproducibility_20261130/fresh_environment/README.md)
+installed pinned requirements from PyPI and reproduced all four audit outputs
+byte-for-byte; it does not replay training or a fresh CUDA setup.
 No new Higgs result is claimed merely from launching a job. The presentation is unchanged.
 
 ## Experiment workflows

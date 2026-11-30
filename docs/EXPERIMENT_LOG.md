@@ -385,3 +385,35 @@ criteria: full runs, GPU replay, local preservation, independent CPU replay,
 final analysis and verified remote archival. Earlier pending entries describe
 historical stages and are superseded by this entry. The N=16 single-network
 experiment remains outside this completed block.
+
+
+## 2026-11-30 — Main-study consolidation and bounded Higgs follow-up
+
+A separate clean-copy audit checked eight published archives, 21 California
+RMSEs, nine Higgs accuracy/log-loss records, 15 Higgs completion manifests and
+all ten mean/SD summaries. All nine historical Higgs predictors were replayed
+on CPU from archived weights/preprocessing and pinned vendor, with maximum
+probability difference 2.980232238769531e-7 and zero changed argmax labels.
+A fresh macOS arm64 Python venv installed pinned dependencies from PyPI with
+no system-site packages or wheel cache; pip check passed and all four audit
+outputs matched the prior isolated run byte-for-byte. This is inference and
+analysis reproducibility, not repeated training; missing historical California
+weights and runner remain missing. Evidence: reports/reproducibility_20261130/.
+
+The consolidated Russian report, graph and English six-page PDF draft were
+prepared and checked against the exact supplied paper/seminar PDFs. Source
+requirements, gaps, borrowed implementation and incomplete agent-log coverage
+are explicit in reports/main_summary_20261130/requirements_review.md. Human
+contribution review and final MLRC formatting remain outstanding. No
+presentation changes or messages to the authors were made.
+
+The additional Higgs pair uses N16/N64, main seed 10, conditional seeds1/2/3.
+The source was frozen in 7213e6744add93d837a2678fed9f8982f6b961e3. Colab
+allocation initially stalled; T4 became available around 09:10 UTC. Before any
+new full-training result was inspected, the latest-start cutoff was moved
+from 09:10 to 09:15; the hard driver deadline is 09:53, within the user's hour
+ending 09:55. The decision is saved with the run. GPU smoke and predictor replay
+passed; full N16 started 09:13:33 UTC. Launch is not a completed result. Current
+execution metadata: results/archives/higgs_additional_execution_20261130.json.
+The prepared deterministic input ZIP and actual uploaded ZIP differ only in
+ZIP metadata; all 33 payload source/data files match exactly.

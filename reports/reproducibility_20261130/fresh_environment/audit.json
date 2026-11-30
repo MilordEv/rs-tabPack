@@ -1,0 +1,336 @@
+{
+  "status": "passed",
+  "python": "3.12.14",
+  "numpy": "2.2.6",
+  "script_sha256": "1e4724d415d505839c39b61465e6bc315846d59912f83524f323d902590fb258",
+  "archives": [
+    {
+      "file": "higgs-t4-results.zip",
+      "bytes": 121719441,
+      "sha256": "03af07d41ea3b6e961f28e49dbde55215e39a8c0b16741cfbc814732a2cdce58",
+      "zip_entries": 118,
+      "payload_hashes_checked": 0,
+      "sha256_crc_and_paths": "passed"
+    },
+    {
+      "file": "tabpack-t4-complete.zip",
+      "bytes": 1039173,
+      "sha256": "b6599ab754363cd9f0f0dc5936e845d69c5752c7183fc07003395c9571750eab",
+      "zip_entries": 190,
+      "payload_hashes_checked": 0,
+      "sha256_crc_and_paths": "passed"
+    },
+    {
+      "file": "tabpack-verified-local-20261116-complete-architecture.zip",
+      "bytes": 80537641,
+      "sha256": "0b03be703b922e29ce39f8eda0d2f296b1a37518c59ade4b3b9eceb9ba219940",
+      "zip_entries": 289,
+      "payload_hashes_checked": 288,
+      "sha256_crc_and_paths": "passed"
+    },
+    {
+      "file": "tabpack-verified-local-20261116.zip",
+      "bytes": 25880461,
+      "sha256": "c02d73f6b269b58de9d300ea665d6b10a84bd950ba8cb823a7f4da10f25dd83b",
+      "zip_entries": 160,
+      "payload_hashes_checked": 159,
+      "sha256_crc_and_paths": "passed"
+    },
+    {
+      "file": "tabpack-comparison-20261129-verified.zip",
+      "bytes": 110826215,
+      "sha256": "085ab8eab33f7048a7f3cf310584dd22f9dfc7bb130d4a5a903676b38f9497c0",
+      "zip_entries": 233,
+      "payload_hashes_checked": 0,
+      "sha256_crc_and_paths": "passed"
+    },
+    {
+      "file": "tabpack-activation-20261129-verified.zip",
+      "bytes": 113537786,
+      "sha256": "fd27232b6ba5b5e3e9408cb27c23ded90c347b333417a56586a43e8b4e71ece0",
+      "zip_entries": 250,
+      "payload_hashes_checked": 0,
+      "sha256_crc_and_paths": "passed"
+    },
+    {
+      "file": "tabpack-compression-20261129-verified.zip",
+      "bytes": 65150312,
+      "sha256": "654e93d0dafaf04c673d930d4d6754c907c436a513ec828b49510c81f9370a4a",
+      "zip_entries": 122,
+      "payload_hashes_checked": 121,
+      "sha256_crc_and_paths": "passed"
+    },
+    {
+      "file": "tabpack-width-20261129-verified.zip",
+      "bytes": 129882724,
+      "sha256": "fa631730e69cd08441cdaeed091c05172831d8fe3b1b739a2ee969ede32f8a47",
+      "zip_entries": 251,
+      "payload_hashes_checked": 250,
+      "sha256_crc_and_paths": "passed"
+    }
+  ],
+  "canonical_data_and_vendor": {
+    "files_checked": [
+      "data/california/READY",
+      "data/california/X_num_test.npy",
+      "data/california/X_num_train.npy",
+      "data/california/X_num_val.npy",
+      "data/california/Y_test.npy",
+      "data/california/Y_train.npy",
+      "data/california/Y_val.npy",
+      "data/california/info.json",
+      "data/higgs/X_num_test.npy",
+      "data/higgs/X_num_train.npy",
+      "data/higgs/X_num_val.npy",
+      "data/higgs/Y_test.npy",
+      "data/higgs/Y_train.npy",
+      "data/higgs/Y_val.npy",
+      "data/higgs/info.json",
+      "vendor/tabpack/LICENSE",
+      "vendor/tabpack/README.md",
+      "vendor/tabpack/examples/tabpack.py",
+      "vendor/tabpack/pyproject.toml",
+      "vendor/tabpack/src/tabpackage/__init__.py",
+      "vendor/tabpack/src/tabpackage/_training.py",
+      "vendor/tabpack/src/tabpackage/ensemble.py",
+      "vendor/tabpack/src/tabpackage/metrics.py",
+      "vendor/tabpack/src/tabpackage/nn.py",
+      "vendor/tabpack/src/tabpackage/optim.py",
+      "vendor/tabpack/src/tabpackage/sklearn/__init__.py",
+      "vendor/tabpack/src/tabpackage/sklearn/_config.py",
+      "vendor/tabpack/src/tabpackage/sklearn/_data.py",
+      "vendor/tabpack/src/tabpackage/sklearn/_estimators.py",
+      "vendor/tabpack/src/tabpackage/utils/__init__.py",
+      "vendor/tabpack/src/tabpackage/utils/torch.py"
+    ],
+    "upstream_commit": "efc02e2b4d123bc9b4c54268fb758664de844138"
+  },
+  "higgs_checks": {
+    "completion_manifests_checked": 15,
+    "manifest_files_checked": 60,
+    "max_log_loss_difference": 5.960464477539063e-08
+  },
+  "california_evaluations_checked": 21,
+  "higgs_evaluations_checked": 9,
+  "higgs_replay": {
+    "status": "passed",
+    "torch": "2.7.1",
+    "sklearn": "1.6.1",
+    "device": "cpu",
+    "prediction_tolerance": 1e-05,
+    "models": [
+      {
+        "prefix": "results/higgs-runs/32f57b649cd2a66e36ca/seed-1/attempt-0001",
+        "preprocessing": "results/higgs-runs/32f57b649cd2a66e36ca/common/attempt-0001/preprocessing.pt",
+        "n_models": 64,
+        "evaluation_seed": 1,
+        "max_probability_difference": 2.980232238769531e-07,
+        "changed_argmax_labels": 0,
+        "replayed_accuracy": 0.7323814380418154,
+        "rows": 19610
+      },
+      {
+        "prefix": "results/higgs-runs/32f57b649cd2a66e36ca/seed-2/attempt-0001",
+        "preprocessing": "results/higgs-runs/32f57b649cd2a66e36ca/common/attempt-0001/preprocessing.pt",
+        "n_models": 64,
+        "evaluation_seed": 2,
+        "max_probability_difference": 2.384185791015625e-07,
+        "changed_argmax_labels": 0,
+        "replayed_accuracy": 0.7329423763386027,
+        "rows": 19610
+      },
+      {
+        "prefix": "results/higgs-runs/32f57b649cd2a66e36ca/seed-3/attempt-0001",
+        "preprocessing": "results/higgs-runs/32f57b649cd2a66e36ca/common/attempt-0001/preprocessing.pt",
+        "n_models": 64,
+        "evaluation_seed": 3,
+        "max_probability_difference": 2.384185791015625e-07,
+        "changed_argmax_labels": 0,
+        "replayed_accuracy": 0.7338602753697093,
+        "rows": 19610
+      },
+      {
+        "prefix": "results/higgs-runs/81445d989e5f1612c71b/seed-1/attempt-0001",
+        "preprocessing": "results/higgs-runs/81445d989e5f1612c71b/common/attempt-0001/preprocessing.pt",
+        "n_models": 32,
+        "evaluation_seed": 1,
+        "max_probability_difference": 2.980232238769531e-07,
+        "changed_argmax_labels": 0,
+        "replayed_accuracy": 0.7295767465578786,
+        "rows": 19610
+      },
+      {
+        "prefix": "results/higgs-runs/81445d989e5f1612c71b/seed-2/attempt-0001",
+        "preprocessing": "results/higgs-runs/81445d989e5f1612c71b/common/attempt-0001/preprocessing.pt",
+        "n_models": 32,
+        "evaluation_seed": 2,
+        "max_probability_difference": 2.980232238769531e-07,
+        "changed_argmax_labels": 0,
+        "replayed_accuracy": 0.730137684854666,
+        "rows": 19610
+      },
+      {
+        "prefix": "results/higgs-runs/81445d989e5f1612c71b/seed-3/attempt-0001",
+        "preprocessing": "results/higgs-runs/81445d989e5f1612c71b/common/attempt-0001/preprocessing.pt",
+        "n_models": 32,
+        "evaluation_seed": 3,
+        "max_probability_difference": 2.980232238769531e-07,
+        "changed_argmax_labels": 0,
+        "replayed_accuracy": 0.731718510963794,
+        "rows": 19610
+      },
+      {
+        "prefix": "results/higgs-runs/ddfcffba5d8b4795ee58/seed-1/attempt-0001",
+        "preprocessing": "results/higgs-runs/ddfcffba5d8b4795ee58/common/attempt-0001/preprocessing.pt",
+        "n_models": 16,
+        "evaluation_seed": 1,
+        "max_probability_difference": 2.384185791015625e-07,
+        "changed_argmax_labels": 0,
+        "replayed_accuracy": 0.7302906680265171,
+        "rows": 19610
+      },
+      {
+        "prefix": "results/higgs-runs/ddfcffba5d8b4795ee58/seed-2/attempt-0001",
+        "preprocessing": "results/higgs-runs/ddfcffba5d8b4795ee58/common/attempt-0001/preprocessing.pt",
+        "n_models": 16,
+        "evaluation_seed": 2,
+        "max_probability_difference": 2.980232238769531e-07,
+        "changed_argmax_labels": 0,
+        "replayed_accuracy": 0.7290158082610912,
+        "rows": 19610
+      },
+      {
+        "prefix": "results/higgs-runs/ddfcffba5d8b4795ee58/seed-3/attempt-0001",
+        "preprocessing": "results/higgs-runs/ddfcffba5d8b4795ee58/common/attempt-0001/preprocessing.pt",
+        "n_models": 16,
+        "evaluation_seed": 3,
+        "max_probability_difference": 2.384185791015625e-07,
+        "changed_argmax_labels": 0,
+        "replayed_accuracy": 0.7291687914329423,
+        "rows": 19610
+      }
+    ]
+  },
+  "main_results": [
+    {
+      "dataset": "California",
+      "n_models": 64,
+      "main_seed": 0,
+      "metric": "RMSE",
+      "mean": 0.4165352459828879,
+      "conditional_sd_ddof0": 0.0014389654386299374,
+      "evaluation_count": 3,
+      "main_training_seconds": 328.737790547,
+      "main_peak_allocated_mib": 671.90380859375,
+      "source": "full-eea638bc565df923e2a3"
+    },
+    {
+      "dataset": "California",
+      "n_models": 16,
+      "main_seed": 10,
+      "metric": "RMSE",
+      "mean": 0.4212516386749005,
+      "conditional_sd_ddof0": 0.0014449906957083411,
+      "evaluation_count": 3,
+      "main_training_seconds": 112.88688902900014,
+      "main_peak_allocated_mib": 179.5068359375,
+      "source": "full-60d027f517e88d83d222"
+    },
+    {
+      "dataset": "California",
+      "n_models": 32,
+      "main_seed": 10,
+      "metric": "RMSE",
+      "mean": 0.41671722409121426,
+      "conditional_sd_ddof0": 0.0006925622294960393,
+      "evaluation_count": 3,
+      "main_training_seconds": 211.30190236900012,
+      "main_peak_allocated_mib": 352.7626953125,
+      "source": "full-5d14a6907b48414c99b3"
+    },
+    {
+      "dataset": "California",
+      "n_models": 64,
+      "main_seed": 10,
+      "metric": "RMSE",
+      "mean": 0.4158507622734095,
+      "conditional_sd_ddof0": 0.0011801005572708897,
+      "evaluation_count": 3,
+      "main_training_seconds": 365.287595431,
+      "main_peak_allocated_mib": 690.65771484375,
+      "source": "full-fe4f677d89296d853dad"
+    },
+    {
+      "dataset": "California",
+      "n_models": 16,
+      "main_seed": 20,
+      "metric": "RMSE",
+      "mean": 0.42123336903704073,
+      "conditional_sd_ddof0": 0.0005770238062271522,
+      "evaluation_count": 3,
+      "main_training_seconds": 105.84452230999977,
+      "main_peak_allocated_mib": 177.96240234375,
+      "source": "full-9720b386d04611894dd5"
+    },
+    {
+      "dataset": "California",
+      "n_models": 32,
+      "main_seed": 20,
+      "metric": "RMSE",
+      "mean": 0.42004827819682194,
+      "conditional_sd_ddof0": 0.0026920462253838323,
+      "evaluation_count": 3,
+      "main_training_seconds": 184.24512219500002,
+      "main_peak_allocated_mib": 352.7626953125,
+      "source": "full-2455917cac38b6766361"
+    },
+    {
+      "dataset": "California",
+      "n_models": 64,
+      "main_seed": 20,
+      "metric": "RMSE",
+      "mean": 0.4165432872461756,
+      "conditional_sd_ddof0": 0.0014013919232786476,
+      "evaluation_count": 3,
+      "main_training_seconds": 403.34771090999993,
+      "main_peak_allocated_mib": 696.2421875,
+      "source": "full-14eb3ca3a64d79a1fd3a"
+    },
+    {
+      "dataset": "Higgs",
+      "n_models": 16,
+      "main_seed": 0,
+      "metric": "accuracy",
+      "mean": 0.7294917559068502,
+      "conditional_sd_ddof0": 0.0005683580995172943,
+      "evaluation_count": 3,
+      "main_training_seconds": 208.90957827400007,
+      "main_peak_allocated_mib": 378.8388671875,
+      "source": "results/higgs-runs/ddfcffba5d8b4795ee58"
+    },
+    {
+      "dataset": "Higgs",
+      "n_models": 32,
+      "main_seed": 0,
+      "metric": "accuracy",
+      "mean": 0.7304776474587795,
+      "conditional_sd_ddof0": 0.000906814799819782,
+      "evaluation_count": 3,
+      "main_training_seconds": 455.29007168599946,
+      "main_peak_allocated_mib": 710.794921875,
+      "source": "results/higgs-runs/81445d989e5f1612c71b"
+    },
+    {
+      "dataset": "Higgs",
+      "n_models": 64,
+      "main_seed": 0,
+      "metric": "accuracy",
+      "mean": 0.7330613632500426,
+      "conditional_sd_ddof0": 0.0006095672642203202,
+      "evaluation_count": 3,
+      "main_training_seconds": 978.1488208849996,
+      "main_peak_allocated_mib": 1421.96630859375,
+      "source": "results/higgs-runs/32f57b649cd2a66e36ca"
+    }
+  ]
+}

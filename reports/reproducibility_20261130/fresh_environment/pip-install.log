@@ -1,0 +1,61 @@
+Collecting torch==2.7.1 (from -r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 2))
+  Downloading torch-2.7.1-cp312-none-macosx_11_0_arm64.whl.metadata (29 kB)
+Collecting numpy==2.2.6 (from -r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 3))
+  Downloading numpy-2.2.6-cp312-cp312-macosx_14_0_arm64.whl.metadata (62 kB)
+Collecting scikit-learn==1.6.1 (from -r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 4))
+  Downloading scikit_learn-1.6.1-cp312-cp312-macosx_12_0_arm64.whl.metadata (31 kB)
+Collecting filelock (from torch==2.7.1->-r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 2))
+  Downloading filelock-4.3.2-py3-none-any.whl.metadata (2.3 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.7.1->-r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 2))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting setuptools (from torch==2.7.1->-r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 2))
+  Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy>=1.13.3 (from torch==2.7.1->-r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 2))
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx (from torch==2.7.1->-r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 2))
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting jinja2 (from torch==2.7.1->-r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 2))
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch==2.7.1->-r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 2))
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting scipy>=1.6.0 (from scikit-learn==1.6.1->-r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 4))
+  Downloading scipy-1.18.1-cp312-cp312-macosx_14_0_arm64.whl.metadata (62 kB)
+Collecting joblib>=1.2.0 (from scikit-learn==1.6.1->-r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 4))
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.6.1->-r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 4))
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.2.0->scikit-learn==1.6.1->-r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 4))
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.7.1->-r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 2))
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.7.1->-r /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt (line 2))
+  Downloading markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.7 kB)
+Downloading torch-2.7.1-cp312-none-macosx_11_0_arm64.whl (68.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.6/68.6 MB 10.0 MB/s eta 0:00:00
+Downloading numpy-2.2.6-cp312-cp312-macosx_14_0_arm64.whl (5.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.1/5.1 MB 7.2 MB/s eta 0:00:00
+Downloading scikit_learn-1.6.1-cp312-cp312-macosx_12_0_arm64.whl (11.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.2/11.2 MB 6.2 MB/s eta 0:00:00
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading scipy-1.18.1-cp312-cp312-macosx_14_0_arm64.whl (20.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.5/20.5 MB 5.0 MB/s eta 0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 5.0 MB/s eta 0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading filelock-4.3.2-py3-none-any.whl (244 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 5.0 MB/s eta 0:00:00
+Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 5.4 MB/s eta 0:00:00
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl (12 kB)
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 5.4 MB/s eta 0:00:00
+Installing collected packages: mpmath, typing-extensions, threadpoolctl, sympy, setuptools, numpy, networkx, MarkupSafe, fsspec, filelock, cloudpickle, scipy, joblib, jinja2, torch, scikit-learn
+Successfully installed MarkupSafe-3.0.4 cloudpickle-3.1.3 filelock-4.3.2 fsspec-2026.9.0 jinja2-3.1.6 joblib-1.6.0 mpmath-1.3.0 networkx-3.7 numpy-2.2.6 scikit-learn-1.6.1 scipy-1.18.1 setuptools-84.2.1 sympy-1.14.0 threadpoolctl-3.8.0 torch-2.7.1 typing-extensions-4.16.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: /private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/venv/bin/python -m pip install --upgrade pip

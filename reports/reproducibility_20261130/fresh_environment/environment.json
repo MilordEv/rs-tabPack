@@ -1,0 +1,17 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "executable": "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/venv/bin/python",
+  "prefix": "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/venv",
+  "base_prefix": "/Users/amandrov/.cache/codex-runtimes/codex-primary-runtime/dependencies/python",
+  "user_site_enabled": false,
+  "import_paths": {
+    "torch": "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/venv/lib/python3.12/site-packages/torch/__init__.py",
+    "numpy": "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/venv/lib/python3.12/site-packages/numpy/__init__.py",
+    "sklearn": "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/venv/lib/python3.12/site-packages/sklearn/__init__.py"
+  },
+  "versions": {
+    "torch": "2.7.1",
+    "numpy": "2.2.6",
+    "sklearn": "1.6.1"
+  }
+}

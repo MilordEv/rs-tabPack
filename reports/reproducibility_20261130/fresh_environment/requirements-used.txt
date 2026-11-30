@@ -1,0 +1,4 @@
+# Direct dependencies used in the recorded run. Transitive dependencies are not locked.
+torch==2.7.1
+numpy==2.2.6
+scikit-learn==1.6.1

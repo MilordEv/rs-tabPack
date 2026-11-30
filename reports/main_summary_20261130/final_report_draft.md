@@ -3,7 +3,7 @@
 **Research Seminar report — working draft, 30 November 2026**  
 Alexander Mandrov and Ivan Tsarikov
 
-This is an English content draft, not a finished submission. It covers verified existing experiments. A new Higgs selection follow-up is not counted as completed here. Final formatting, reference checks, participant review, and incorporation of any verified follow-up remain outstanding. The presentation is unchanged.
+This is an English content draft, not a finished submission. It covers verified existing experiments. A new Higgs selection follow-up is not counted as completed here. Final MLRC formatting, participant review, and incorporation of any verified follow-up remain outstanding. The supplied paper and seminar PDF were checked directly for the claims and requirements referenced here. The presentation is unchanged.
 
 ## Abstract
 
@@ -11,11 +11,11 @@ We study the relationship between the number of initial candidates in TabPack†
 
 ## 1. Research question and scope
 
-The main question is: **what predictive and computational trade-off is observed when the initial candidate count of TabPack† is reduced from 64 to 32 or 16?** The motivation is the model-count trend discussed in Figure 8 of *TabPack: Efficient Hyperparameter Ensembles for Tabular Deep Learning*. We examine two datasets and a limited set of selection seeds; we do not claim to reproduce a 17-dataset average, the paper's full benchmark, or its hardware-specific speedups.
+The main question is: **what predictive and computational trade-off is observed when the initial candidate count of TabPack† is reduced from 64 to 32 or 16?** The motivation is Figure 8 (paper p. 9), which plots relative improvement over MLP, averaged over 17 datasets, at candidate counts 16/32/64/128. Our two-dataset absolute metrics test the direction at 16/32/64; they do not numerically reproduce that normalized aggregate. The dagger in TabPack† denotes feature embeddings (paper p. 6), not the conservative evaluation protocol. We examine two datasets and a limited set of selection seeds; we do not claim to reproduce a 17-dataset average, the paper's full benchmark, or its hardware-specific speedups.
 
 TabPack trains a collection of base MLPs with sampled hyperparameters using a packed representation. Candidate training, validation-driven early stopping, and online greedy selection produce an ensemble of retained checkpoints. Multiple checkpoints can originate from one initial candidate. Consequently, the initial candidate count, the number of selected checkpoints, and the number of distinct source models are different quantities. Increasing the initial pool affects optimization and selection as well as the resources needed to represent and train the pool.
 
-Our own implementation is examined in a separate comparison with the pinned reference code. Architectural changes are extensions of the project; they do not replace the main candidate-count question. In particular, the comparison of one large MLP against a working-scale N=16 ensemble remains future work, although a small N=2 pilot has been completed.
+Our own implementation is examined in a separate comparison with the pinned reference code. The author code was available and studied during implementation; this is not a clean-room Tier 2 project. Tier 3 means a reduced scale while retaining the claim and discussing transfer (seminar p. 8). Architectural changes are extensions of the project; they do not replace the main candidate-count question. In particular, the comparison of one large MLP against a working-scale N=16 ensemble remains future work, although a small N=2 pilot has been completed.
 
 ## 2. Data and experimental protocol
 
@@ -65,7 +65,16 @@ California's N=64 minus N=16 RMSE differences are −0.005401 and −0.004690 fo
 
 On Higgs, N=64 improves accuracy by 0.003570, or **0.357 percentage points**, compared with N=16. Main-stage time and peak allocated memory increase by factors of 4.68 and 3.75. The direction is consistent with the motivating expectation, but only one selection per size is available. Additional complete selections are the highest-priority way to strengthen this part of the study.
 
-The project's documented paper reference is Higgs accuracy 0.7317 ± 0.0010 for TabPack† with 64 candidates and ten evaluation seeds. Our N=64 value is approximately 0.136 percentage points higher. This numerical gap is not evidence that our reproduction outperforms the paper: evaluation seed counts differ, preprocessing agreement is unestablished, and the complete protocols are not identical. The appropriate conclusion is a limited consistency check, with the gap and its possible protocol causes stated explicitly.
+Table 14 in the supplied paper gives the following reference values, each summarized across ten seeds (caption p. 19; California p. 19, Higgs p. 20). The conservative main-selection/retraining distinction is described in paper Section 4.2, p. 7.
+
+| Dataset | Paper TabPack†, N=64 | Our primary N=64 | Our minus paper |
+|---|---:|---:|---:|
+| California | RMSE 0.4176 ± 0.0028 | RMSE 0.416197; two selection means | −0.001403 RMSE |
+| Higgs | Accuracy 0.7317 ± 0.0010 | Accuracy 0.733061 ± 0.000610; one selection | +0.001361 accuracy |
+
+California's two N=64 selection results are 0.415851 ± 0.001180 and 0.416543 ± 0.001401, each SD across three conditional retrainings. The paper's 0.4233 ± 0.0024 California row belongs to MLP† HPE, not TabPack†.
+
+The verified Higgs paper reference is accuracy 0.7317 ± 0.0010 for TabPack† with 64 candidates and ten evaluation seeds. Our N=64 value is approximately 0.136 percentage points higher. This numerical gap is not evidence that our reproduction outperforms the paper: evaluation seed counts differ, preprocessing agreement is unestablished, and the complete protocols are not identical. The appropriate conclusion is a limited consistency check, with the gap and its possible protocol causes stated explicitly.
 
 ## 4. Independent implementation comparison
 
@@ -101,7 +110,7 @@ The repository distinguishes three levels of evidence: recalculating metrics fro
 | Historical Higgs T4 | Original ZIP, 15 completion manifests, nine evaluation records; all nine predictors replayed on CPU on November 30 | Retraining from scratch is not established by a metric or inference check; original preprocessing parity with the paper remains unestablished |
 | Comparison and newer extensions | Weights, predictions, source/environment snapshots, manifests, local reports, verified release assets | CPU replay establishes preserved inference behavior within tolerance, not identical training across platforms |
 
-A fresh November 30 audit checked eight archives, recalculated 21 California RMSE values and nine Higgs accuracy/log-loss records, verified all ten summary means/SDs, and replayed all nine historical Higgs predictors on CPU. The maximum probability difference was 2.98e−7, with no changed argmax decisions. Repeating the audit from a clean checkout with only the original ZIP inputs produced four byte-identical output files. This used an existing Python environment; it was not a fresh dependency installation or retraining. The [audit](../reproducibility_20261130/report.md) and [isolation evidence](../reproducibility_20261130/isolation_notes.md) record the exact boundary.
+A fresh November 30 audit checked eight archives, recalculated 21 California RMSE values and nine Higgs accuracy/log-loss records, verified all ten summary means/SDs, and replayed all nine historical Higgs predictors on CPU. The maximum probability difference was 2.98e−7, with no changed argmax decisions. Repeating the audit from a clean checkout with only the original ZIP inputs produced four byte-identical output files. The first isolation check used an existing Python environment. A subsequent [fresh-environment check](../reproducibility_20261130/fresh_environment/README.md) installed the pinned requirements from PyPI into a new macOS arm64 Python 3.12.14 venv with no package cache, passed pip check, and reproduced the same four outputs byte-for-byte from clean commit e72dfb3. Both checks concern CPU analysis/inference, not retraining or a fresh CUDA installation. The [audit](../reproducibility_20261130/report.md) and [isolation evidence](../reproducibility_20261130/isolation_notes.md) record the exact boundary.
 
 Archive checksums and server-side publication verification guard against silent loss or replacement. Generated result directories are not ordinary Git blobs; the immutable ZIP assets are preserved in the private repository's releases, while compact evidence and reports are versioned. Access to the private repository is needed to obtain them.
 
@@ -109,21 +118,43 @@ Direct dependencies are pinned, but the root requirements file does not lock eve
 
 The small number of independent selections, prior inspection of test data, reconstructed preprocessing, differing measurement boundaries, and missing historical California artifacts limit the conclusions. We do not infer significance from conditional SD, infer total GPU memory from allocator peaks, or infer equal compute from equal parameters.
 
-## 7. Conclusions and remaining work
+## 7. Discussion: testable explanations for gaps
+
+| Hypothesis | Test that would distinguish it | Evidence so far |
+|---|---|---|
+| Selection/retraining variability contributes to the paper-versus-project gap | Repeat complete selections at fixed N and preprocessing, keeping conditional seeds distinct | California has two paired selections with the same 16→64 direction. Higgs has only one; this does not isolate the cause of its paper gap. |
+| Reconstructed preprocessing changes the metrics | Compare original author-preprocessing output/checksums and train with both under one fixed protocol | Train-only processing and file provenance are checked; exact author-preprocessing parity is unverified. |
+| Implementation and selection behavior contribute to the gap | Same data/GPU comparison, then controlled ablations of RNG, ties, and arithmetic | The full own-versus-reference comparison measured +0.002197 RMSE for ours. CPU numerical probes exist; no single cause is established. |
+
+The first and third explanations have partial empirical checks, not causal confirmation. The reduced two-dataset scope itself also prevents transferring a positive trend to the paper's complete benchmark. No statistical significance or equivalence claim follows from these small samples.
+
+## 8. What was easy and what was difficult
+
+The two datasets have fixed numerical-feature splits and available reference code, making the reduced experiment practical. Preserved predictions allow independent metric recomputation; newer snapshots allow CPU inference replay. Difficulties were the distinction between full selections and conditional retrainings, packed-model numerical parity, inconsistent historical preservation, and transferring large artifacts from ephemeral Colab sessions. A duplicate Colab driver incident was excluded from the clean implementation comparison and an execution lock was added. These are recorded project events, not claims about which participant performed unaided work.
+
+## 9. Conclusions and remaining work
 
 The preserved primary results show that a larger initial candidate pool can improve quality while substantially increasing main-stage time and memory on the two studied datasets. The implementation comparison shows a small observed gap under one reduced-scale protocol; it does not prove equivalence. The project now has stronger artifact preservation for new experiments than for its earliest California series.
 
-The next main-study step is a bounded additional Higgs pair at N=16 and N=64 with a new complete selection seed, followed by independent artifact verification and an updated paired analysis. A second new seed may follow in a separate budget. The archive audit has passed from a clean checkout; a separate fresh-environment installation and checks of any new follow-up artifacts remain useful. The large single-network comparison is a separate extension and should first fix its parameter target, validation-only tuning budget, and actual time/memory measurements.
+The next main-study step is a bounded additional Higgs pair at N=16 and N=64 with a new complete selection seed, followed by independent artifact verification and an updated paired analysis. A second new seed may follow in a separate budget. The archive audit has passed from a clean checkout and a freshly installed macOS CPU environment; any new follow-up artifacts still need independent checks. The large single-network comparison is a separate extension and should first fix its parameter target, validation-only tuning budget, and actual time/memory measurements.
 
-## 8. AI assistance and author review
+## 10. Agent audit and disclosure
 
-AI agents assisted with code and verification tooling, experiment orchestration, artifact handling, analysis, and drafting. The repository keeps experiment logs and an agent audit. The participants must review and understand the code, protocol, and conclusions, confirm the final description of their own contributions, and verify the report's references and statements before submission. Git authorship or an AI-generated draft is not a reliable record of individual human effort. This section is a disclosure draft rather than an assertion that those human reviews are already complete.
+The recorded mode is agent-assisted. Codex agents assisted with code and verification tooling, experiment orchestration, artifact handling, analysis, and drafting; the team directed the scope. Tools include Python/PyTorch, NumPy, scikit-learn, Matplotlib, Colab, Git and GitHub CLI, plus local PDF extraction/rendering during this review. The reference implementation is pinned to `efc02e2b4d123bc9b4c54268fb758664de844138`; original reproduction runs use it. Own model/training modules do not import it, but were developed with access to it and reference tests. Borrowed-code provenance is recorded in `vendor/SOURCE.json`.
 
-## Evidence and references for final editing
+The audit records an incorrect earlier attribution of California RMSE 0.4233 to TabPack†, corrected to 0.4176; confused interpretations of checkpoint counts and conditional seeds were also clarified. Automated artifact checks distinguish generated results from unsupported notebook claims. Unresolved items include a strict CPU BF16 parity expected failure, tie-handling differences, missing historical California weights/source, and exact preprocessing parity. This draft does not attribute any fix to manual human work without evidence.
 
-1. Gorishniy et al., *TabPack: Efficient Hyperparameter Ensembles for Tabular Deep Learning*. [Publication link recorded by the project](https://proceedings.mlr.press/v306/gorishniy26a.html). Verify final bibliographic formatting and figure/table references against the supplied paper before submission.
+`agent_logs/codex_text_export.json` currently contains 44 exported conversation turns from five fetched API pages, as counted on November 30. It is a text-only export, excluding tool calls, outputs and screenshots; it is not a complete current-session execution trace. The team must verify coverage and update its session record before claiming complete disclosure. The repository keeps experiment logs and an agent audit. The participants must review and understand the code, protocol, and conclusions, confirm the final description of their own contributions, and verify the report's references and statements before submission. Git authorship or an AI-generated draft is not a reliable record of individual human effort. This section is a disclosure draft rather than an assertion that those human reviews are already complete.
+
+## 11. Communication with the authors
+
+No author correspondence is evidenced in the materials reviewed for this report. Contact is encouraged by the seminar (p. 11), not stated as a condition that an exchange must occur. Any actual exchange should be documented; none is invented here.
+
+## Evidence and references
+
+1. Yury Gorishniy, Akim Kotelnikov, Ivan Rubachev, and Artem Babenko. *TabPack: Efficient Hyperparameter Ensembles for Tabular Deep Learning*. Proceedings of the 43rd International Conference on Machine Learning, PMLR 306, 2026. Reviewed source: supplied arXiv:2607.05380v1 PDF, dated 6 July 2026 on p. 1. The title page itself contains this ICML/PMLR citation; no version conflict was found. [Publication link recorded by the project](https://proceedings.mlr.press/v306/gorishniy26a.html); the online landing page was not re-fetched in this review.
 2. [California results and provenance](../../docs/CALIFORNIA_RESULTS.md); [Higgs results and provenance](../../docs/HIGGS_RESULTS.md); [Higgs protocol](../../docs/HIGGS_STUDY.md).
 3. [Implementation comparison protocol](../../docs/COMPARISON_PROTOCOL.md) and [artifact-based report](../comparison_20261129/report.md).
 4. [Activation report](../activation_20261129/report.md), [width report](../width_20261129/report.md), [compression report](../compression_20261129/report.md), and [N=2 pilot](../../docs/ARCHITECTURE_RESULTS.md).
 5. [Archive catalogue and verification commands](../../results/archives/README.md), [experiment log](../../docs/EXPERIMENT_LOG.md), and [agent audit](../../docs/AGENT_AUDIT.md).
-6. [Current remaining-work plan](../../docs/NEXT_STEPS.md). The requirements of the seminar and final delivery format still need an explicit final checklist; this draft does not invent deadlines or claim formatting compliance.
+6. [Current remaining-work plan](../../docs/NEXT_STEPS.md). See [requirements review](requirements_review.md) for the verified seminar checklist and page references. The rendered draft has six pages; final MLRC-template compliance and human approval remain pending.

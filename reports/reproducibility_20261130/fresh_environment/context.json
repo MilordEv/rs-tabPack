@@ -1,0 +1,90 @@
+{
+  "temporary_root": "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi",
+  "venv": "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/venv",
+  "python": "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/venv/bin/python",
+  "status": "passed",
+  "base_commit": "e72dfb3252af30d8e42be0823ed6de3e75cf646c",
+  "checkout": "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout",
+  "install_command": [
+    "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/venv/bin/python",
+    "-I",
+    "-m",
+    "pip",
+    "--isolated",
+    "install",
+    "--no-cache-dir",
+    "--index-url",
+    "https://pypi.org/simple",
+    "--requirement",
+    "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/requirements.txt",
+    "--report",
+    "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/reports/reproducibility_20261130/fresh_environment/install-report.json"
+  ],
+  "started_utc": "2026-11-30T09:08:21.974687+00:00",
+  "install_exit_code": 0,
+  "install_finished_utc": "2026-11-30T09:09:09.434902+00:00",
+  "audit_command": [
+    "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/venv/bin/python",
+    "-I",
+    "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/scripts/audit_main_archives.py",
+    "--archives-dir",
+    "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/checkout/results/archives",
+    "--output",
+    "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/fresh-audit-output",
+    "--replay-higgs"
+  ],
+  "audit_started_utc": "2026-11-30T09:10:18.204882+00:00",
+  "audit_exit_code": 0,
+  "audit_finished_utc": "2026-11-30T09:10:31.626975+00:00",
+  "outputs": [
+    {
+      "file": "audit.json",
+      "sha256": "63479798f13f27c039138fa716c213745258e8d800aa5980574940cbdc4c1296",
+      "byte_identical_to_previous_audit": true
+    },
+    {
+      "file": "report.md",
+      "sha256": "25ae34b11714e8f7d799d92c92c171b273871b9750c360480910a08ae89a2e2f",
+      "byte_identical_to_previous_audit": true
+    },
+    {
+      "file": "main_results.csv",
+      "sha256": "20c592420bbeb1ba02c88a85fd20813ee136c1f10a759a25cdb61800465b5471",
+      "byte_identical_to_previous_audit": true
+    },
+    {
+      "file": "per_evaluation.csv",
+      "sha256": "73b31f33c03d8c52b0879fc744b526f77cbbfc07f014402a4434bcebfd9d1bc0",
+      "byte_identical_to_previous_audit": true
+    }
+  ],
+  "all_outputs_byte_identical": true,
+  "report_template_note": "The generated historical report.md was compared but not copied: its old environment limitation is superseded by this fresh-environment evidence.",
+  "pip_verification_commands": [
+    [
+      "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/venv/bin/python",
+      "-I",
+      "-m",
+      "pip",
+      "--isolated",
+      "--no-cache-dir",
+      "check"
+    ],
+    [
+      "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-fresh-environment-9_3nmizi/venv/bin/python",
+      "-I",
+      "-m",
+      "pip",
+      "--isolated",
+      "--no-cache-dir",
+      "freeze",
+      "--all"
+    ]
+  ],
+  "post_run_editorial_change": {
+    "file": "scripts/audit_main_archives.py",
+    "description": "Only generated report wording about environment preparation was made neutral after the successful clean-commit audit; no scientific or verification logic changed.",
+    "current_script_sha256": "1a2cdc3cfb016ebd541d8ec2fcbb0759e8ade23ab78c3c470028b310ba85608f",
+    "executed_script_sha256": "1e4724d415d505839c39b61465e6bc315846d59912f83524f323d902590fb258"
+  }
+}

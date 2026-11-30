@@ -1,0 +1,10 @@
+Replayed 64 1 2.980232238769531e-07
+Replayed 64 2 2.384185791015625e-07
+Replayed 64 3 2.384185791015625e-07
+Replayed 32 1 2.980232238769531e-07
+Replayed 32 2 2.980232238769531e-07
+Replayed 32 3 2.980232238769531e-07
+Replayed 16 1 2.384185791015625e-07
+Replayed 16 2 2.980232238769531e-07
+Replayed 16 3 2.384185791015625e-07
+{"status": "passed", "archives": 8, "california_evaluations": 21, "higgs_evaluations": 9, "higgs_replay": "passed"}
