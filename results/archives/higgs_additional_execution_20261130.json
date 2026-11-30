@@ -30,5 +30,14 @@
   "final_driver_exit": null,
   "remote_artifact_survival": "unknown; runtime inaccessible",
   "runtime_reset_requested": false,
-  "new_results_in_main_analysis": false
+  "new_results_in_main_analysis": false,
+  "followup_checks": [
+    {
+      "recorded_utc": "2026-11-30T10:41:50.171693+00:00",
+      "gpu_connection": "refused_by_colab_usage_limits",
+      "new_local_archive_found": false,
+      "training_launched": false,
+      "retry_notebook": "notebooks/TabPack_Higgs_retry.ipynb"
+    }
+  ]
 }
