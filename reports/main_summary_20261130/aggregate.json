@@ -1,0 +1,55 @@
+{
+  "source": "reports/reproducibility_20261130/main_results.csv",
+  "source_sha256": "20c592420bbeb1ba02c88a85fd20813ee136c1f10a759a25cdb61800465b5471",
+  "california": [
+    {
+      "mean": 0.4212425038559706,
+      "seconds": 109.36570566949996,
+      "memory": 178.734619140625,
+      "models": 16
+    },
+    {
+      "mean": 0.41838275114401813,
+      "seconds": 197.77351228200007,
+      "memory": 352.7626953125,
+      "models": 32
+    },
+    {
+      "mean": 0.4161970247597926,
+      "seconds": 384.31765317049997,
+      "memory": 693.449951171875,
+      "models": 64
+    }
+  ],
+  "higgs": [
+    {
+      "models": 16,
+      "main_seed": 0,
+      "mean": 0.7294917559068502,
+      "sd": 0.0005683580995172943,
+      "seconds": 208.90957827400007,
+      "memory": 378.8388671875
+    },
+    {
+      "models": 32,
+      "main_seed": 0,
+      "mean": 0.7304776474587795,
+      "sd": 0.000906814799819782,
+      "seconds": 455.29007168599946,
+      "memory": 710.794921875
+    },
+    {
+      "models": 64,
+      "main_seed": 0,
+      "mean": 0.7330613632500426,
+      "sd": 0.0006095672642203202,
+      "seconds": 978.1488208849996,
+      "memory": 1421.96630859375
+    }
+  ],
+  "interpretation": {
+    "california": "Means of two complete selection-level series (10, 20), each conditional on 3 retrainings.",
+    "higgs": "One selection per N; SD is over 3 conditional retrainings, not independent selections.",
+    "cost": "Main selection only. Ratios of within-dataset means; no cross-device timing comparisons."
+  }
+}

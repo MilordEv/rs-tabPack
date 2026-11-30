@@ -1,0 +1,17 @@
+[
+  {
+    "check": "parent_path",
+    "result": "rejected",
+    "reason": "Unsafe archive path: ../outside"
+  },
+  {
+    "check": "symlink",
+    "result": "rejected",
+    "reason": "ZIP symlink: link"
+  },
+  {
+    "check": "changed_archive",
+    "result": "rejected",
+    "reason": "Archive SHA-256: bad.zip"
+  }
+]

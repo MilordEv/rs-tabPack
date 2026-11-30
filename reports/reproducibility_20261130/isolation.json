@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "base_commit": "e567a3c9457a5ae59f6e20241ea11391aa9cfb0a",
+  "checkout_creation": "git archive of tracked files, plus the new audit script under review",
+  "cwd": "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-clean-main-k_r6hcuo",
+  "command": [
+    "/tmp/tabpack-py312-01a1/bin/python",
+    "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-clean-main-k_r6hcuo/checkout/scripts/audit_main_archives.py",
+    "--archives-dir",
+    "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-clean-main-k_r6hcuo/checkout/results/archives",
+    "--output",
+    "/private/var/folders/x5/ljp9lbvs53d7h1djzwl1gg1c0000gn/T/tabpack-clean-main-k_r6hcuo/output",
+    "--replay-higgs"
+  ],
+  "input_archives": "symlinked original ZIPs only; all hashes verified by the audit",
+  "not_available": "untracked/extracted result directories and working src changes",
+  "environment": "existing Python environment; no fresh dependency installation",
+  "files": [
+    {
+      "file": "audit.json",
+      "sha256": "63479798f13f27c039138fa716c213745258e8d800aa5980574940cbdc4c1296",
+      "byte_identical": true
+    },
+    {
+      "file": "report.md",
+      "sha256": "25ae34b11714e8f7d799d92c92c171b273871b9750c360480910a08ae89a2e2f",
+      "byte_identical": true
+    },
+    {
+      "file": "main_results.csv",
+      "sha256": "20c592420bbeb1ba02c88a85fd20813ee136c1f10a759a25cdb61800465b5471",
+      "byte_identical": true
+    },
+    {
+      "file": "per_evaluation.csv",
+      "sha256": "73b31f33c03d8c52b0879fc744b526f77cbbfc07f014402a4434bcebfd9d1bc0",
+      "byte_identical": true
+    }
+  ],
+  "stdout": "Replayed 64 1 2.980232238769531e-07\nReplayed 64 2 2.384185791015625e-07\nReplayed 64 3 2.384185791015625e-07\nReplayed 32 1 2.980232238769531e-07\nReplayed 32 2 2.980232238769531e-07\nReplayed 32 3 2.980232238769531e-07\nReplayed 16 1 2.384185791015625e-07\nReplayed 16 2 2.980232238769531e-07\nReplayed 16 3 2.384185791015625e-07\n{\"status\": \"passed\", \"archives\": 8, \"california_evaluations\": 21, \"higgs_evaluations\": 9, \"higgs_replay\": \"passed\"}\n"
+}

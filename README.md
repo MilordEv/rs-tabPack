@@ -7,6 +7,16 @@ additional, required extension studies activation functions, hidden width and
 a parameter-matched single network. These experiments do not reproduce the
 17-dataset average in Figure 8.
 
+## Current status and remaining work
+
+The [current status](docs/PROJECT_STATUS.md) separates the main candidate-count
+study from completed architecture extensions and the still-unrun N=16 large
+single-network comparison. The [consolidated results](reports/main_summary_20261130/report.md)
+and [English report draft](reports/main_summary_20261130/final_report_draft.md)
+summarize the verified evidence and its limitations. See the [updated plan](docs/NEXT_STEPS.md)
+for additional independent Higgs selections and the remaining reproduction/report work.
+No new Higgs result is claimed merely from launching a job. The presentation is unchanged.
+
 ## Experiment workflows
 
 - [California scale study](docs/SCALE_STUDY.md): 16, 32 and 64 models with
