@@ -1,5 +1,5 @@
 {
-  "status": "gpu_verified_local_transfer_pending",
+  "status": "complete",
   "notebook": "https://colab.research.google.com/drive/1wRxjYviSBhn3EoIbeKj6HfthIW9CNEVQ?authuser=1",
   "previous_attempt": "results/archives/higgs_additional_execution_20261130.json",
   "attempt_kind": "retry_same_main_seed_10",
@@ -29,10 +29,10 @@
   "driver_pid": 3684,
   "input_transport": "Colab Files panel; embedded files.upload chooser did not complete. Exact size, SHA256, CRC, safe paths and 33 payload hashes verified before extraction; extracted payload reverified before launch.",
   "notebook_adjustment": "Runtime upload cell replaced with read-only validation after successful extraction. Training input and frozen driver unchanged. Repository retry generator now supports Files-panel upload.",
-  "final_results_verified": false,
-  "archive_preserved_locally": false,
-  "new_results_in_main_analysis": false,
-  "current_stage": "external_preservation_pending",
+  "final_results_verified": true,
+  "archive_preserved_locally": true,
+  "new_results_in_main_analysis": true,
+  "current_stage": "published_and_locally_verified",
   "full_n16_completed": true,
   "full_n16_wall_seconds": 638.066700069,
   "full_n64_started_utc": "2026-11-30T11:45:22.885663+00:00",
@@ -56,10 +56,6 @@
   ],
   "ui_evidence": "reports/higgs_additional_20261130_ui/metrics.json",
   "manual_download_path": "/content/tabpack-higgs-additional-20261130-verified.zip",
-  "remaining": [
-    "Local archive preservation and integrity checks",
-    "Independent CPU predictor replay",
-    "Consolidated reports",
-    "Release asset publication and digest verification"
-  ]
+  "remaining": [],
+  "completion_metadata": "results/archives/higgs_additional_20261130.json"
 }

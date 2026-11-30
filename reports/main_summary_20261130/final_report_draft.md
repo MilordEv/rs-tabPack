@@ -3,11 +3,11 @@
 **Research Seminar report — working draft, 30 November 2026**  
 Alexander Mandrov and Ivan Tsarikov
 
-This is an English content draft, not a finished submission. The abstract and primary tables cover locally verified experiments. A Higgs follow-up has completed training and GPU replay in Colab; its separate provisional subsection records visible output only, pending archive transfer and independent local verification. Final MLRC formatting and participant review remain outstanding. The supplied paper and seminar PDF were checked directly. The presentation is unchanged.
+This is an English content draft, not a finished submission. It includes the locally verified Higgs seed-10 follow-up; historical and new selections retain separate provenance. Final MLRC formatting and participant review remain outstanding. The supplied paper and seminar PDF were checked directly. The presentation is unchanged.
 
 ## Abstract
 
-We study the relationship between the number of initial candidates in TabPack† and predictive quality, training time, and GPU memory on California Housing and Higgs Small. This Tier 3 project is a reduced-scale investigation rather than a replication of the paper's complete 17-dataset benchmark. On California, two complete paired selection series show that increasing the candidate count from 16 to 64 reduces mean test RMSE from 0.421243 to 0.416197, while main-stage training time and peak allocated memory increase by factors of 3.51 and 3.88. On Higgs, one selection per size shows an accuracy increase from 0.729492 to 0.733061, with corresponding cost factors of 4.68 and 3.75. Three retrainings conditional on each selection quantify retraining variation, not variation of the full selection procedure. A separate same-GPU comparison finds a small observed gap between our implementation and the reference implementation, without establishing statistical or numerical equivalence. We preserve the results and distinguish prediction-level reproducibility from missing historical training artifacts. Activation, width, and post-hoc compression studies are reported as separate exploratory extensions.
+We study the relationship between the number of initial candidates in TabPack† and predictive quality, training time, and GPU memory on California Housing and Higgs Small. This Tier 3 project is a reduced-scale investigation rather than a replication of the paper's complete 17-dataset benchmark. On California, two complete paired selection series show that increasing the candidate count from 16 to 64 reduces mean test RMSE from 0.421243 to 0.416197, while main-stage training time and peak allocated memory increase by factors of 3.51 and 3.88. On Higgs, N=64 improves accuracy over N=16 by 0.3570 percentage points at selection seed 0, but only 0.0374 points at seed 10. Main-stage time rises 4.68× and 3.60×, and memory 3.75× and 3.89×, respectively. The direction repeats, but the gain varies markedly between these selections. Three retrainings conditional on each selection quantify retraining variation, not variation of the full selection procedure. A separate same-GPU comparison finds a small observed gap between our implementation and the reference implementation, without establishing statistical or numerical equivalence. We preserve the results and distinguish prediction-level reproducibility from missing historical training artifacts. Activation, width, and post-hoc compression studies are reported as separate exploratory extensions.
 
 ## 1. Research question and scope
 
@@ -36,7 +36,7 @@ Validation controls early stopping and ensemble selection. Test labels do not en
 
 For the primary study, each configuration first performs a complete selection and then retrains the selected configurations using evaluation seeds 1, 2, and 3. A shared selection-seed label permits comparisons across candidate counts under the sampling protocol; it does not guarantee identical initial weights when tensor shapes differ.
 
-The preserved California T4 archive contains complete N=16/32/64 series for selection seeds 10 and 20, plus an additional N=64 result for seed 0. The extra row is reported in the detailed results but excluded from the paired aggregate. The locally preserved Higgs series uses selection seed 0. A seed-10 N=16/64 pair has finished in Colab but is not yet imported locally. The three evaluation runs per configuration are conditional on one selection; treating them as independent selections would exaggerate the replication level.
+The preserved California T4 archive contains complete N=16/32/64 series for selection seeds 10 and 20, plus an additional N=64 result for seed 0. The extra row is reported in the detailed results but excluded from the paired aggregate. Higgs has locally verified N=16/32/64 results at selection seed 0 and an additional N=16/64 pair at seed 10. N=32 still has one selection. The three evaluation runs per configuration are conditional on one selection; treating them as independent selections would exaggerate the replication level.
 
 We report population standard deviation (`ddof=0`) across conditional retrainings where available. For California's paired summary, we first average the three retrainings within each selection and then average the two selection-level means. We do not attach a confidence interval or a significance claim to this two-selection summary. Runs on Apple MPS are retained separately and are not pooled with T4 observations.
 
@@ -50,7 +50,7 @@ The later implementation comparison uses its own explicit timing boundary: train
 
 ![Candidate-count quality and cost](main_quality_cost.png)
 
-*Figure 1. Existing T4 results. California shows two complete selection-level series and their mean. Higgs error bars show the population SD of three conditional retrainings within a single selection, not uncertainty across selections. Cost is normalized to N=16 within each dataset and covers the main stage only.*
+*Figure 1. Historical T4 results. California shows two selection-level series and their mean; Higgs shows seed 0. Error bars are conditional retraining SD, not uncertainty across selections. Cost is normalized to N=16 and covers the main stage only. The separate seed-10 follow-up appears below.*
 
 | Dataset | Initial N | Test quality | Independent selection count | Main time, s | Main peak allocated, MiB |
 |---|---:|---:|---:|---:|---:|
@@ -63,7 +63,7 @@ The later implementation comparison uses its own explicit timing boundary: train
 
 California's N=64 minus N=16 RMSE differences are −0.005401 and −0.004690 for selection seeds 10 and 20. Both point in the same direction. The aggregate relative RMSE reduction is 1.20%, accompanied by 3.51 times the main-stage training time and 3.88 times the peak allocated memory. These limited observations support a measured quality–cost trade-off, not a universal scaling law.
 
-In the locally preserved Higgs seed-0 series, N=64 improves accuracy by 0.003570, or **0.357 percentage points**, compared with N=16. Main-stage time and peak allocated memory increase by factors of 4.68 and 3.75. This table has one selection per size. The completed seed-10 follow-up below still requires archive transfer and independent local verification before incorporation into the main analysis.
+In the locally preserved Higgs seed-0 series, N=64 improves accuracy by 0.003570, or **0.357 percentage points**, compared with N=16. Main-stage time and peak allocated memory increase by factors of 4.68 and 3.75. This historical table has one Higgs selection per size; the locally verified seed-10 pair is reported separately below.
 
 Table 14 in the supplied paper gives the following reference values, each summarized across ten seeds (caption p. 19; California p. 19, Higgs p. 20). The conservative main-selection/retraining distinction is described in paper Section 4.2, p. 7.
 
@@ -74,17 +74,24 @@ Table 14 in the supplied paper gives the following reference values, each summar
 
 California's two N=64 selection results are 0.415851 ± 0.001180 and 0.416543 ± 0.001401, each SD across three conditional retrainings. The paper's 0.4233 ± 0.0024 California row belongs to MLP† HPE, not TabPack†.
 
-The verified Higgs paper reference is accuracy 0.7317 ± 0.0010 for TabPack† with 64 candidates and ten evaluation seeds. Our N=64 value is approximately 0.136 percentage points higher. This numerical gap is not evidence that our reproduction outperforms the paper: evaluation seed counts differ, preprocessing agreement is unestablished, and the complete protocols are not identical. The appropriate conclusion is a limited consistency check, with the gap and its possible protocol causes stated explicitly.
+The verified Higgs paper reference is accuracy 0.7317 ± 0.0010 for TabPack† with 64 candidates and ten evaluation seeds. Our historical N=64 value is approximately 0.136 percentage points higher. This numerical gap is not evidence that our reproduction outperforms the paper: evaluation seed counts differ, preprocessing agreement is unestablished, and the complete protocols are not identical. The appropriate conclusion is a limited consistency check, with the gap and its possible protocol causes stated explicitly.
 
-### Provisional Higgs follow-up: GPU-complete, local verification pending
+### Verified Higgs follow-up: selection seed 10
 
-Visible Colab output reports a completed seed-10 N=16/64 pair, three conditional retrainings per size, and **6/6 predictors passing GPU replay**. Mean accuracy is 0.729611 ± 0.000479 for N=16 and 0.729985 ± 0.000042 for N=64 (conditional population SD). The gain is **+0.0374 percentage points**, versus historical seed 0's +0.3570 points: the direction repeats, but its magnitude is about 9.5 times smaller. Main-selection time and peak allocated memory rise 3.603× and 3.888×; total measured training time, including retrainings, rises 2.052×.
+The [preserved archive and independent CPU replay](../higgs_additional_20261130/report.md) confirm a complete N=16/64 pair with three conditional retrainings per size. All six predictors passed GPU and CPU replay.
 
-These are [UI-observed values](../higgs_additional_20261130_ui/report.md), with local mean/SD checks, **not independently replayed local artifacts**. Colab created an 87,077,062-byte ZIP and reported successful CRC/SHA-256 checks; transfer, CPU replay and release publication remain pending. These values do not replace the primary tables or abstract. The two sessions/source fingerprints are kept separate, without pooled mean/SD or significance claims; N=32 has no new selection. Even after verification, two selections and conditional SD cannot establish a stable effect size or explain the paper gap causally.
+| Initial N | Accuracy, mean ± conditional SD | Mean log loss | Main time, s | Main peak allocated, MiB |
+|---|---:|---:|---:|---:|
+| 16 | 0.729611 ± 0.000479 | 0.525378 | 277.12 | 371.03 |
+| 64 | 0.729985 ± 0.000042 | 0.524943 | 998.40 | 1442.53 |
+
+The gain is **+0.0374 percentage points**, versus seed 0's +0.3570 points: the direction repeats, but the magnitude is about 9.5 times smaller. Main-selection time and peak allocated memory rise 3.603× and 3.888×; total training time, including retrainings, rises 2.052×. Seed 10's N=64 accuracy is 0.1715 percentage points below the paper's 0.7317 reference, while historical seed 0 is above it. This further cautions against interpreting either paper gap as superiority.
+
+Sessions and source fingerprints remain separate, without pooled mean/SD or significance claims; N=32 has no new selection. The runner fingerprint changed through a recorded log-loss tolerance correction, not a training-call change, but unrecorded runtime equivalence is not established. Two selections and conditional SD cannot establish a stable effect size or identify the cause of the paper gap.
 
 ## 4. Independent implementation comparison
 
-We compared the complete selection-and-retraining procedures of our implementation and the pinned reference on California, N=16, using one T4. Each implementation performs one selection followed by three conditional retrainings. The same sampled hyperparameter pool is used, but the implementations consume random numbers differently and may select different ensembles. Nominal seed labels do not pair exact weights or batches.
+On California/N=16, both implementations performed one selection and three conditional retrainings on the same T4, using the same sampled hyperparameter pool. Different RNG consumption means seed labels do not pair exact weights or batches; selected ensembles may differ.
 
 | Implementation | Test RMSE, mean ± conditional SD | Main training, s | Retrainings total, s | Training total, s |
 |---|---:|---:|---:|---:|
@@ -93,7 +100,7 @@ We compared the complete selection-and-retraining procedures of our implementati
 
 The own implementation has mean RMSE higher by 0.002197, or approximately 0.523%, and total measured training time higher by 5.34%. It satisfies the preconfigured operational point limits of an RMSE gap no larger than 0.005 and a total-time ratio no larger than 1.10. These limits are not statistical equivalence or non-inferiority tests.
 
-Known differences in initialization and random-number consumption, exact-score tie handling, and BF16 arithmetic remain. This run cannot assign the observed gap to a specific cause. The reference ran first and the own implementation second, so timing is descriptive for a fixed-order session. Selected ensemble sizes differ, which also affects final parameter counts and inference latency. All six saved final predictors were independently replayed on CPU using archived source, with prediction differences below the fixed absolute tolerance of 1e−5.
+Initialization/RNG, tie handling and BF16 differences remain; this run does not isolate their effects. The reference ran first, so timing describes a fixed-order session. Different selected ensemble sizes affect parameters and inference latency. All six predictors passed independent CPU replay with archived source at absolute tolerance 1e−5.
 
 ## 5. Separate exploratory extensions
 
@@ -118,7 +125,9 @@ The repository distinguishes three levels of evidence: recalculating metrics fro
 
 A fresh November 30 audit checked eight archives, recalculated 21 California RMSE values and nine Higgs accuracy/log-loss records, verified all ten summary means/SDs, and replayed all nine historical Higgs predictors on CPU. The maximum probability difference was 2.98e−7, with no changed argmax decisions. Repeating the audit from a clean checkout with only the original ZIP inputs produced four byte-identical output files. The first isolation check used an existing Python environment. A subsequent [fresh-environment check](../reproducibility_20261130/fresh_environment/README.md) installed the pinned requirements from PyPI into a new macOS arm64 Python 3.12.14 venv with no package cache, passed pip check, and reproduced the same four outputs byte-for-byte from clean commit e72dfb3. Both checks concern CPU analysis/inference, not retraining or a fresh CUDA installation. The [audit](../reproducibility_20261130/report.md) and [isolation evidence](../reproducibility_20261130/isolation_notes.md) record the exact boundary.
 
-A separate [historical source recovery](../reproducibility_20261130/recovered_historical_sources/README.md) matched all five source files recorded by the three historical Higgs configurations. Four files already matched; the runner was recovered by reversing only the saved-probability log-loss tolerance edit, yielding the exact recorded whole-file SHA-256. The training call was unchanged. This strict historical tolerance may reject cross-platform float32 rounding, so the snapshot is preserved as evidence rather than substituted for the current verifier. All four recorded source files of California's extra N=64/main-seed-0 run were also recovered; that run used `run_colab_reproduction.py`. The missing `run_multiseed.py` applies only to the six paired main-seed-10/20 runs. Recovery did not change historical ZIPs, audit outputs, active runners, or weights, and did not repeat training. Recorded-file identity does not prove recovery of every unrecorded runtime input.
+The [historical source recovery](../reproducibility_20261130/recovered_historical_sources/README.md) matched all five recorded Higgs source files. The runner was recovered by reversing only a log-loss tolerance edit, yielding the exact recorded SHA-256; its training call was unchanged. All four recorded files for California's extra N=64/seed-0 run were recovered. The missing `run_multiseed.py` concerns the six paired seed-10/20 runs. Historical ZIPs, weights and active runners were unchanged, and training was not repeated. Recorded-file identity does not establish recovery of unrecorded inputs; the stricter historical tolerance may reject cross-platform rounding.
+
+The seed-10 Higgs ZIP passed local SHA-256, CRC, all 119 payload hashes and all 33 frozen-input checks. Ten completion manifests and the six-predictor grid were verified. Independent CPU replay used all 19,610 test rows; the maximum probability difference was 2.98e−7, below the fixed 1e−5 tolerance. These checks establish preserved inference behavior, not a new training reproduction.
 
 Archive checksums and server-side publication verification guard against silent loss or replacement. Generated result directories are not ordinary Git blobs; the immutable ZIP assets are preserved in the private repository's releases, while compact evidence and reports are versioned. Access to the private repository is needed to obtain them.
 
@@ -130,7 +139,7 @@ The small number of independent selections, prior inspection of test data, recon
 
 | Hypothesis | Test that would distinguish it | Evidence so far |
 |---|---|---|
-| Selection/retraining variability contributes to the paper-versus-project gap | Repeat complete selections at fixed N and preprocessing, keeping conditional seeds distinct | California has two paired selections with the same 16→64 direction. Higgs seed 10 has a smaller provisional gain than seed 0; local verification is pending. No cause is isolated. |
+| Selection/retraining variability contributes to the paper-versus-project gap | Repeat complete selections at fixed N and preprocessing, keeping conditional seeds distinct | California has two paired selections with the same 16→64 direction. Verified Higgs gains are +0.3570 and +0.0374 percentage points at seeds 0 and 10. No cause is isolated. |
 | Reconstructed preprocessing changes the metrics | Compare original author-preprocessing output/checksums and train with both under one fixed protocol | Train-only processing and file provenance are checked; exact author-preprocessing parity is unverified. |
 | Implementation and selection behavior contribute to the gap | Same data/GPU comparison, then controlled ablations of RNG, ties, and arithmetic | The full own-versus-reference comparison measured +0.002197 RMSE for ours. CPU numerical probes exist; no single cause is established. |
 
@@ -138,15 +147,15 @@ The first and third explanations have partial empirical checks, not causal confi
 
 ## 8. What was easy and what was difficult
 
-The two datasets have fixed numerical-feature splits and available reference code, making the reduced experiment practical. Preserved predictions allow independent metric recomputation; newer snapshots allow CPU inference replay. Difficulties were the distinction between full selections and conditional retrainings, packed-model numerical parity, inconsistent historical preservation, and transferring large artifacts from ephemeral Colab sessions. A duplicate Colab driver incident was excluded from the clean implementation comparison and an execution lock was added. These are recorded project events, not claims about which participant performed unaided work.
+Fixed numerical-feature splits and available reference code made the reduced experiment practical. Predictions allow metric recomputation; newer snapshots allow CPU replay. Difficulties included separating selections from retrainings, packed-model numerics, historical preservation and Colab transfers. A duplicate-driver incident was excluded from the clean comparison and an execution lock added. These project events do not establish individual unaided work.
 
 ## 9. Conclusions and remaining work
 
-The preserved primary results show that a larger initial candidate pool can improve quality while substantially increasing main-stage time and memory on the two studied datasets. The implementation comparison shows a small observed gap under one reduced-scale protocol; it does not prove equivalence. The project now has stronger artifact preservation for new experiments than for its earliest California series.
+A larger initial pool can improve quality while substantially increasing time and memory. On Higgs, the verified N64−N16 gains are +0.3570 and +0.0374 percentage points for seeds 0 and 10: a repeated positive direction, but a roughly 9.5-fold difference in magnitude. The quality–cost trade-off varies across these observations; neither a stable gain nor statistical significance is established. The implementation comparison finds a small observed gap without proving equivalence.
 
-The first follow-up attempt on 30 November lost runtime access because of Colab GPU limits; its outcome and artifact survival remain unknown. A separate retry of the same seed 10 completed N=16/64, six GPU predictor replays and archive creation at 15:07 Moscow. It is not another independent seed. The archive remains in Colab: automatic download did not deliver a local file, and CPU replay and release publication are pending.
+The first seed-10 attempt lost runtime access because of Colab GPU limits; its outcome remains unknown. A retry completed N=16/64 at 15:07 Moscow on 30 November. Its archive is now preserved locally, and all six predictors passed independent CPU replay. The retry does not create another independent seed. The unchanged ZIP is [published in the private release](https://github.com/MilordEv/rs-tabPack/releases/tag/higgs-additional-2026-11-30); its server-reported size and SHA-256 match the local archive.
 
-The immediate step is to transfer the existing Higgs ZIP, verify its SHA-256, CRC, manifests and frozen inputs, replay all six predictors independently on CPU, then update the primary analysis and publish the unchanged archive with server digest verification. New training is not needed to close this pair. Another selection seed would require a separate budget. The completed clean-checkout and fresh macOS CPU audits do not cover this new ZIP. The large single-network comparison remains a separate extension requiring a fixed parameter target, validation-only tuning budget and measured time/memory.
+No further training is needed to close this pair. Another selection seed would require a separate budget; human review and final report formatting remain. The historical clean-checkout and fresh macOS CPU audits are separate from the new archive import and CPU replay. The large single-network comparison remains an extension requiring a fixed parameter target, validation-only tuning budget and measured time/memory.
 
 ## 10. Agent audit and disclosure
 
@@ -154,7 +163,7 @@ The recorded mode is agent-assisted. Codex agents assisted with code and verific
 
 The audit records an incorrect earlier attribution of California RMSE 0.4233 to TabPack†, corrected to 0.4176; confused interpretations of checkpoint counts and conditional seeds were also clarified. Automated artifact checks distinguish generated results from unsupported notebook claims. Unresolved items include a strict CPU BF16 parity expected failure, tie-handling differences, missing historical California weights and the six paired runs' source runner, and exact preprocessing parity. This draft does not attribute any fix to manual human work without evidence.
 
-`agent_logs/codex_text_export.json` currently contains 44 exported conversation turns from five fetched API pages, as counted on November 30. It is a text-only export, excluding tool calls, outputs and screenshots; it is not a complete current-session execution trace. The team must verify coverage and update its session record before claiming complete disclosure. The repository keeps experiment logs and an agent audit. The participants must review and understand the code, protocol, and conclusions, confirm the final description of their own contributions, and verify the report's references and statements before submission. Git authorship or an AI-generated draft is not a reliable record of individual human effort. This section is a disclosure draft rather than an assertion that those human reviews are already complete.
+`agent_logs/codex_text_export.json` contains 44 conversation turns from five fetched API pages as counted on November 30. This text-only export excludes tool calls, outputs and screenshots; it is not a complete current-session trace. The team must check coverage and update its record. Participants must review the code, protocol, conclusions and references, and confirm their contributions. Git authorship and AI drafts do not establish individual human effort. These reviews and complete disclosure are not claimed here.
 
 ## 11. Communication with the authors
 

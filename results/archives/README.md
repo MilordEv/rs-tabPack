@@ -165,3 +165,48 @@ Local replay used Python 3.12.14, torch 2.7.1, numpy 2.2.6 and scikit-learn 1.6.
 Initial hashes are checked only on matching OS, CPU architecture and torch;
 all nine passed in the original GPU environment. Cross-platform CPU replay
 checks parameter counts and actual final predictions with the fixed 1e-5 tolerance.
+
+
+## November 30 Higgs follow-up: complete and published
+
+The additional N16/N64 pair uses selection seed10 and conditional retraining
+seeds1/2/3. The exact original archive is preserved locally and in the private
+[Higgs follow-up release](https://github.com/MilordEv/rs-tabPack/releases/tag/higgs-additional-2026-11-30).
+GitHub confirmed draft=false, asset state=uploaded, **87,077,062 bytes** and
+SHA-256 **1c2f66383aa213519497971f6e6b7782572a10114c65d7851d14ffbcdf0bdc49**.
+All120 ZIP entries passed CRC;119 payload files matched the archive manifest;
+33 frozen inputs matched the prepared source/data reference. GPU and independent
+local CPU replay passed for all6 predictors on19610 canonical test rows;
+maximum CPU probability difference was2.980232238769531e-7, below1e-5.
+See [metadata](higgs_additional_20261130.json),
+[report](../../reports/higgs_additional_20261130/report.md) and
+[raw analysis](../../reports/higgs_additional_20261130/analysis.json).
+
+```sh
+gh release download higgs-additional-2026-11-30 --repo MilordEv/rs-tabPack \
+  --pattern tabpack-higgs-additional-20261130-verified.zip --dir results/archives
+shasum -a 256 results/archives/tabpack-higgs-additional-20261130-verified.zip
+```
+
+Compare the checksum with the value above before running archived Python or
+loading model artifacts. Extract into a new directory, then run the verifier
+from that directory using the pinned requirements:
+
+```sh
+python scripts/verify_higgs_additional.py --device cpu --output verification-local.json
+```
+
+The first repository import used `scripts/import_higgs_additional_archive.py`
+with the archive path and trusted SHA-256. It also generated the committed
+analysis and CPU evidence. That importer deliberately refuses to overwrite an
+existing report, extraction directory or metadata record; use the isolated
+archived verifier above for repeat checks in a checkout containing these records.
+The consolidated figures regenerate with:
+
+```sh
+MPLCONFIGDIR=/tmp/tabpack-main-report-mpl python reports/main_summary_20261130/render_summary.py
+```
+
+Historical source fingerprints and selection seed0 remain separate. This
+follow-up adds one selection per size, not three independent selections.
+The earlier interrupted attempt is retained as history and is not another seed.

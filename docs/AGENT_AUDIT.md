@@ -401,3 +401,28 @@ A separate reviewer found no material issue. The summary renderer is ready
 for the importer's verified analysis.json, retaining historical output
 byte-identically when that input is absent. The PDF renderer now respects
 local Markdown image paths instead of always substituting the original chart.
+
+
+## 2026-11-30 — Higgs follow-up preserved, independently verified and published
+
+The user supplied tabpack-higgs-additional-20261130-verified.zip. Its trusted
+SHA-256 matched the Colab record; the importer preserved the original bytes,
+checked120 ZIP entries/119 payload hashes and33 frozen source/data files,
+validated all completion manifests and replayed all6 predictors on local CPU.
+The largest probability difference was2.980232238769531e-7, below1e-5.
+The previous UI-only metrics agree with the archived summaries; independent
+local replay establishes the stronger evidence boundary used by the final report.
+
+The unchanged87077062-byte ZIP is published in the private release
+https://github.com/MilordEv/rs-tabPack/releases/tag/higgs-additional-2026-11-30
+at result commit fa9ffd8b7f9a2393ff4046e9d055e6053669bd1e. GitHub API readback
+confirmed draft=false, uploaded state and matching size/SHA-256. Metadata:
+results/archives/higgs_additional_20261130.json (complete; no pending steps).
+
+N64-N16 accuracy is+0.0374 percentage points at selection seed10, compared
+with historical+0.3570 at seed0. Main time3.603x, total training2.052x and
+main peak allocated3.888x. The series remain separate by provenance; no
+pooled SD or significance claim is made. The consolidated report, figures,
+English PDF and project status were updated. This bounded follow-up block
+is complete; no further training is required to close it. Human review and
+the separate large-single-MLP experiment remain distinct. Presentation unchanged.
