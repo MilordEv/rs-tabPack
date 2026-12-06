@@ -49,26 +49,77 @@ def main():
         save()
         started = time.monotonic()
         with (root / f'width-{name}.log').open('x') as log:
-            result = subprocess.run(command, cwd=root, env=env, stdout=log,
-                                    stderr=subprocess.STDOUT, timeout=timeout)
-        status['stages'].append({'name': name, 'returncode': result.returncode,
-                                 'seconds': time.monotonic() - started})
+            result = subprocess.run(
+                command, cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=timeout
+            )
+        status['stages'].append(
+            {'name': name, 'returncode': result.returncode, 'seconds': time.monotonic() - started}
+        )
         save()
         result.check_returncode()
 
     save()
     try:
-        stage('tests', [python, '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_width*.py', '-v'], 180)
-        stage('smoke', [python, '-u', 'scripts/run_width_study.py', '--device', 'cuda',
-                        '--quick', '--run-dir', str(smoke)], 300)
-        stage('smoke-verification', [python, 'scripts/verify_width_study.py', '--device', 'cuda',
-                                     '--run-dir', str(smoke)], 300)
-        stage('full', [python, '-u', 'scripts/run_width_study.py', '--device', 'cuda',
-                       '--n-models', '16', '--seeds', '10', '20', '30', '--run-dir', str(output)], 3000)
-        stage('verification', [python, 'scripts/verify_width_study.py', '--device', 'cuda',
-                               '--run-dir', str(output)], 300)
-        stage('report', [python, 'scripts/summarize_width_study.py', '--run-dir', str(output),
-                         '--output-dir', str(report)], 180)
+        stage(
+            'tests',
+            [python, '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_width*.py', '-v'],
+            180,
+        )
+        stage(
+            'smoke',
+            [
+                python,
+                '-u',
+                'scripts/run_width_study.py',
+                '--device',
+                'cuda',
+                '--quick',
+                '--run-dir',
+                str(smoke),
+            ],
+            300,
+        )
+        stage(
+            'smoke-verification',
+            [python, 'scripts/verify_width_study.py', '--device', 'cuda', '--run-dir', str(smoke)],
+            300,
+        )
+        stage(
+            'full',
+            [
+                python,
+                '-u',
+                'scripts/run_width_study.py',
+                '--device',
+                'cuda',
+                '--n-models',
+                '16',
+                '--seeds',
+                '10',
+                '20',
+                '30',
+                '--run-dir',
+                str(output),
+            ],
+            3000,
+        )
+        stage(
+            'verification',
+            [python, 'scripts/verify_width_study.py', '--device', 'cuda', '--run-dir', str(output)],
+            300,
+        )
+        stage(
+            'report',
+            [
+                python,
+                'scripts/summarize_width_study.py',
+                '--run-dir',
+                str(output),
+                '--output-dir',
+                str(report),
+            ],
+            180,
+        )
         status['status'] = 'verified_on_gpu'
     except Exception as error:
         status['status'] = 'failed'
@@ -84,10 +135,21 @@ def main():
     file_hashes = {}
     with zipfile.ZipFile(archive_path, 'x', zipfile.ZIP_DEFLATED) as archive:
         files = []
-        for directory in (output, smoke, report, root / 'src', root / 'scripts',
-                          root / 'tests', root / 'data/california', root / 'vendor'):
-            files.extend(p for p in directory.rglob('*') if p.is_file()
-                         and '__pycache__' not in p.parts and p.suffix != '.pyc')
+        for directory in (
+            output,
+            smoke,
+            report,
+            root / 'src',
+            root / 'scripts',
+            root / 'tests',
+            root / 'data/california',
+            root / 'vendor',
+        ):
+            files.extend(
+                p
+                for p in directory.rglob('*')
+                if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc'
+            )
         files += [root / 'docs/WIDTH_PROTOCOL.md', root / 'requirements.txt', status_file]
         files += list(root.glob('width-*.log'))
         files += [root / 'install.log'] if (root / 'install.log').exists() else []
@@ -95,15 +157,21 @@ def main():
             name = path.relative_to(root).as_posix()
             archive.write(path, name)
             file_hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest()
-        archive.writestr('ARCHIVE_SHA256SUMS', ''.join(
-            f'{digest}  {name}\n' for name, digest in sorted(file_hashes.items())))
+        archive.writestr(
+            'ARCHIVE_SHA256SUMS',
+            ''.join(f'{digest}  {name}\n' for name, digest in sorted(file_hashes.items())),
+        )
     with zipfile.ZipFile(archive_path) as archive:
         if archive.testzip() is not None:
             raise RuntimeError('Archive CRC verification failed')
         entries = len(archive.namelist())
-    status['archive'] = {'path': str(archive_path), 'bytes': archive_path.stat().st_size,
-                         'sha256': hashlib.sha256(archive_path.read_bytes()).hexdigest(),
-                         'zip_entries': entries, 'crc': 'passed'}
+    status['archive'] = {
+        'path': str(archive_path),
+        'bytes': archive_path.stat().st_size,
+        'sha256': hashlib.sha256(archive_path.read_bytes()).hexdigest(),
+        'zip_entries': entries,
+        'crc': 'passed',
+    }
     status['current_stage'] = 'finished'
     status['local_transfer_verified'] = False
     save()

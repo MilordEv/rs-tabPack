@@ -25,22 +25,45 @@ import sklearn
 import torch
 
 from run_comparison import (
-    Tee, check_muon, comparison_lock, file_sha256, inference_time,
-    load_raw, mark_complete, preprocess, preserve_sources, rmse,
-    sample_hyperparameters, save_json, save_predictor, save_torch,
-    sync, train_method, validate_sources, verify_complete, write_csv,
+    Tee,
+    check_muon,
+    comparison_lock,
+    file_sha256,
+    inference_time,
+    load_raw,
+    mark_complete,
+    preprocess,
+    preserve_sources,
+    rmse,
+    sample_hyperparameters,
+    save_json,
+    save_predictor,
+    save_torch,
+    sync,
+    train_method,
+    validate_sources,
+    verify_complete,
+    write_csv,
 )
 from tabpack_own import PackedMLP
 
 ACTIVATIONS = ('relu', 'gelu', 'silu')
 INPUT_FILES = ('preprocessing.pt', 'initial_hyperparameters.json', 'data_shapes.json')
-RUN_FILES = ('row.json', 'predictor.pt', 'predictions.npz',
-             'ensemble_history.json', 'model_history.json')
+RUN_FILES = (
+    'row.json',
+    'predictor.pt',
+    'predictions.npz',
+    'ensemble_history.json',
+    'model_history.json',
+)
 EXPERIMENT_FILES = ('config.json', 'summary.json', 'metrics.csv')
 SOURCE_FILES = (
-    'scripts/run_activation_study.py', 'scripts/run_comparison.py',
-    'scripts/run_colab_reproduction.py', 'src/own_training.py',
-    'src/tabpack_own.py', 'src/seminar_tabpack.py',
+    'scripts/run_activation_study.py',
+    'scripts/run_comparison.py',
+    'scripts/run_colab_reproduction.py',
+    'src/own_training.py',
+    'src/tabpack_own.py',
+    'src/seminar_tabpack.py',
 )
 
 
@@ -75,8 +98,9 @@ def initial_parameter_hash(hyperparameters, seed, width, activation, features, d
     cuda_devices = [device.index or 0] if device.type == 'cuda' else []
     with torch.random.fork_rng(devices=cuda_devices):
         torch.manual_seed(seed)
-        model = PackedMLP(hyperparameters, n_features=features, d_out=1,
-                          width=width, activation=activation)
+        model = PackedMLP(
+            hyperparameters, n_features=features, d_out=1, width=width, activation=activation
+        )
         digest = hashlib.sha256()
         for name, parameter in model.named_parameters():
             array = parameter.detach().cpu().numpy()
@@ -115,7 +139,9 @@ def save_predictions(path, arrays):
 def save_summary(output, config, rows, *, complete):
     summary = {
         'status': 'complete' if complete else 'incomplete',
-        'config': config, 'fingerprint': json_hash(config), 'rows': rows,
+        'config': config,
+        'fingerprint': json_hash(config),
+        'rows': rows,
         'completed_training_runs': len(rows),
         'expected_training_runs': len(config['execution_order']),
         'conditional_retrainings': 0,
@@ -128,8 +154,11 @@ def save_summary(output, config, rows, *, complete):
 
 def execute(args):
     sources = validate_sources(ROOT)
-    device = torch.device('cuda' if args.device == 'auto' and torch.cuda.is_available()
-                          else 'cpu' if args.device == 'auto' else args.device)
+    device = torch.device(
+        'cuda'
+        if args.device == 'auto' and torch.cuda.is_available()
+        else 'cpu' if args.device == 'auto' else args.device
+    )
     if device.type == 'cuda' and not torch.cuda.is_available():
         raise RuntimeError('CUDA unavailable: select a GPU runtime before the full run')
     torch.set_num_threads(args.threads)
@@ -140,24 +169,35 @@ def execute(args):
     del warmup
 
     config = {
-        'artifact_schema': 1, 'study': 'activation_full_selection',
-        'quick': args.quick, 'activations': list(ACTIVATIONS),
-        'selection_seeds': args.seeds, 'preprocessing_seed': 0,
+        'artifact_schema': 1,
+        'study': 'activation_full_selection',
+        'quick': args.quick,
+        'activations': list(ACTIVATIONS),
+        'selection_seeds': args.seeds,
+        'preprocessing_seed': 0,
         'n_models': 2 if args.quick else args.n_models,
         'width': 32 if args.quick else 384,
         'max_epochs': 2 if args.quick else None,
-        'batch_size': 256, 'eval_batch_size': 512,
-        'individual_patience': 16, 'ensemble_patience': 32,
-        'max_ensemble_size': 32, 'conditional_retrainings': 0,
+        'batch_size': 256,
+        'eval_batch_size': 512,
+        'individual_patience': 16,
+        'ensemble_patience': 32,
+        'max_ensemble_size': 32,
+        'conditional_retrainings': 0,
         'quick_split_limits': {'train': 256, 'val': 64, 'test': 128} if args.quick else None,
         'execution_order': execution_order(args.seeds),
-        'sources': sources, 'muon': compatibility,
+        'sources': sources,
+        'muon': compatibility,
         'source_hashes': {name: file_sha256(ROOT / name) for name in SOURCE_FILES},
         'environment': {
-            'python': platform.python_version(), 'torch': torch.__version__,
-            'numpy': np.__version__, 'sklearn': sklearn.__version__,
-            'device': str(device), 'gpu': torch.cuda.get_device_name(device) if device.type == 'cuda' else None,
-            'cuda': torch.version.cuda, 'threads': args.threads,
+            'python': platform.python_version(),
+            'torch': torch.__version__,
+            'numpy': np.__version__,
+            'sklearn': sklearn.__version__,
+            'device': str(device),
+            'gpu': torch.cuda.get_device_name(device) if device.type == 'cuda' else None,
+            'cuda': torch.version.cuda,
+            'threads': args.threads,
         },
         'seed_interpretation': 'Same candidate pool and initial parameter tensors within each seed; RNG streams can diverge after different pruning and stopping decisions.',
         'timing_boundary': 'Train/val device transfer, training, progress logging and predictor materialization; excludes preprocessing, initialization audit, evaluation and post-training serialization.',
@@ -182,10 +222,13 @@ def execute(args):
     if not phase_complete(output, 'inputs', INPUT_FILES, fingerprint):
         save_torch(output / 'preprocessing.pt', preprocessing)
         save_json(output / 'initial_hyperparameters.json', pools)
-        save_json(output / 'data_shapes.json', {
-            split: {key: list(value.shape) for key, value in values.items()}
-            for split, values in datasets.items()
-        })
+        save_json(
+            output / 'data_shapes.json',
+            {
+                split: {key: list(value.shape) for key, value in values.items()}
+                for split, values in datasets.items()
+            },
+        )
         mark_complete(output, 'inputs', INPUT_FILES, fingerprint)
 
     # Only train and validation are passed into the fitting function.
@@ -197,46 +240,70 @@ def execute(args):
             directory = output / activation / f'seed-{seed}'
             directory.mkdir(parents=True, exist_ok=True)
             hps = pools[str(seed)]
-            initial_hash = initial_parameter_hash(hps, seed, config['width'], activation,
-                                                  datasets['train']['x_num'].shape[1], device)
+            initial_hash = initial_parameter_hash(
+                hps, seed, config['width'], activation, datasets['train']['x_num'].shape[1], device
+            )
             if initial_hashes.setdefault(seed, initial_hash) != initial_hash:
                 raise ValueError(f'Initial parameters differ between activations for seed {seed}')
             if phase_complete(directory, 'run', RUN_FILES, fingerprint):
                 row = json.loads((directory / 'row.json').read_text())
-                if (row['activation'] != activation or row['selection_seed'] != seed
-                        or row['initial_parameter_sha256'] != initial_hash):
+                if (
+                    row['activation'] != activation
+                    or row['selection_seed'] != seed
+                    or row['initial_parameter_sha256'] != initial_hash
+                ):
                     raise ValueError(f'Foreign saved result in {directory}')
                 print(f'Reusing verified phase: seed {seed}, {activation}', flush=True)
             else:
-                print(f'[{position}/{len(config["execution_order"])}] seed {seed}, {activation}: complete selection', flush=True)
+                print(
+                    f'[{position}/{len(config["execution_order"])}] seed {seed}, {activation}: complete selection',
+                    flush=True,
+                )
                 started = utc_now()
                 trained = train_method(
-                    'own', fitting_data, hps, device=device, seed=seed,
-                    max_epochs=config['max_epochs'], width=config['width'], activation=activation,
-                    bounds=None, single=False, muon_dtype=compatibility['effective_dtype'],
+                    'own',
+                    fitting_data,
+                    hps,
+                    device=device,
+                    seed=seed,
+                    max_epochs=config['max_epochs'],
+                    width=config['width'],
+                    activation=activation,
+                    bounds=None,
+                    single=False,
+                    muon_dtype=compatibility['effective_dtype'],
                 )
                 training_finished = utc_now()
                 predictor = trained['predictor'].eval()
                 arrays = {}
                 for split in ('val', 'test'):
-                    ensemble, members = predict_members(predictor, datasets[split]['x_num'], preprocessing, device)
+                    ensemble, members = predict_members(
+                        predictor, datasets[split]['x_num'], preprocessing, device
+                    )
                     arrays[f'y_true_{split}'] = raw[split]['y'].reshape(-1)
                     arrays[f'y_pred_{split}'] = ensemble
                     arrays[f'member_pred_{split}'] = members
                 row = {
-                    **condition, 'fingerprint': fingerprint, 'execution_position': position,
-                    'started_utc': started, 'finished_training_utc': training_finished,
+                    **condition,
+                    'fingerprint': fingerprint,
+                    'execution_position': position,
+                    'started_utc': started,
+                    'finished_training_utc': training_finished,
                     'initial_parameter_sha256': initial_hash,
                     'initial_hyperparameters_sha256': json_hash(hps),
                     'rmse_val': rmse(arrays['y_true_val'], arrays['y_pred_val']),
                     'rmse_test': rmse(arrays['y_true_test'], arrays['y_pred_test']),
                     **trained['measurement'],
-                    'n_epochs': int(trained['n_epochs']), 'train_steps': int(trained['train_steps']),
+                    'n_epochs': int(trained['n_epochs']),
+                    'train_steps': int(trained['train_steps']),
                     'ensemble_members': len(trained['selected_indices']),
-                    'selected_indices': trained['selected_indices'], 'member_steps': trained['member_steps'],
+                    'selected_indices': trained['selected_indices'],
+                    'member_steps': trained['member_steps'],
                     'parameter_count': int(trained['parameter_count']),
                     'final_parameter_count': int(trained['final_parameter_count']),
-                    **inference_time(predictor, datasets['test']['x_num'], device, False, 5 if args.quick else 20),
+                    **inference_time(
+                        predictor, datasets['test']['x_num'], device, False, 5 if args.quick else 20
+                    ),
                 }
                 save_predictor(directory / 'predictor.pt', trained)
                 save_predictions(directory / 'predictions.npz', arrays)

@@ -1,0 +1,10 @@
+{
+  "status": "archive_verified_and_imported",
+  "main_seed": 20,
+  "archive": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/archives/tabpack-full-comparison-20261206-main-20-verified.zip",
+  "bytes": 76195855,
+  "sha256": "02938ab3a245dadb3af2737a5a88ad5a09beff5da2e0aa8208ec14853f5655c0",
+  "manifest_files_checked": 79,
+  "run_dir": "/Users/amandrov/Институт/seminar-impl/rs-tabPack/results/full_comparison_20261206/main-20",
+  "independent_model_replay_complete": false
+}

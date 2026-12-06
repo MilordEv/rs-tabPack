@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-12-06T19:42:10.767493+00:00",
+  "device": "cuda",
+  "python": "3.13.16",
+  "torch": "2.7.1+cu126",
+  "numpy": "2.2.6",
+  "sklearn": "1.6.1",
+  "manifests": [
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-20/inputs-complete.json",
+      "files_checked": 3
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-20/experiment-complete.json",
+      "files_checked": 5
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-20/upstream/main-complete.json",
+      "files_checked": 5
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-20/upstream/seed-21-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-20/upstream/seed-22-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-20/upstream/seed-23-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-20/own_relu/main-complete.json",
+      "files_checked": 5
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-20/own_relu/seed-21-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-20/own_relu/seed-22-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-20/own_relu/seed-23-complete.json",
+      "files_checked": 4
+    }
+  ],
+  "predictions": [
+    {
+      "method": "upstream",
+      "seed": 21,
+      "rows": 4128,
+      "recorded_rmse": 0.41964381087405156,
+      "recomputed_rmse": 0.41964381087405156,
+      "replayed_rmse": 0.41964381087405156,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "upstream",
+      "seed": 22,
+      "rows": 4128,
+      "recorded_rmse": 0.4187974804119686,
+      "recomputed_rmse": 0.4187974804119686,
+      "replayed_rmse": 0.4187974804119686,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "upstream",
+      "seed": 23,
+      "rows": 4128,
+      "recorded_rmse": 0.42085371946373606,
+      "recomputed_rmse": 0.42085371946373606,
+      "replayed_rmse": 0.42085371946373606,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "own_relu",
+      "seed": 21,
+      "rows": 4128,
+      "recorded_rmse": 0.42120135291504973,
+      "recomputed_rmse": 0.42120135291504973,
+      "replayed_rmse": 0.42120135291504973,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "own_relu",
+      "seed": 22,
+      "rows": 4128,
+      "recorded_rmse": 0.42055418831160163,
+      "recomputed_rmse": 0.42055418831160163,
+      "replayed_rmse": 0.42055418831160163,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "own_relu",
+      "seed": 23,
+      "rows": 4128,
+      "recorded_rmse": 0.4184323090870834,
+      "recomputed_rmse": 0.4184323090870834,
+      "replayed_rmse": 0.4184323090870834,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    }
+  ],
+  "fingerprint": "a7be7cf89e3927be11569d072a54a6c18cedd16e84aa02b0f2b058f1fef09456",
+  "quick": false,
+  "run_dir": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-20",
+  "source_files_checked": 21,
+  "canonical_data_files_checked": 8,
+  "prediction_atol": 1e-06,
+  "comparison": {
+    "quality_differences": [
+      0.0015575420409981722,
+      0.0017567078996330032,
+      -0.0024214103766526662
+    ],
+    "mean_rmse_gap": 0.00029761318799283637
+  },
+  "prediction_files_checked": 6,
+  "expected_prediction_files": 6
+}

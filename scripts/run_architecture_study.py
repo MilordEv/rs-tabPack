@@ -30,7 +30,15 @@ import torch
 
 from seminar_tabpack import load_raw, preprocess, sample_hyperparameters, validate_sources
 from run_colab_reproduction import check_muon
-from run_comparison import inference_time, matched_single, predict, rmse, save_json, save_torch, train_method
+from run_comparison import (
+    inference_time,
+    matched_single,
+    predict,
+    rmse,
+    save_json,
+    save_torch,
+    train_method,
+)
 
 
 VARIANTS = {
@@ -42,15 +50,16 @@ VARIANTS = {
 }
 
 
-
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def seal(directory, names, fingerprint):
     """Write the completion record last; only complete directories are reusable."""
-    save_json(directory / 'manifest.json', {'fingerprint': fingerprint,
-              'files': {name: digest(directory / name) for name in names}})
+    save_json(
+        directory / 'manifest.json',
+        {'fingerprint': fingerprint, 'files': {name: digest(directory / name) for name in names}},
+    )
 
 
 def verify(directory, names, fingerprint):
@@ -87,9 +96,19 @@ def evaluate(predictor, split, raw_target, target_mean, target_std, device):
 
 
 def fit(hps, seed, width, activation, datasets, device, dtype, max_epochs, single=False):
-    return train_method('own', datasets, copy.deepcopy(hps), device=device, seed=seed,
-                        max_epochs=max_epochs, width=width, activation=activation,
-                        bounds=None, single=single, muon_dtype=dtype)
+    return train_method(
+        'own',
+        datasets,
+        copy.deepcopy(hps),
+        device=device,
+        seed=seed,
+        max_epochs=max_epochs,
+        width=width,
+        activation=activation,
+        bounds=None,
+        single=single,
+        muon_dtype=dtype,
+    )
 
 
 def write_rows(path, rows):
@@ -111,28 +130,55 @@ def run(args):
     torch.set_num_threads(args.threads)
     compatibility = check_muon(device)
     if device.type == 'mps':
-        compatibility = {'effective_dtype': args.mps_muon_dtype,
-                         'adapted': args.mps_muon_dtype != 'bfloat16',
-                         'probe': 'not_performed', 'reason': 'explicit MPS dtype'}
-    environment = {'python': platform.python_version(), 'torch': torch.__version__,
-                   'numpy': np.__version__, 'sklearn': sklearn.__version__,
-                   'device': str(device), 'cuda': torch.version.cuda,
-                   'gpu': torch.cuda.get_device_name(device) if device.type == 'cuda' else None,
-                   'muon': compatibility,
-                   'mps_fallback': os.environ.get('PYTORCH_ENABLE_MPS_FALLBACK') if device.type == 'mps' else None}
+        compatibility = {
+            'effective_dtype': args.mps_muon_dtype,
+            'adapted': args.mps_muon_dtype != 'bfloat16',
+            'probe': 'not_performed',
+            'reason': 'explicit MPS dtype',
+        }
+    environment = {
+        'python': platform.python_version(),
+        'torch': torch.__version__,
+        'numpy': np.__version__,
+        'sklearn': sklearn.__version__,
+        'device': str(device),
+        'cuda': torch.version.cuda,
+        'gpu': torch.cuda.get_device_name(device) if device.type == 'cuda' else None,
+        'muon': compatibility,
+        'mps_fallback': (
+            os.environ.get('PYTORCH_ENABLE_MPS_FALLBACK') if device.type == 'mps' else None
+        ),
+    }
     chosen_variants = [name for name in VARIANTS if name in args.variants]
     if 'single_matched' in args.variants and 'relu' not in chosen_variants:
         chosen_variants.insert(0, 'relu')
     config = {
-        'variants': chosen_variants + (['single_matched'] if 'single_matched' in args.variants else []),
-        'dataset': 'California Housing', 'quick': args.quick, 'main_seeds': args.main_seeds,
-        'n_models': args.n_models, 'single_trials': args.single_trials,
+        'variants': chosen_variants
+        + (['single_matched'] if 'single_matched' in args.variants else []),
+        'dataset': 'California Housing',
+        'quick': args.quick,
+        'main_seeds': args.main_seeds,
+        'n_models': args.n_models,
+        'single_trials': args.single_trials,
         'max_epochs': args.max_epochs,
-        'evidence_level': 'smoke' if args.quick else 'capped_exploratory' if args.max_epochs is not None else 'full',
-        'environment': environment, 'sources': source,
-        'source_hashes': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in
-                          ['src/tabpack_own.py', 'src/own_training.py', 'src/seminar_tabpack.py',
-                           'scripts/run_comparison.py', 'scripts/run_colab_reproduction.py', 'scripts/run_architecture_study.py']},
+        'evidence_level': (
+            'smoke'
+            if args.quick
+            else 'capped_exploratory' if args.max_epochs is not None else 'full'
+        ),
+        'environment': environment,
+        'sources': source,
+        'source_hashes': {
+            name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+            for name in [
+                'src/tabpack_own.py',
+                'src/own_training.py',
+                'src/seminar_tabpack.py',
+                'scripts/run_comparison.py',
+                'scripts/run_colab_reproduction.py',
+                'scripts/run_architecture_study.py',
+            ]
+        },
         'protocol': 'independent full selection per seed; single HP selected on validation',
         'timing': 'train plus predictor creation; inference measured separately; tuning time includes all single trials',
     }
@@ -153,12 +199,17 @@ def run(args):
         for split, size in {'train': 256, 'val': 64, 'test': 128}.items():
             indices = np.random.default_rng(0).permutation(len(raw[split]['y']))[:size]
             raw[split] = {key: value[indices] for key, value in raw[split].items()}
-        print('Smoke check only: reduced data and a single epoch; not research results.', flush=True)
+        print(
+            'Smoke check only: reduced data and a single epoch; not research results.', flush=True
+        )
     datasets, preprocessing = preprocess(raw, seed=0)
     prep = output / 'preprocessing.pt'
     prep_manifest = output / 'preprocessing.manifest.json'
     if prep_manifest.exists():
-        if not prep.is_file() or json.loads(prep_manifest.read_text()) != {'sha256': digest(prep), 'fingerprint': fingerprint}:
+        if not prep.is_file() or json.loads(prep_manifest.read_text()) != {
+            'sha256': digest(prep),
+            'fingerprint': fingerprint,
+        }:
             raise ValueError(f'Preprocessing artifact missing or corrupted: {prep}')
     elif prep.exists():
         raise ValueError(f'Unsealed preprocessing artifact: {prep}')
@@ -184,7 +235,13 @@ def run(args):
             width, activation = VARIANTS[name]
             result_dir = seed_dir / name
             row_path = result_dir / 'result.json'
-            artifact_names = ['result.json', 'predictions.npz', 'history.json', 'selected_hyperparameters.json', 'predictor.pt']
+            artifact_names = [
+                'result.json',
+                'predictions.npz',
+                'history.json',
+                'selected_hyperparameters.json',
+                'predictor.pt',
+            ]
             if result_dir.exists():
                 verify(result_dir, artifact_names, fingerprint)
                 row = json.loads(row_path.read_text())
@@ -192,26 +249,49 @@ def run(args):
             else:
                 stage = staging(seed_dir, name)
                 print(f'Seed {seed}: training {name}', flush=True)
-                trained = fit(hps, seed, width, activation, datasets, device,
-                              compatibility['effective_dtype'], args.max_epochs)
+                trained = fit(
+                    hps,
+                    seed,
+                    width,
+                    activation,
+                    datasets,
+                    device,
+                    compatibility['effective_dtype'],
+                    args.max_epochs,
+                )
                 predictor = trained['predictor']
                 val_rmse, _ = evaluate(predictor, datasets['val'], y_val, mean, std, device)
-                test_rmse, prediction = evaluate(predictor, datasets['test'], y_test, mean, std, device)
-                row = {'seed': seed, 'variant': name, 'validation_rmse': val_rmse,
-                       'test_rmse': test_rmse, 'train_seconds': trained['measurement']['train_seconds'],
-                       'peak_gpu_allocated_mib': trained['measurement']['peak_gpu_allocated_mib'],
-                       'peak_gpu_reserved_mib': trained['measurement']['peak_gpu_reserved_mib'],
-                       'logical_initial_parameters': trained['parameter_count'],
-                       'logical_final_parameters': trained['final_parameter_count'],
-                       'physical_final_parameters': sum(p.numel() for p in predictor.parameters()),
-                       'selected_count': len(trained['selected_indices']),
-                       **inference_time(predictor, datasets['test']['x_num'], device, False, 20)}
+                test_rmse, prediction = evaluate(
+                    predictor, datasets['test'], y_test, mean, std, device
+                )
+                row = {
+                    'seed': seed,
+                    'variant': name,
+                    'validation_rmse': val_rmse,
+                    'test_rmse': test_rmse,
+                    'train_seconds': trained['measurement']['train_seconds'],
+                    'peak_gpu_allocated_mib': trained['measurement']['peak_gpu_allocated_mib'],
+                    'peak_gpu_reserved_mib': trained['measurement']['peak_gpu_reserved_mib'],
+                    'logical_initial_parameters': trained['parameter_count'],
+                    'logical_final_parameters': trained['final_parameter_count'],
+                    'physical_final_parameters': sum(p.numel() for p in predictor.parameters()),
+                    'selected_count': len(trained['selected_indices']),
+                    **inference_time(predictor, datasets['test']['x_num'], device, False, 20),
+                }
                 save_predictions(stage / 'predictions.npz', y_test, prediction)
                 save_json(stage / 'history.json', trained['history'])
-                save_json(stage / 'selected_hyperparameters.json', trained['selected_hyperparameters'])
-                save_torch(stage / 'predictor.pt', {'state_dict': predictor.cpu().state_dict(),
-                           'hyperparameters': trained['selected_hyperparameters'],
-                           'shape_bounds': trained['shape_bounds'], 'single': False})
+                save_json(
+                    stage / 'selected_hyperparameters.json', trained['selected_hyperparameters']
+                )
+                save_torch(
+                    stage / 'predictor.pt',
+                    {
+                        'state_dict': predictor.cpu().state_dict(),
+                        'hyperparameters': trained['selected_hyperparameters'],
+                        'shape_bounds': trained['shape_bounds'],
+                        'single': False,
+                    },
+                )
                 save_json(stage / 'result.json', row)
                 seal(stage, artifact_names, fingerprint)
                 stage.rename(result_dir)
@@ -226,7 +306,13 @@ def run(args):
             single_dir = seed_dir / 'single_matched'
             single_dir.mkdir(exist_ok=True)
             final_dir = single_dir / 'final'
-            final_names = ['result.json', 'predictions.npz', 'trials.json', 'matching.json', 'predictor.pt']
+            final_names = [
+                'result.json',
+                'predictions.npz',
+                'trials.json',
+                'matching.json',
+                'predictor.pt',
+            ]
             if final_dir.exists():
                 verify(final_dir, final_names, fingerprint)
                 for trial in range(args.single_trials):
@@ -236,23 +322,47 @@ def run(args):
             else:
                 trials = []
                 for trial in range(args.single_trials):
-                    one_hp, single_width = matched_single([hps[trial]], baseline_count, raw['train']['x_num'].shape[1])
+                    one_hp, single_width = matched_single(
+                        [hps[trial]], baseline_count, raw['train']['x_num'].shape[1]
+                    )
                     trial_dir = single_dir / f'trial-{trial}'
                     trial_names = ['trial.json', 'trained.pt']
                     if trial_dir.exists():
                         verify(trial_dir, trial_names, fingerprint)
                         record = json.loads((trial_dir / 'trial.json').read_text())
-                        if record['hyperparameters'] != one_hp[0] or record['width'] != single_width:
+                        if (
+                            record['hyperparameters'] != one_hp[0]
+                            or record['width'] != single_width
+                        ):
                             raise ValueError(f'Trial settings do not match: {trial_dir}')
                         print(f'Seed {seed}: verified and reused single trial {trial}', flush=True)
                     else:
                         stage = staging(single_dir, f'trial-{trial}')
-                        print(f'Seed {seed}: single-network candidate {trial + 1}/{args.single_trials}, width {single_width}', flush=True)
-                        trained = fit(one_hp, seed, None, 'relu', datasets, device,
-                                      compatibility['effective_dtype'], args.max_epochs, single=True)
-                        val_rmse, _ = evaluate(trained['predictor'], datasets['val'], y_val, mean, std, device)
-                        record = {'trial': trial, 'width': single_width, 'validation_rmse': val_rmse,
-                                  'hyperparameters': one_hp[0], **trained['measurement']}
+                        print(
+                            f'Seed {seed}: single-network candidate {trial + 1}/{args.single_trials}, width {single_width}',
+                            flush=True,
+                        )
+                        trained = fit(
+                            one_hp,
+                            seed,
+                            None,
+                            'relu',
+                            datasets,
+                            device,
+                            compatibility['effective_dtype'],
+                            args.max_epochs,
+                            single=True,
+                        )
+                        val_rmse, _ = evaluate(
+                            trained['predictor'], datasets['val'], y_val, mean, std, device
+                        )
+                        record = {
+                            'trial': trial,
+                            'width': single_width,
+                            'validation_rmse': val_rmse,
+                            'hyperparameters': one_hp[0],
+                            **trained['measurement'],
+                        }
                         trained['predictor'].cpu()
                         save_torch(stage / 'trained.pt', trained)
                         save_json(stage / 'trial.json', record)
@@ -267,23 +377,57 @@ def run(args):
                 best_path = single_dir / f"trial-{best['trial']}" / 'trained.pt'
                 trained = torch.load(best_path, map_location='cpu', weights_only=False)
                 predictor = trained['predictor'].to(device)
-                test_rmse, prediction = evaluate(predictor, datasets['test'], y_test, mean, std, device)
-                row = {'seed': seed, 'variant': 'single_matched', 'validation_rmse': best['validation_rmse'],
-                       'test_rmse': test_rmse, 'train_seconds': sum(t['train_seconds'] for t in trials),
-                       'peak_gpu_allocated_mib': max((t['peak_gpu_allocated_mib'] for t in trials if t['peak_gpu_allocated_mib'] is not None), default=None),
-                       'peak_gpu_reserved_mib': max((t['peak_gpu_reserved_mib'] for t in trials if t['peak_gpu_reserved_mib'] is not None), default=None),
-                       'logical_initial_parameters': trained['parameter_count'],
-                       'logical_final_parameters': trained['final_parameter_count'],
-                       'physical_final_parameters': sum(p.numel() for p in predictor.parameters()),
-                       'selected_count': 1,
-                       **inference_time(predictor, datasets['test']['x_num'], device, False, 20)}
+                test_rmse, prediction = evaluate(
+                    predictor, datasets['test'], y_test, mean, std, device
+                )
+                row = {
+                    'seed': seed,
+                    'variant': 'single_matched',
+                    'validation_rmse': best['validation_rmse'],
+                    'test_rmse': test_rmse,
+                    'train_seconds': sum(t['train_seconds'] for t in trials),
+                    'peak_gpu_allocated_mib': max(
+                        (
+                            t['peak_gpu_allocated_mib']
+                            for t in trials
+                            if t['peak_gpu_allocated_mib'] is not None
+                        ),
+                        default=None,
+                    ),
+                    'peak_gpu_reserved_mib': max(
+                        (
+                            t['peak_gpu_reserved_mib']
+                            for t in trials
+                            if t['peak_gpu_reserved_mib'] is not None
+                        ),
+                        default=None,
+                    ),
+                    'logical_initial_parameters': trained['parameter_count'],
+                    'logical_final_parameters': trained['final_parameter_count'],
+                    'physical_final_parameters': sum(p.numel() for p in predictor.parameters()),
+                    'selected_count': 1,
+                    **inference_time(predictor, datasets['test']['x_num'], device, False, 20),
+                }
                 stage = staging(single_dir, 'final')
                 save_json(stage / 'trials.json', trials)
-                save_json(stage / 'matching.json', {'target_final_ensemble_parameters': baseline_count,
-                          'single_parameters': trained['parameter_count'], 'width': best['width'],
-                          'relative_gap': (trained['parameter_count'] - baseline_count) / baseline_count})
-                save_torch(stage / 'predictor.pt', {'state_dict': predictor.cpu().state_dict(),
-                           'hyperparameters': trained['selected_hyperparameters'], 'single': True})
+                save_json(
+                    stage / 'matching.json',
+                    {
+                        'target_final_ensemble_parameters': baseline_count,
+                        'single_parameters': trained['parameter_count'],
+                        'width': best['width'],
+                        'relative_gap': (trained['parameter_count'] - baseline_count)
+                        / baseline_count,
+                    },
+                )
+                save_torch(
+                    stage / 'predictor.pt',
+                    {
+                        'state_dict': predictor.cpu().state_dict(),
+                        'hyperparameters': trained['selected_hyperparameters'],
+                        'single': True,
+                    },
+                )
                 save_predictions(stage / 'predictions.npz', y_test, prediction)
                 save_json(stage / 'result.json', row)
                 seal(stage, final_names, fingerprint)
@@ -296,9 +440,15 @@ def run(args):
     for name in config['variants']:
         group = [row for row in rows if row['variant'] == name]
         scores = [row['test_rmse'] for row in group]
-        summary.append({'variant': name, 'n_independent_runs': len(group),
-                        'test_rmse_mean': float(np.mean(scores)), 'test_rmse_sd': float(np.std(scores)),
-                        'train_seconds_mean': float(np.mean([r['train_seconds'] for r in group]))})
+        summary.append(
+            {
+                'variant': name,
+                'n_independent_runs': len(group),
+                'test_rmse_mean': float(np.mean(scores)),
+                'test_rmse_sd': float(np.std(scores)),
+                'train_seconds_mean': float(np.mean([r['train_seconds'] for r in group])),
+            }
+        )
     write_rows(output / 'summary.csv', summary)
     print(f'Complete. Results: {output}', flush=True)
 
@@ -306,15 +456,26 @@ def run(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--device', choices=['cpu', 'cuda', 'mps'], default='cuda')
-    parser.add_argument('--quick', action='store_true', help='Reduced data and one epoch; pipeline check only')
+    parser.add_argument(
+        '--quick', action='store_true', help='Reduced data and one epoch; pipeline check only'
+    )
     parser.add_argument('--mps-muon-dtype', choices=['bfloat16', 'float32'], default='bfloat16')
     parser.add_argument('--n-models', type=int, default=16)
-    parser.add_argument('--variants', nargs='+', choices=[*VARIANTS, 'single_matched'],
-                        default=[*VARIANTS, 'single_matched'])
+    parser.add_argument(
+        '--variants',
+        nargs='+',
+        choices=[*VARIANTS, 'single_matched'],
+        default=[*VARIANTS, 'single_matched'],
+    )
     parser.add_argument('--main-seeds', type=int, nargs='+', default=[0, 1, 2])
     parser.add_argument('--single-trials', type=int, default=4)
     parser.add_argument('--threads', type=int, default=4)
-    parser.add_argument('--max-epochs', type=int, default=None, help='For smoke checks only; leave unset for results')
+    parser.add_argument(
+        '--max-epochs',
+        type=int,
+        default=None,
+        help='For smoke checks only; leave unset for results',
+    )
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     if args.quick:

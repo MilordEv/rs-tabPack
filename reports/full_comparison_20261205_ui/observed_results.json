@@ -1,0 +1,242 @@
+{
+  "status": "observed_gpu_verified_archive_transfer_pending",
+  "evidence_source": "Transcribed from the rendered Colab evidence cell; local archive/model verification NOT performed.",
+  "notebook_url": "https://colab.research.google.com/drive/1BkfQnJkzmB-Z5tAmRbq1AEGzdwdSxd5Y",
+  "archive_name": "tabpack-full-comparison-20261205-verified.zip",
+  "archive_bytes": 290796278,
+  "observed_archive_sha256": "cfd793faebc9de76b54cdf7cbc354451f190f759289a4b822abaaf151b406c76",
+  "full_repeats_per_method": 3,
+  "conditional_retrainings_per_repeat": 3,
+  "total_training_stages": 24,
+  "observed_gpu_verifications": [
+    {
+      "main_seed": 0,
+      "status": "passed",
+      "prediction_files_checked": 6,
+      "maximum_prediction_difference": 0.0,
+      "fingerprint": "9606dfcfa92f2b7337f2d7b05528fabc367d8ee1d20783ba99a1cd25c837e65e"
+    },
+    {
+      "main_seed": 10,
+      "status": "passed",
+      "prediction_files_checked": 6,
+      "maximum_prediction_difference": 0.0,
+      "fingerprint": "c0fa4ecc878795dd6992fd88ed055067a8d3215b9906bc0a6733b363e3ec6f2c"
+    },
+    {
+      "main_seed": 20,
+      "status": "passed",
+      "prediction_files_checked": 6,
+      "maximum_prediction_difference": 0.0,
+      "fingerprint": "a7be7cf89e3927be11569d072a54a6c18cedd16e84aa02b0f2b058f1fef09456"
+    }
+  ],
+  "methods": {
+    "upstream": {
+      "mean_rmse": 0.4205776273954299,
+      "sd_between_selection_means": 0.0009556203330765553,
+      "mean_total_seconds": 250.21538559600003
+    },
+    "own_relu": {
+      "mean_rmse": 0.42119648059901293,
+      "sd_between_selection_means": 0.0008934179694005277,
+      "mean_total_seconds": 274.7654627196667
+    }
+  },
+  "groups": [
+    {
+      "main_seed": 0,
+      "method": "upstream",
+      "mean_rmse": 0.42004876699846705,
+      "conditional_sd": 0.0005120791863222615,
+      "selection_seconds": 81.245553551,
+      "retraining_seconds": 127.75238965199998,
+      "total_seconds": 208.99794320299998,
+      "peak_allocated_mib": 179.5068359375,
+      "inference_batch_milliseconds": 2.197425999980851
+    },
+    {
+      "main_seed": 0,
+      "method": "own_relu",
+      "mean_rmse": 0.42224617344455057,
+      "conditional_sd": 0.00048569778229719506,
+      "selection_seconds": 99.491408965,
+      "retraining_seconds": 122.17037933699999,
+      "total_seconds": 221.661788302,
+      "peak_allocated_mib": 185.96826171875,
+      "inference_batch_milliseconds": 2.902051000035044
+    },
+    {
+      "main_seed": 10,
+      "method": "upstream",
+      "mean_rmse": 0.42191911160457063,
+      "conditional_sd": 0.00164470129377442,
+      "selection_seconds": 112.28195133200006,
+      "retraining_seconds": 168.821801479,
+      "total_seconds": 281.10375281100005,
+      "peak_allocated_mib": 179.3310546875,
+      "inference_batch_milliseconds": 2.156021500127281
+    },
+    {
+      "main_seed": 10,
+      "method": "own_relu",
+      "mean_rmse": 0.4212806515812433,
+      "conditional_sd": 0.002513702958674817,
+      "selection_seconds": 133.83472177800002,
+      "retraining_seconds": 219.74985036799978,
+      "total_seconds": 353.5845721459998,
+      "peak_allocated_mib": 186.6796875,
+      "inference_batch_milliseconds": 2.7485895000154414
+    },
+    {
+      "main_seed": 20,
+      "method": "upstream",
+      "mean_rmse": 0.4197650035832521,
+      "conditional_sd": 0.0008438189039819252,
+      "selection_seconds": 107.5729861010002,
+      "retraining_seconds": 152.97147467299988,
+      "total_seconds": 260.5444607740001,
+      "peak_allocated_mib": 177.96240234375,
+      "inference_batch_milliseconds": 1.8098180000833963
+    },
+    {
+      "main_seed": 20,
+      "method": "own_relu",
+      "mean_rmse": 0.4200626167712449,
+      "conditional_sd": 0.0011826898338860481,
+      "selection_seconds": 119.28247639200004,
+      "retraining_seconds": 129.76755131900018,
+      "total_seconds": 249.0500277110002,
+      "peak_allocated_mib": 183.38623046875,
+      "inference_batch_milliseconds": 1.3480859998935557
+    }
+  ],
+  "paired": [
+    {
+      "main_seed": 0,
+      "rmse_gap": 0.0021974064460835163,
+      "total_time_ratio": 1.0605931565876685
+    },
+    {
+      "main_seed": 10,
+      "rmse_gap": -0.0006384600233273474,
+      "total_time_ratio": 1.257843655981826
+    },
+    {
+      "main_seed": 20,
+      "rmse_gap": 0.0002976131879928179,
+      "total_time_ratio": 0.9558830265327717
+    }
+  ],
+  "observations": [
+    {
+      "main_seed": 0,
+      "method": "upstream",
+      "eval_seed": 1,
+      "test_rmse": 0.4204533653038441
+    },
+    {
+      "main_seed": 0,
+      "method": "upstream",
+      "eval_seed": 2,
+      "test_rmse": 0.41932631133273535
+    },
+    {
+      "main_seed": 0,
+      "method": "upstream",
+      "eval_seed": 3,
+      "test_rmse": 0.42036662435882166
+    },
+    {
+      "main_seed": 0,
+      "method": "own_relu",
+      "eval_seed": 1,
+      "test_rmse": 0.4217359926815509
+    },
+    {
+      "main_seed": 0,
+      "method": "own_relu",
+      "eval_seed": 2,
+      "test_rmse": 0.4221029672087017
+    },
+    {
+      "main_seed": 0,
+      "method": "own_relu",
+      "eval_seed": 3,
+      "test_rmse": 0.4228995604433991
+    },
+    {
+      "main_seed": 10,
+      "method": "upstream",
+      "eval_seed": 11,
+      "test_rmse": 0.42360505000555604
+    },
+    {
+      "main_seed": 10,
+      "method": "upstream",
+      "eval_seed": 12,
+      "test_rmse": 0.4196884204219515
+    },
+    {
+      "main_seed": 10,
+      "method": "upstream",
+      "eval_seed": 13,
+      "test_rmse": 0.42246386438620437
+    },
+    {
+      "main_seed": 10,
+      "method": "own_relu",
+      "eval_seed": 11,
+      "test_rmse": 0.4208694391682957
+    },
+    {
+      "main_seed": 10,
+      "method": "own_relu",
+      "eval_seed": 12,
+      "test_rmse": 0.4184282793524997
+    },
+    {
+      "main_seed": 10,
+      "method": "own_relu",
+      "eval_seed": 13,
+      "test_rmse": 0.42454423622293436
+    },
+    {
+      "main_seed": 20,
+      "method": "upstream",
+      "eval_seed": 21,
+      "test_rmse": 0.41964381087405156
+    },
+    {
+      "main_seed": 20,
+      "method": "upstream",
+      "eval_seed": 22,
+      "test_rmse": 0.4187974804119686
+    },
+    {
+      "main_seed": 20,
+      "method": "upstream",
+      "eval_seed": 23,
+      "test_rmse": 0.42085371946373606
+    },
+    {
+      "main_seed": 20,
+      "method": "own_relu",
+      "eval_seed": 21,
+      "test_rmse": 0.42120135291504973
+    },
+    {
+      "main_seed": 20,
+      "method": "own_relu",
+      "eval_seed": 22,
+      "test_rmse": 0.42055418831160163
+    },
+    {
+      "main_seed": 20,
+      "method": "own_relu",
+      "eval_seed": 23,
+      "test_rmse": 0.4184323090870834
+    }
+  ],
+  "statistical_equivalence_established": false
+}

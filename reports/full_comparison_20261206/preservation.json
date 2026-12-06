@@ -1,0 +1,38 @@
+{
+  "status": "all_three_archives_preserved_and_cpu_verified",
+  "runs": [
+    {
+      "main_seed": 0,
+      "archive": "tabpack-full-comparison-20261206-main-0-verified.zip",
+      "archive_bytes": 102743951,
+      "archive_sha256": "9f0e565e9b03b35b4baba6aebc93bb293d0a87a02ae0ac5b9a8fde6c92e621b6",
+      "manifest_files_checked": 79,
+      "independent_model_replay_complete": true,
+      "cpu_predictors_checked": 6,
+      "cpu_max_abs_prediction_difference": 9.5367431640625e-07,
+      "fingerprint": "9606dfcfa92f2b7337f2d7b05528fabc367d8ee1d20783ba99a1cd25c837e65e"
+    },
+    {
+      "main_seed": 10,
+      "archive": "tabpack-full-comparison-20261206-main-10-verified.zip",
+      "archive_bytes": 111859249,
+      "archive_sha256": "8e8bddd1ec6f65d2ef871e9f3911b2c87266fe45ed9dbfba27b49a5ddf060515",
+      "manifest_files_checked": 79,
+      "independent_model_replay_complete": true,
+      "cpu_predictors_checked": 6,
+      "cpu_max_abs_prediction_difference": 9.5367431640625e-07,
+      "fingerprint": "c0fa4ecc878795dd6992fd88ed055067a8d3215b9906bc0a6733b363e3ec6f2c"
+    },
+    {
+      "main_seed": 20,
+      "archive": "tabpack-full-comparison-20261206-main-20-verified.zip",
+      "archive_bytes": 76195855,
+      "archive_sha256": "02938ab3a245dadb3af2737a5a88ad5a09beff5da2e0aa8208ec14853f5655c0",
+      "manifest_files_checked": 79,
+      "independent_model_replay_complete": true,
+      "cpu_predictors_checked": 6,
+      "cpu_max_abs_prediction_difference": 9.5367431640625e-07,
+      "fingerprint": "a7be7cf89e3927be11569d072a54a6c18cedd16e84aa02b0f2b058f1fef09456"
+    }
+  ]
+}

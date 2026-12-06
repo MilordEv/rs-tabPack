@@ -36,10 +36,8 @@ def load_source(data_dir):
     if (
         not isinstance(revision, str)
         or not re.fullmatch(r"[0-9a-f]{40}", revision)
-        or url != (
-            "https://huggingface.co/datasets/rototoHF/tabm-data/resolve/"
-            f"{revision}/data.tar"
-        )
+        or url
+        != ("https://huggingface.co/datasets/rototoHF/tabm-data/resolve/" f"{revision}/data.tar")
     ):
         raise FetchError("SOURCE.json must use the pinned TabM Hugging Face archive URL.")
     files = source.get("files")
@@ -62,8 +60,9 @@ def load_source(data_dir):
         ):
             raise FetchError("Unsafe or duplicate file path in SOURCE.json.")
         seen.add(name)
-        if any(type(entry.get(key)) is not int or entry[key] < 0
-               for key in ("size", "offset_data")):
+        if any(
+            type(entry.get(key)) is not int or entry[key] < 0 for key in ("size", "offset_data")
+        ):
             raise FetchError("Invalid file size or offset in SOURCE.json.")
         digest = entry.get("sha256")
         if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
@@ -97,11 +96,14 @@ def download_file(url, path, entry, timeout):
             received = 0
             if size:
                 end = start + size - 1
-                request = Request(url, headers={
-                    "Range": f"bytes={start}-{end}",
-                    "Accept-Encoding": "identity",
-                    "User-Agent": "Research-Seminar-California-Downloader",
-                })
+                request = Request(
+                    url,
+                    headers={
+                        "Range": f"bytes={start}-{end}",
+                        "Accept-Encoding": "identity",
+                        "User-Agent": "Research-Seminar-California-Downloader",
+                    },
+                )
                 with urlopen(request, timeout=timeout) as response:
                     if response.status != 206:
                         raise FetchError(f"{path.name}: server did not honor HTTP Range.")
@@ -109,8 +111,12 @@ def download_file(url, path, entry, timeout):
                         r"bytes (\d+)-(\d+)/(\d+)",
                         response.headers.get("Content-Range", ""),
                     )
-                    if (match is None or int(match[1]) != start
-                            or int(match[2]) != end or int(match[3]) <= end):
+                    if (
+                        match is None
+                        or int(match[1]) != start
+                        or int(match[2]) != end
+                        or int(match[3]) <= end
+                    ):
                         raise FetchError(f"{path.name}: unexpected Content-Range.")
                     while True:
                         chunk = response.read(min(65536, size - received + 1))
@@ -140,10 +146,15 @@ def download_file(url, path, entry, timeout):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR,
-                        help="Directory containing SOURCE.json (default: project data/california).")
-    parser.add_argument("--timeout", type=float, default=30.0,
-                        help="Network timeout in seconds (default: 30).")
+    parser.add_argument(
+        "--data-dir",
+        type=Path,
+        default=DEFAULT_DATA_DIR,
+        help="Directory containing SOURCE.json (default: project data/california).",
+    )
+    parser.add_argument(
+        "--timeout", type=float, default=30.0, help="Network timeout in seconds (default: 30)."
+    )
     args = parser.parse_args()
     if args.timeout <= 0:
         parser.error("--timeout must be positive")

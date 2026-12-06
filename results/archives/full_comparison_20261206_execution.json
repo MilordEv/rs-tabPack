@@ -1,0 +1,100 @@
+{
+  "status": "complete_preserved_and_independently_cpu_verified",
+  "recorded_at_utc": "2026-12-06T20:01:51.339441+00:00",
+  "notebook_url": "https://colab.research.google.com/drive/1BkfQnJkzmB-Z5tAmRbq1AEGzdwdSxd5Y",
+  "main_seeds": [
+    0,
+    10,
+    20
+  ],
+  "conditional_seeds": [
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      11,
+      12,
+      13
+    ],
+    [
+      21,
+      22,
+      23
+    ]
+  ],
+  "n_models": 16,
+  "max_epochs": null,
+  "transfer_check": "results/archives/transfer_check_20261206.json",
+  "preservation": "Download and independently import one ZIP per full repeat before training the next. No Drive mount.",
+  "historical_gpu_series": "20261205; UI numbers retained, weights lost; never pooled as additional repeats",
+  "runs": {
+    "0": {
+      "status": "preserved_and_cpu_verified",
+      "archive_name": "tabpack-full-comparison-20261206-main-0-verified.zip",
+      "observed_archive_bytes": 102743951,
+      "observed_archive_sha256": "9f0e565e9b03b35b4baba6aebc93bb293d0a87a02ae0ac5b9a8fde6c92e621b6",
+      "gpu_verification": "passed",
+      "prediction_files_checked": 6,
+      "gpu_replay_max_abs_difference": 0.0,
+      "fingerprint": "9606dfcfa92f2b7337f2d7b05528fabc367d8ee1d20783ba99a1cd25c837e65e",
+      "upstream_mean_rmse": 0.4200487669984671,
+      "own_mean_rmse": 0.42224617344455057,
+      "upstream_total_train_seconds": 201.79710357700037,
+      "own_total_train_seconds": 223.4310506910001,
+      "evidence_level": "Original ZIP preserved, 79 manifest files checked, six predictors independently replayed locally",
+      "automatic_download": "files.download called; file-menu download event timed out after 15 seconds; no local archive confirmed",
+      "local_archive": "results/archives/tabpack-full-comparison-20261206-main-0-verified.zip",
+      "import_evidence": "results/full_comparison_20261206/import-main-0.json",
+      "cpu_verification": "results/full_comparison_20261206/main-0/verification-cpu.json",
+      "cpu_replay_max_abs_difference": 9.5367431640625e-07
+    },
+    "10": {
+      "status": "preserved_and_cpu_verified",
+      "method_order": "own-first",
+      "started_after": "Main-0 local archive integrity and six CPU predictor replays passed",
+      "archive_name": "tabpack-full-comparison-20261206-main-10-verified.zip",
+      "observed_archive_bytes": 111859249,
+      "observed_archive_sha256": "8e8bddd1ec6f65d2ef871e9f3911b2c87266fe45ed9dbfba27b49a5ddf060515",
+      "gpu_verification": "passed",
+      "prediction_files_checked": 6,
+      "evidence_level": "Original ZIP preserved, 79 manifest files checked, six predictors independently replayed locally",
+      "automatic_download": "files.download and file-menu download attempted; no download event within 15 seconds",
+      "local_archive": "results/archives/tabpack-full-comparison-20261206-main-10-verified.zip",
+      "import_evidence": "results/full_comparison_20261206/import-main-10.json",
+      "cpu_verification": "results/full_comparison_20261206/main-10/verification-cpu.json",
+      "cpu_replay_max_abs_difference": 9.5367431640625e-07,
+      "fingerprint": "c0fa4ecc878795dd6992fd88ed055067a8d3215b9906bc0a6733b363e3ec6f2c",
+      "own_mean_rmse": 0.4212806515812433,
+      "own_total_train_seconds": 337.7880260629995,
+      "upstream_mean_rmse": 0.42191911160457063,
+      "upstream_total_train_seconds": 280.4551060660001
+    },
+    "20": {
+      "status": "preserved_and_cpu_verified",
+      "method_order": "upstream-first",
+      "started_after": "Main-0 and main-10 preserved and all 12 CPU predictor replays passed",
+      "archive_name": "tabpack-full-comparison-20261206-main-20-verified.zip",
+      "observed_archive_bytes": 76195855,
+      "observed_archive_sha256": "02938ab3a245dadb3af2737a5a88ad5a09beff5da2e0aa8208ec14853f5655c0",
+      "gpu_verification": "passed",
+      "prediction_files_checked": 6,
+      "evidence_level": "Original ZIP preserved, 79 manifest files checked, six predictors independently replayed locally",
+      "automatic_download": "files.download and file-menu download attempted; no download event within 15 seconds",
+      "local_archive": "results/archives/tabpack-full-comparison-20261206-main-20-verified.zip",
+      "import_evidence": "results/full_comparison_20261206/import-main-20.json",
+      "cpu_verification": "results/full_comparison_20261206/main-20/verification-cpu.json",
+      "cpu_replay_max_abs_difference": 9.5367431640625e-07,
+      "fingerprint": "a7be7cf89e3927be11569d072a54a6c18cedd16e84aa02b0f2b058f1fef09456",
+      "upstream_mean_rmse": 0.4197650035832521,
+      "upstream_total_train_seconds": 245.94466746000035,
+      "own_mean_rmse": 0.4200626167712449,
+      "own_total_train_seconds": 246.35970648700095
+    }
+  },
+  "report": "reports/full_comparison_20261206/report.md",
+  "n_training_stages_total": 24,
+  "n_independent_full_repeats_per_method": 3,
+  "n_local_cpu_predictor_replays": 18
+}

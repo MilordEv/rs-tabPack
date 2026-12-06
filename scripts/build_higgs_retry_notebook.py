@@ -1,4 +1,5 @@
 """Prepare a fresh attempt without changing the frozen Higgs training inputs."""
+
 from pathlib import Path
 import json
 
@@ -77,7 +78,9 @@ print(json.dumps(decision, ensure_ascii=False, indent=2))
         if cell['id'] in replacements:
             cell['source'] = replacements[cell['id']].splitlines(True)
         if cell['id'] == 'intro':
-            cell['source'] += ['\nПовтор после недоступности GPU: исходный запуск не считается завершённым.\n']
+            cell['source'] += [
+                '\nПовтор после недоступности GPU: исходный запуск не считается завершённым.\n'
+            ]
         if cell['cell_type'] == 'code':
             cell['execution_count'] = None
             cell['outputs'] = []

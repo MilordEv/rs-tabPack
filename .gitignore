@@ -1,4 +1,6 @@
 .venv/
+.notebook-venv/
+.matplotlib/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
@@ -24,3 +26,8 @@ results/quick-*/
 
 /results/width/
 /results/higgs-additional/
+
+/results/full_comparison_*/
+
+.notebook-runs/
+exports/

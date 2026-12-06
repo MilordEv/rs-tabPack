@@ -87,15 +87,18 @@ class _PackedEmbeddings(nn.Module):
         self.affine_weight = nn.Parameter(torch.zeros(n, n_features, max_dim))
         self.affine_bias = nn.Parameter(torch.zeros_like(self.affine_weight))
         dims = torch.tensor([s['d_embedding'] for s in specs])
-        self.register_buffer('coordinate_mask', (torch.arange(max_dim)[None, :] < dims[:, None])[:, None, :])
+        self.register_buffer(
+            'coordinate_mask', (torch.arange(max_dim)[None, :] < dims[:, None])[:, None, :]
+        )
         self.register_buffer('init_scales', torch.tensor([s['init_scale'] for s in specs]))
         nn.init.trunc_normal_(self.weight, a=-3.0, b=3.0)
         with torch.no_grad():
             self.weight.mul_(self.init_scales[:, None, None])
 
     def forward(self, x: Tensor) -> Tensor:
-        phase = torch.addcmul(2 * math.pi * self.bias[:, None],
-                             2 * math.pi * self.weight[:, None], x[..., None])
+        phase = torch.addcmul(
+            2 * math.pi * self.bias[:, None], 2 * math.pi * self.weight[:, None], x[..., None]
+        )
         values = torch.cat((x[..., None], torch.cos(phase)), dim=-1)
         scale = self.affine_weight * self.coordinate_mask
         shift = self.affine_bias * self.coordinate_mask
@@ -109,13 +112,20 @@ class _PackedLinear(nn.Module):
         self.bias = nn.Parameter(torch.empty(len(inputs), max_out))
         self.register_buffer('input_sizes', torch.tensor(inputs, dtype=torch.int64))
         self.register_buffer('output_sizes', torch.tensor(outputs, dtype=torch.int64))
-        self.register_buffer('output_mask', (torch.arange(max_out)[None] < self.output_sizes[:, None])[:, None])
+        self.register_buffer(
+            'output_mask', (torch.arange(max_out)[None] < self.output_sizes[:, None])[:, None]
+        )
         with torch.no_grad():
             scale = self.input_sizes.to(self.weight.dtype).rsqrt()
             for parameter in (self.weight, self.bias):
                 view = scale.view(-1, *([1] * (parameter.ndim - 1)))
-                parameter.copy_(torch.lerp(-view.expand_as(parameter), view.expand_as(parameter),
-                                          torch.rand_like(parameter)))
+                parameter.copy_(
+                    torch.lerp(
+                        -view.expand_as(parameter),
+                        view.expand_as(parameter),
+                        torch.rand_like(parameter),
+                    )
+                )
 
     def forward(self, x: Tensor) -> Tensor:
         return torch.baddbmm(self.bias[:, None], x, self.weight.mT) * self.output_mask
@@ -132,8 +142,9 @@ class _MemberMLP(nn.Module):
         dim, width = spec['d_embedding'], spec['width']
         self.embeddings = CosineEmbeddings(n_features, dim, spec['init_scale']) if dim else None
         first_in = n_features * dim if dim else n_features
-        self.blocks = nn.ModuleList([nn.Linear(first_in if i == 0 else width, width)
-                                     for i in range(spec['n_blocks'])])
+        self.blocks = nn.ModuleList(
+            [nn.Linear(first_in if i == 0 else width, width) for i in range(spec['n_blocks'])]
+        )
         self.head = nn.Linear(width, d_out)
 
     def forward(self, x: Tensor) -> Tensor:
@@ -142,8 +153,11 @@ class _MemberMLP(nn.Module):
         if self.embeddings is not None:
             x = self.embeddings(x)
         for block in self.blocks:
-            x = F.dropout(_activate(block(x), self.spec['activation']),
-                          p=self.spec['dropout'], training=self.training)
+            x = F.dropout(
+                _activate(block(x), self.spec['activation']),
+                p=self.spec['dropout'],
+                training=self.training,
+            )
         return self.head(x)
 
 
@@ -155,9 +169,16 @@ class PackedMLP(nn.Module):
     independent training batches have shape [M,B,F]. Both produce [M,B,d_out].
     """
 
-    def __init__(self, hyperparameters: list[dict], *, n_features: int, d_out: int = 1,
-                 width: int | list[int] | None = 384,
-                 activation: str | list[str] | None = 'relu', shape_bounds: dict | None = None):
+    def __init__(
+        self,
+        hyperparameters: list[dict],
+        *,
+        n_features: int,
+        d_out: int = 1,
+        width: int | list[int] | None = 384,
+        activation: str | list[str] | None = 'relu',
+        shape_bounds: dict | None = None,
+    ):
         super().__init__()
         if not hyperparameters:
             raise ValueError('At least one model is required')
@@ -170,25 +191,42 @@ class PackedMLP(nn.Module):
         for i, hp in enumerate(self.hyperparameters):
             config = hp.setdefault('model', {})
             embedding = config.get('numerical_embeddings')
-            dim = _positive_int(embedding['d_embedding'], 'd_embedding') if embedding is not None else 0
+            dim = (
+                _positive_int(embedding['d_embedding'], 'd_embedding')
+                if embedding is not None
+                else 0
+            )
             scale = float(embedding['init_scale']) if embedding is not None else 0.0
             dropout = float(config.get('dropout', 0.0))
             if not math.isfinite(scale) or (dim and scale <= 0):
                 raise ValueError('Embedding init_scale must be finite and positive')
             if not math.isfinite(dropout) or not 0 <= dropout < 1:
                 raise ValueError('dropout must be in [0,1)')
-            member_width = _positive_int(config.get('d_block', 384) if widths[i] is None else widths[i], 'width')
-            act = _activation_name(config.get('activation', 'relu') if activations[i] is None else activations[i])
-            self.specs.append({'n_blocks': _positive_int(config.get('n_blocks', 1), 'n_blocks'),
-                               'width': member_width, 'dropout': dropout, 'd_embedding': dim,
-                               'init_scale': scale, 'activation': act})
+            member_width = _positive_int(
+                config.get('d_block', 384) if widths[i] is None else widths[i], 'width'
+            )
+            act = _activation_name(
+                config.get('activation', 'relu') if activations[i] is None else activations[i]
+            )
+            self.specs.append(
+                {
+                    'n_blocks': _positive_int(config.get('n_blocks', 1), 'n_blocks'),
+                    'width': member_width,
+                    'dropout': dropout,
+                    'd_embedding': dim,
+                    'init_scale': scale,
+                    'activation': act,
+                }
+            )
             config['d_block'], config['activation'] = member_width, act
         has_embeddings = [s['d_embedding'] > 0 for s in self.specs]
         if any(has_embeddings) and not all(has_embeddings):
             raise ValueError('A pack cannot mix models with and without feature embeddings')
-        required = {'n_blocks': max(s['n_blocks'] for s in self.specs),
-                    'width': max(s['width'] for s in self.specs),
-                    'd_embedding': max(s['d_embedding'] for s in self.specs)}
+        required = {
+            'n_blocks': max(s['n_blocks'] for s in self.specs),
+            'width': max(s['width'] for s in self.specs),
+            'd_embedding': max(s['d_embedding'] for s in self.specs),
+        }
         self.shape_bounds = required | ({} if shape_bounds is None else copy.deepcopy(shape_bounds))
         if set(self.shape_bounds) != set(required):
             raise ValueError('shape_bounds keys must be n_blocks, width and d_embedding')
@@ -196,19 +234,40 @@ class PackedMLP(nn.Module):
             bound = self.shape_bounds[key]
             if isinstance(bound, bool) or not isinstance(bound, int) or bound < minimum:
                 raise ValueError(f'shape_bounds[{key}] is smaller than a model requires')
-        depth, max_width, max_dim = (self.shape_bounds[k] for k in ('n_blocks', 'width', 'd_embedding'))
-        self.embeddings = _PackedEmbeddings(self.specs, n_features, max_dim) if all(has_embeddings) else None
-        inputs = [n_features * s['d_embedding'] if s['d_embedding'] else n_features for s in self.specs]
+        depth, max_width, max_dim = (
+            self.shape_bounds[k] for k in ('n_blocks', 'width', 'd_embedding')
+        )
+        self.embeddings = (
+            _PackedEmbeddings(self.specs, n_features, max_dim) if all(has_embeddings) else None
+        )
+        inputs = [
+            n_features * s['d_embedding'] if s['d_embedding'] else n_features for s in self.specs
+        ]
         member_widths = [s['width'] for s in self.specs]
         first_max_in = n_features * max_dim if self.embeddings is not None else n_features
-        self.blocks = nn.ModuleList([_PackedLinear(inputs if i == 0 else member_widths, member_widths,
-                                                  first_max_in if i == 0 else max_width, max_width)
-                                     for i in range(depth)])
+        self.blocks = nn.ModuleList(
+            [
+                _PackedLinear(
+                    inputs if i == 0 else member_widths,
+                    member_widths,
+                    first_max_in if i == 0 else max_width,
+                    max_width,
+                )
+                for i in range(depth)
+            ]
+        )
         self.head = _PackedLinear(member_widths, [d_out] * self.n_models, max_width, d_out)
-        self.register_buffer('depths', torch.tensor([s['n_blocks'] for s in self.specs], dtype=torch.int64))
-        self.register_buffer('keep_probabilities', torch.tensor([1.0 - s['dropout'] for s in self.specs])[:, None, None])
-        self._activation_groups = [(name, tuple(i for i, spec in enumerate(self.specs) if spec['activation'] == name))
-                                   for name in dict.fromkeys(s['activation'] for s in self.specs)]
+        self.register_buffer(
+            'depths', torch.tensor([s['n_blocks'] for s in self.specs], dtype=torch.int64)
+        )
+        self.register_buffer(
+            'keep_probabilities',
+            torch.tensor([1.0 - s['dropout'] for s in self.specs])[:, None, None],
+        )
+        self._activation_groups = [
+            (name, tuple(i for i, spec in enumerate(self.specs) if spec['activation'] == name))
+            for name in dict.fromkeys(s['activation'] for s in self.specs)
+        ]
 
     def forward(self, x: Tensor) -> Tensor:
         if x.ndim == 2:
@@ -225,17 +284,24 @@ class PackedMLP(nn.Module):
                 activated = torch.empty_like(output)
                 for name, members in self._activation_groups:
                     index = torch.tensor(members, device=x.device)
-                    activated = activated.index_copy(0, index, _activate(output.index_select(0, index), name))
+                    activated = activated.index_copy(
+                        0, index, _activate(output.index_select(0, index), name)
+                    )
                 output = activated
             # Re-mask after activation: sigmoid, for example, maps padded zeros to 0.5.
             output = output * block.output_mask
             if self.training:
                 keep = self.keep_probabilities
                 output = output * torch.empty_like(output).bernoulli_(keep.expand_as(output)) / keep
-            x = output if layer == 0 else torch.where((self.depths > layer)[:, None, None], output, x)
+            x = (
+                output
+                if layer == 0
+                else torch.where((self.depths > layer)[:, None, None], output, x)
+            )
         return self.head(x)
 
     def parameter_count(self, i: int | None = None, logical: bool = True) -> int:
+        """Count useful model parameters, or allocated padded tensors if requested."""
         if i is not None and not 0 <= i < self.n_models:
             raise IndexError('A model index is out of range')
         if not logical:
@@ -246,7 +312,7 @@ class PackedMLP(nn.Module):
         for spec in specs:
             depth, width, dim = (spec[k] for k in ('n_blocks', 'width', 'd_embedding'))
             inputs = self.n_features * dim if dim else self.n_features
-            total += (self.n_features * (4 * dim - 2) if dim else 0)
+            total += self.n_features * (4 * dim - 2) if dim else 0
             total += width * inputs + width + (depth - 1) * (width * width + width)
             total += self.d_out * (width + 1)
         return total
@@ -255,8 +321,10 @@ class PackedMLP(nn.Module):
         if self.embeddings is None:
             return torch.arange(self.n_features, device=device)
         dim, max_dim = spec['d_embedding'], self.shape_bounds['d_embedding']
-        return (torch.arange(self.n_features, device=device)[:, None] * max_dim
-                + torch.arange(dim, device=device)[None]).flatten()
+        return (
+            torch.arange(self.n_features, device=device)[:, None] * max_dim
+            + torch.arange(dim, device=device)[None]
+        ).flatten()
 
     @torch.no_grad()
     def export_member(self, i: int) -> nn.Module:
@@ -269,7 +337,9 @@ class PackedMLP(nn.Module):
         if member.embeddings is not None:
             dim = spec['d_embedding']
             for name in ('weight', 'bias'):
-                getattr(member.embeddings, name).copy_(getattr(self.embeddings, name)[i, :, :dim - 1])
+                getattr(member.embeddings, name).copy_(
+                    getattr(self.embeddings, name)[i, :, : dim - 1]
+                )
             for name in ('affine_weight', 'affine_bias'):
                 getattr(member.embeddings, name).copy_(getattr(self.embeddings, name)[i, :, :dim])
         width = spec['width']
@@ -287,7 +357,11 @@ class PackedMLP(nn.Module):
     def load_member(self, i: int, member: nn.Module) -> None:
         if not 0 <= i < self.n_models:
             raise IndexError('A model index is out of range')
-        if member.spec != self.specs[i] or member.n_features != self.n_features or member.d_out != self.d_out:
+        if (
+            member.spec != self.specs[i]
+            or member.n_features != self.n_features
+            or member.d_out != self.d_out
+        ):
             raise ValueError('The exported model does not match the destination specification')
         for parameter in self.parameters():
             parameter[i].zero_()
@@ -295,14 +369,18 @@ class PackedMLP(nn.Module):
         if self.embeddings is not None:
             dim = spec['d_embedding']
             for name in ('weight', 'bias'):
-                getattr(self.embeddings, name)[i, :, :dim - 1].copy_(getattr(member.embeddings, name))
+                getattr(self.embeddings, name)[i, :, : dim - 1].copy_(
+                    getattr(member.embeddings, name)
+                )
             for name in ('affine_weight', 'affine_bias'):
                 getattr(self.embeddings, name)[i, :, :dim].copy_(getattr(member.embeddings, name))
         inputs = self._first_input_indices(spec, self.head.weight.device)
         for layer, source in enumerate(member.blocks):
             destination = self.blocks[layer]
             if layer == 0:
-                destination.weight[i, :width].index_copy_(1, inputs, source.weight.to(destination.weight))
+                destination.weight[i, :width].index_copy_(
+                    1, inputs, source.weight.to(destination.weight)
+                )
             else:
                 destination.weight[i, :width, :width].copy_(source.weight)
             destination.bias[i, :width].copy_(source.bias)
@@ -310,14 +388,21 @@ class PackedMLP(nn.Module):
         self.head.bias[i].copy_(member.head.bias)
 
     @classmethod
-    def from_members(cls, members: list[nn.Module], *, shape_bounds: dict | None = None) -> 'PackedMLP':
+    def from_members(
+        cls, members: list[nn.Module], *, shape_bounds: dict | None = None
+    ) -> 'PackedMLP':
         if not members:
             raise ValueError('At least one exported model is required')
         first = members[0]
         with torch.random.fork_rng(devices=[]), torch.device('cpu'):
-            pack = cls([m.hyperparameters for m in members], n_features=first.n_features, d_out=first.d_out,
-                       width=[m.spec['width'] for m in members],
-                       activation=[m.spec['activation'] for m in members], shape_bounds=shape_bounds)
+            pack = cls(
+                [m.hyperparameters for m in members],
+                n_features=first.n_features,
+                d_out=first.d_out,
+                width=[m.spec['width'] for m in members],
+                activation=[m.spec['activation'] for m in members],
+                shape_bounds=shape_bounds,
+            )
         pack.to(next(first.parameters()))
         for i, member in enumerate(members):
             pack.load_member(i, member)
@@ -325,15 +410,25 @@ class PackedMLP(nn.Module):
 
     @torch.no_grad()
     def subset(self, indices: Tensor | list[int]) -> 'PackedMLP':
+        """Drop finished members without changing the surviving tensor layout."""
         index = _indices(indices, self.n_models, self.head.weight.device)
         ids = index.tolist()
         with torch.random.fork_rng(devices=[]), torch.device('cpu'):
-            result = type(self)([self.hyperparameters[i] for i in ids], n_features=self.n_features,
-                                d_out=self.d_out, width=[self.specs[i]['width'] for i in ids],
-                                activation=[self.specs[i]['activation'] for i in ids], shape_bounds=self.shape_bounds)
+            result = type(self)(
+                [self.hyperparameters[i] for i in ids],
+                n_features=self.n_features,
+                d_out=self.d_out,
+                width=[self.specs[i]['width'] for i in ids],
+                activation=[self.specs[i]['activation'] for i in ids],
+                shape_bounds=self.shape_bounds,
+            )
         result.to(self.head.weight)
-        result.load_state_dict({name: value.index_select(0, index.to(value.device)).clone()
-                                for name, value in self.state_dict().items()})
+        result.load_state_dict(
+            {
+                name: value.index_select(0, index.to(value.device)).clone()
+                for name, value in self.state_dict().items()
+            }
+        )
         return result.train(self.training)
 
 
@@ -364,28 +459,38 @@ class PackedMuonAdamW(torch.optim.Optimizer):
             raise ValueError('Provide one optimizer configuration per model')
         if muon_dtype not in ('bfloat16', 'float32', torch.bfloat16, torch.float32):
             raise ValueError('muon_dtype must be bfloat16 or float32')
-        self.muon_dtype = torch.bfloat16 if muon_dtype in ('bfloat16', torch.bfloat16) else torch.float32
+        self.muon_dtype = (
+            torch.bfloat16 if muon_dtype in ('bfloat16', torch.bfloat16) else torch.float32
+        )
         self.model = model
         self.hyperparameters = copy.deepcopy(hps)
         settings = [hp.get('optimizer', {}) for hp in hps]
         parameter = next(model.parameters())
+
         def values(name, default=None):
             raw = [s[name] if default is None else s.get(name, default) for s in settings]
             if any(not math.isfinite(float(v)) or float(v) < 0 for v in raw):
                 raise ValueError(f'{name} must be finite and nonnegative')
             return torch.tensor(raw, device=parameter.device, dtype=parameter.dtype)
+
         adam_lr, muon_lr, decay = (values(k) for k in ('adamw_lr', 'muon_lr', 'weight_decay'))
         groups = []
         for name, p in model.named_parameters():
             is_muon = name.startswith('blocks.') and name.endswith('.weight')
             skip_decay = name.endswith('bias') or name == 'embeddings.weight'
-            group = {'params': [p], 'name': name, 'algorithm': 'muon' if is_muon else 'adamw',
-                     'lr': (muon_lr if is_muon else adam_lr).clone(),
-                     'weight_decay': torch.zeros_like(decay) if skip_decay else decay.clone()}
+            group = {
+                'params': [p],
+                'name': name,
+                'algorithm': 'muon' if is_muon else 'adamw',
+                'lr': (muon_lr if is_muon else adam_lr).clone(),
+                'weight_decay': torch.zeros_like(decay) if skip_decay else decay.clone(),
+            }
             if is_muon:
                 layer = int(name.split('.')[1])
                 linear = model.blocks[layer]
-                group['update_scale'] = (linear.output_sizes / linear.input_sizes).clamp_min(1).sqrt().to(p)
+                group['update_scale'] = (
+                    (linear.output_sizes / linear.input_sizes).clamp_min(1).sqrt().to(p)
+                )
             groups.append(group)
         super().__init__(groups, defaults={})
 
@@ -401,29 +506,36 @@ class PackedMuonAdamW(torch.optim.Optimizer):
         if active_mask is not None and not active.any().item():
             return
         for group in self.param_groups:
-            p = group['params'][0]
-            if p.grad is None:
+            parameter = group['params'][0]
+            if parameter.grad is None:
                 continue
-            if p.grad.is_sparse:
+            if parameter.grad.is_sparse:
                 raise RuntimeError('Sparse gradients are not supported')
-            mask = active.view(-1, *([1] * (p.ndim - 1)))
-            gradient = torch.where(mask, p.grad, 0.0)
-            view = lambda value: value.view(-1, *([1] * (p.ndim - 1)))
+            mask = active.view(-1, *([1] * (parameter.ndim - 1)))
+            gradient = torch.where(mask, parameter.grad, 0.0)
+
+            def view(value):
+                # Broadcast a vector of per-model settings over this parameter.
+                return value.view(-1, *([1] * (parameter.ndim - 1)))
+
             lr, decay = view(group['lr']), view(group['weight_decay'])
-            state = self.state[p]
+            state = self.state[parameter]
             if group['algorithm'] == 'muon':
                 if not state:
-                    state['momentum_buffer'] = torch.zeros_like(p)
+                    state['momentum_buffer'] = torch.zeros_like(parameter)
                 momentum = state['momentum_buffer']
                 updated = torch.lerp(momentum, gradient, 0.05)
                 momentum.copy_(torch.where(mask, updated, momentum))
                 direction = torch.where(mask, torch.lerp(gradient, updated, 0.95), 0.0)
                 direction = muon_orthogonalize(direction, dtype=self.muon_dtype)
-                delta = direction.to(p.dtype) * view(group['update_scale']) * lr
+                delta = direction.to(parameter.dtype) * view(group['update_scale']) * lr
             else:
                 if not state:
-                    state['step'] = torch.zeros(self.model.n_models, dtype=torch.int64, device=p.device)
-                    state['exp_avg'], state['exp_avg_sq'] = torch.zeros_like(p), torch.zeros_like(p)
+                    state['step'] = torch.zeros(
+                        self.model.n_models, dtype=torch.int64, device=parameter.device
+                    )
+                    state['exp_avg'] = torch.zeros_like(parameter)
+                    state['exp_avg_sq'] = torch.zeros_like(parameter)
                 state['step'].add_(active.to(torch.int64))
                 first, second = state['exp_avg'], state['exp_avg_sq']
                 next_first = torch.lerp(first, gradient, 0.1)
@@ -433,30 +545,48 @@ class PackedMuonAdamW(torch.optim.Optimizer):
                 # MPS has no float64 tensors. Compute the small vector of Adam
                 # bias corrections on CPU in float64, then return it to MPS.
                 clocks = state['step'].clamp_min(1)
-                if p.device.type == 'mps':
+                if parameter.device.type == 'mps':
                     clocks = clocks.cpu()
                 clocks = clocks.to(torch.float64)
-                correction1 = view((1 - 0.9 ** clocks).to(device=p.device, dtype=p.dtype))
-                correction2 = view((1 - 0.999 ** clocks).sqrt().to(device=p.device, dtype=p.dtype))
+                correction1 = view(
+                    (1 - 0.9**clocks).to(device=parameter.device, dtype=parameter.dtype)
+                )
+                correction2 = view(
+                    (1 - 0.999**clocks).sqrt().to(device=parameter.device, dtype=parameter.dtype)
+                )
                 denominator = second.sqrt() / correction2 + 1e-8
                 delta = (first / denominator) * (lr / correction1)
-            p.copy_(torch.where(mask, p * (1 - lr * decay) - delta, p))
+            parameter.copy_(torch.where(mask, parameter * (1 - lr * decay) - delta, parameter))
 
     def subset(self, indices: Tensor | list[int], new_model: PackedMLP) -> 'PackedMuonAdamW':
         reference = next(self.model.parameters())
         index = _indices(indices, self.model.n_models, reference.device)
         if new_model.n_models != len(index):
             raise ValueError('The new model must contain the selected members')
-        if new_model.shape_bounds != self.model.shape_bounds or new_model.specs != [self.model.specs[i] for i in index.tolist()]:
-            raise ValueError('The destination pack must preserve the selected specifications and padding bounds')
-        result = type(self)(new_model, [self.hyperparameters[i] for i in index.tolist()], self.muon_dtype)
+        if new_model.shape_bounds != self.model.shape_bounds or new_model.specs != [
+            self.model.specs[i] for i in index.tolist()
+        ]:
+            raise ValueError(
+                'The destination pack must preserve the selected specifications and padding bounds'
+            )
+        result = type(self)(
+            new_model, [self.hyperparameters[i] for i in index.tolist()], self.muon_dtype
+        )
         for old_group, new_group in zip(self.param_groups, result.param_groups, strict=True):
             if old_group['name'] != new_group['name']:
                 raise ValueError('The destination model has a different parameter structure')
             old_parameter, new_parameter = old_group['params'][0], new_group['params'][0]
             for key, value in old_group.items():
                 if key != 'params':
-                    new_group[key] = value.index_select(0, index.to(value.device)).clone().to(new_parameter.device) if isinstance(value, Tensor) else copy.deepcopy(value)
+                    if isinstance(value, Tensor):
+                        selected_value = value.index_select(0, index.to(value.device)).clone()
+                        new_group[key] = selected_value.to(new_parameter.device)
+                    else:
+                        new_group[key] = copy.deepcopy(value)
             for key, value in self.state.get(old_parameter, {}).items():
-                result.state[new_parameter][key] = value.index_select(0, index.to(value.device)).clone().to(new_parameter.device) if isinstance(value, Tensor) else copy.deepcopy(value)
+                if isinstance(value, Tensor):
+                    selected_value = value.index_select(0, index.to(value.device)).clone()
+                    result.state[new_parameter][key] = selected_value.to(new_parameter.device)
+                else:
+                    result.state[new_parameter][key] = copy.deepcopy(value)
         return result

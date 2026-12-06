@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-12-06T19:23:47.512344+00:00",
+  "device": "cuda",
+  "python": "3.13.16",
+  "torch": "2.7.1+cu126",
+  "numpy": "2.2.6",
+  "sklearn": "1.6.1",
+  "manifests": [
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-10/inputs-complete.json",
+      "files_checked": 3
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-10/experiment-complete.json",
+      "files_checked": 5
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-10/upstream/main-complete.json",
+      "files_checked": 5
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-10/upstream/seed-11-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-10/upstream/seed-12-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-10/upstream/seed-13-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-10/own_relu/main-complete.json",
+      "files_checked": 5
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-10/own_relu/seed-11-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-10/own_relu/seed-12-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-10/own_relu/seed-13-complete.json",
+      "files_checked": 4
+    }
+  ],
+  "predictions": [
+    {
+      "method": "upstream",
+      "seed": 11,
+      "rows": 4128,
+      "recorded_rmse": 0.42360505000555604,
+      "recomputed_rmse": 0.42360505000555604,
+      "replayed_rmse": 0.42360505000555604,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "upstream",
+      "seed": 12,
+      "rows": 4128,
+      "recorded_rmse": 0.4196884204219515,
+      "recomputed_rmse": 0.4196884204219515,
+      "replayed_rmse": 0.4196884204219515,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "upstream",
+      "seed": 13,
+      "rows": 4128,
+      "recorded_rmse": 0.42246386438620437,
+      "recomputed_rmse": 0.42246386438620437,
+      "replayed_rmse": 0.42246386438620437,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "own_relu",
+      "seed": 11,
+      "rows": 4128,
+      "recorded_rmse": 0.4208694391682957,
+      "recomputed_rmse": 0.4208694391682957,
+      "replayed_rmse": 0.4208694391682957,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "own_relu",
+      "seed": 12,
+      "rows": 4128,
+      "recorded_rmse": 0.4184282793524997,
+      "recomputed_rmse": 0.4184282793524997,
+      "replayed_rmse": 0.4184282793524997,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "own_relu",
+      "seed": 13,
+      "rows": 4128,
+      "recorded_rmse": 0.42454423622293436,
+      "recomputed_rmse": 0.42454423622293436,
+      "replayed_rmse": 0.42454423622293436,
+      "replay_rmse_delta": 0.0,
+      "replay_max_abs_difference": 0.0,
+      "replay_within_tolerance": true
+    }
+  ],
+  "fingerprint": "c0fa4ecc878795dd6992fd88ed055067a8d3215b9906bc0a6733b363e3ec6f2c",
+  "quick": false,
+  "run_dir": "/content/tabpack_full_comparison_20261206/results/full_comparison_20261206/main-10",
+  "source_files_checked": 21,
+  "canonical_data_files_checked": 8,
+  "prediction_atol": 1e-06,
+  "comparison": {
+    "quality_differences": [
+      -0.002735610837260316,
+      -0.00126014106945177,
+      0.0020803718367299884
+    ],
+    "mean_rmse_gap": -0.000638460023327366
+  },
+  "prediction_files_checked": 6,
+  "expected_prediction_files": 6
+}

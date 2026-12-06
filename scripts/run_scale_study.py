@@ -28,19 +28,32 @@ def main():
     parser.add_argument('--threads', type=int, default=4)
     parser.add_argument('--output', type=Path, help='Optional dedicated output directory')
     args = parser.parse_args()
-    if len(set(args.models)) != len(args.models) or len(set(args.main_seeds)) != len(args.main_seeds):
+    if len(set(args.models)) != len(args.models) or len(set(args.main_seeds)) != len(
+        args.main_seeds
+    ):
         parser.error('Models and main seeds must be unique')
     if min(args.main_seeds) < 0 or args.evaluation_seeds < 1 or args.threads < 1:
         parser.error('Seeds and counts must be nonnegative / positive')
     if set(args.main_seeds) & set(range(1, args.evaluation_seeds + 1)):
         parser.error('Initial selection seeds must not overlap retraining seeds')
 
-    config = {'models': args.models, 'main_seeds': args.main_seeds,
-              'evaluation_seeds': args.evaluation_seeds, 'device': args.device,
-              'threads': args.threads,
-              'source_sha256': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in (
-                  'scripts/run_scale_study.py', 'scripts/run_colab_reproduction.py',
-                  'src/seminar_tabpack.py', 'vendor/SOURCE.json', 'data/california/SOURCE.json')}}
+    config = {
+        'models': args.models,
+        'main_seeds': args.main_seeds,
+        'evaluation_seeds': args.evaluation_seeds,
+        'device': args.device,
+        'threads': args.threads,
+        'source_sha256': {
+            name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+            for name in (
+                'scripts/run_scale_study.py',
+                'scripts/run_colab_reproduction.py',
+                'src/seminar_tabpack.py',
+                'vendor/SOURCE.json',
+                'data/california/SOURCE.json',
+            )
+        },
+    }
     fingerprint = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()[:20]
     args.output = (args.output or ROOT / 'results/scale_study' / fingerprint).resolve()
     lock_path = ROOT / 'results/.scale_study.lock'
@@ -72,36 +85,60 @@ def run_study(args, config):
         with table.open(newline='', encoding='utf-8') as stream:
             for row in csv.DictReader(stream):
                 key = (int(row['main_seed']), int(row['n_models']))
-                if key in rows_by_cell or key[0] not in args.main_seeds or key[1] not in args.models:
+                if (
+                    key in rows_by_cell
+                    or key[0] not in args.main_seeds
+                    or key[1] not in args.models
+                ):
                     raise ValueError('Existing table has duplicate or unexpected cells')
                 rows_by_cell[key] = row
     rows = []
     for main_seed in args.main_seeds:
         for n_models in args.models:
-            command = [sys.executable, str(ROOT / 'scripts/run_colab_reproduction.py'),
-                       '--n-models', str(n_models), '--main-seed', str(main_seed),
-                       '--evaluation-seeds', str(args.evaluation_seeds),
-                       '--device', args.device, '--threads', str(args.threads),
-                       '--result-pointer', str(args.output / 'completed_run.json')]
+            command = [
+                sys.executable,
+                str(ROOT / 'scripts/run_colab_reproduction.py'),
+                '--n-models',
+                str(n_models),
+                '--main-seed',
+                str(main_seed),
+                '--evaluation-seeds',
+                str(args.evaluation_seeds),
+                '--device',
+                args.device,
+                '--threads',
+                str(args.threads),
+                '--result-pointer',
+                str(args.output / 'completed_run.json'),
+            ]
             print(f'Running {n_models} models, selection seed {main_seed}', flush=True)
             subprocess.run(command, cwd=ROOT, check=True)
             latest = json.loads((args.output / 'completed_run.json').read_text())
             directory = Path(latest['run_dir'])
             config = json.loads((directory / 'config.json').read_text())
             summary = json.loads((directory / 'summary.json').read_text())
-            if (config['n_models'] != n_models or config['main_seed'] != main_seed
-                    or summary['status'] != 'passed' or summary['quick_test']
-                    or len(summary['test_rmse_by_seed']) != args.evaluation_seeds):
+            if (
+                config['n_models'] != n_models
+                or config['main_seed'] != main_seed
+                or summary['status'] != 'passed'
+                or summary['quick_test']
+                or len(summary['test_rmse_by_seed']) != args.evaluation_seeds
+            ):
                 raise ValueError(f'Incomplete or mismatched run: {directory}')
-            row = {'n_models': n_models, 'main_seed': main_seed,
-                         'mean_rmse': summary['test_rmse_mean'],
-                         'conditional_sd': summary['test_rmse_std_ddof0'],
-                         'main_seconds': summary['main']['wall_seconds'],
-                         'peak_allocated_mib': summary['main']['peak_cuda_allocated_mib'],
-                         'peak_reserved_mib': summary['main']['peak_cuda_reserved_mib'],
-                         'end_mps_current_allocated_mib': summary['main'].get('end_mps_current_allocated_mib'),
-                         'end_mps_driver_allocated_mib': summary['main'].get('end_mps_driver_allocated_mib'),
-                         'run_directory': str(directory)}
+            row = {
+                'n_models': n_models,
+                'main_seed': main_seed,
+                'mean_rmse': summary['test_rmse_mean'],
+                'conditional_sd': summary['test_rmse_std_ddof0'],
+                'main_seconds': summary['main']['wall_seconds'],
+                'peak_allocated_mib': summary['main']['peak_cuda_allocated_mib'],
+                'peak_reserved_mib': summary['main']['peak_cuda_reserved_mib'],
+                'end_mps_current_allocated_mib': summary['main'].get(
+                    'end_mps_current_allocated_mib'
+                ),
+                'end_mps_driver_allocated_mib': summary['main'].get('end_mps_driver_allocated_mib'),
+                'run_directory': str(directory),
+            }
             rows.append(row)
             rows_by_cell[(main_seed, n_models)] = row
             # Persist every completed cell; if Colab disconnects, individual runs resume.
@@ -122,7 +159,9 @@ def run_study(args, config):
         print(f'\nPaired differences versus {reference} models (negative favors alternative):')
         lookup = {(r['main_seed'], r['n_models']): r['mean_rmse'] for r in rows}
         for n_models in args.models[1:]:
-            diffs = [lookup[(seed, n_models)] - lookup[(seed, reference)] for seed in args.main_seeds]
+            diffs = [
+                lookup[(seed, n_models)] - lookup[(seed, reference)] for seed in args.main_seeds
+            ]
             print(f'{n_models:2d}: mean {statistics.mean(diffs):+.6f}; per selection {diffs}')
 
 

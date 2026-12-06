@@ -11,10 +11,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INPUT_NAME = 'tabpack-higgs-additional-input-20261130.zip'
 FILES = (
-    'src/higgs_experiment.py', 'src/seminar_tabpack.py',
-    'scripts/run_higgs.py', 'scripts/run_colab_reproduction.py',
-    'scripts/execute_higgs_additional.py', 'scripts/verify_higgs_additional.py',
-    'requirements.txt', 'docs/HIGGS_ADDITIONAL_PROTOCOL.md', 'vendor/SOURCE.json',
+    'src/higgs_experiment.py',
+    'src/seminar_tabpack.py',
+    'scripts/run_higgs.py',
+    'scripts/run_colab_reproduction.py',
+    'scripts/execute_higgs_additional.py',
+    'scripts/verify_higgs_additional.py',
+    'requirements.txt',
+    'docs/HIGGS_ADDITIONAL_PROTOCOL.md',
+    'vendor/SOURCE.json',
 )
 
 
@@ -25,9 +30,14 @@ def sha256(data: bytes) -> str:
 def source_files() -> dict[str, bytes]:
     paths = {ROOT / name for name in FILES}
     for directory in ('vendor/tabpack', 'data/higgs'):
-        paths.update(path for path in (ROOT / directory).rglob('*')
-                     if path.is_file() and '__pycache__' not in path.parts
-                     and '.git' not in path.parts and path.suffix != '.pyc')
+        paths.update(
+            path
+            for path in (ROOT / directory).rglob('*')
+            if path.is_file()
+            and '__pycache__' not in path.parts
+            and '.git' not in path.parts
+            and path.suffix != '.pyc'
+        )
     if any(path.is_symlink() for path in paths):
         raise ValueError('Input files must not be symlinks')
     return {str(path.relative_to(ROOT)): path.read_bytes() for path in sorted(paths)}
@@ -51,6 +61,7 @@ def build() -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     # Fixed timestamps and permissions make repeated builds byte-identical.
     import io
+
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=1) as archive:
         for name, contents in sorted(payload.items()):
@@ -60,7 +71,9 @@ def build() -> None:
             archive.writestr(info, contents, compress_type=zipfile.ZIP_DEFLATED, compresslevel=1)
     data = buffer.getvalue()
     if destination.exists() and destination.read_bytes() != data:
-        raise FileExistsError(f'Existing input archive differs; preserve it and choose a new run label: {destination}')
+        raise FileExistsError(
+            f'Existing input archive differs; preserve it and choose a new run label: {destination}'
+        )
     destination.write_bytes(data)
     expected_sha = sha256(data)
     with zipfile.ZipFile(destination) as archive:
@@ -104,7 +117,8 @@ print('GPU:', torch.cuda.get_device_name(), '| PyTorch:', torch.__version__)
 subprocess.run([str(PYTHON), '-c', check], check=True)
 print('Изолированное окружение готово:', SESSION)
 '''
-    upload = '''from google.colab import files
+    upload = (
+        '''from google.colab import files
 
 INPUT_NAME = __INPUT_NAME__
 INPUT_SHA256 = __INPUT_SHA__
@@ -148,7 +162,12 @@ with zipfile.ZipFile(INPUT) as archive:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(archive.read(name))
 print('Проверены и распакованы', len(hashes), 'файлов:', WORK)
-'''.replace('__INPUT_NAME__', repr(INPUT_NAME)).replace('__INPUT_SHA__', repr(expected_sha)).replace('__INPUT_BYTES__', str(len(data)))
+'''.replace(
+            '__INPUT_NAME__', repr(INPUT_NAME)
+        )
+        .replace('__INPUT_SHA__', repr(expected_sha))
+        .replace('__INPUT_BYTES__', str(len(data)))
+    )
     config = '''# Явно задайте окно запуска в UTC. Даты не обновляются автоматически.
 # Пример исходного часового блока: 09:55 UTC = 12:55 Москвы.
 DEADLINE_UTC = '2026-11-30T09:55:00Z'
@@ -221,7 +240,10 @@ files.download(str(ARCHIVE))
 print('После скачивания сохраните показанный SHA-256 и проверьте архив локально.')
 '''
     cells = [
-        cell('markdown', 'intro', '''# Higgs: дополнительная пара N=16 и N=64
+        cell(
+            'markdown',
+            'intro',
+            '''# Higgs: дополнительная пара N=16 и N=64
 
 Основная гипотеза проекта — влияние числа начальных кандидатов TabPack.
 Этот блок добавляет **один независимый seed отбора 10**; после каждого отбора
@@ -235,35 +257,81 @@ print('После скачивания сохраните показанный S
 36 минут чистого обучения плюс установка, проверки и сохранение; время нового
 seed может отличаться. При истечении дедлайна частичный запуск не становится
 завершённым исследованием.
-'''),
-        cell('markdown', 'setup-title', '## 1. Подключить T4 и установить отдельное окружение\n\nВыберите **Среда выполнения → Сменить тип → T4 GPU**. Прямые зависимости закреплены; транзитивные версии запишутся в `pip-freeze.txt`.\n'),
+''',
+        ),
+        cell(
+            'markdown',
+            'setup-title',
+            '## 1. Подключить T4 и установить отдельное окружение\n\nВыберите **Среда выполнения → Сменить тип → T4 GPU**. Прямые зависимости закреплены; транзитивные версии запишутся в `pip-freeze.txt`.\n',
+        ),
         cell('code', 'setup', setup),
-        cell('markdown', 'upload-title', '## 2. Загрузить и проверить входной архив\n\nВыберите сопутствующий ZIP. Перед распаковкой проверяются закреплённые SHA-256 и размер, CRC, безопасные пути и полное покрытие манифестом. Для каждой попытки используется отдельная папка.\n'),
+        cell(
+            'markdown',
+            'upload-title',
+            '## 2. Загрузить и проверить входной архив\n\nВыберите сопутствующий ZIP. Перед распаковкой проверяются закреплённые SHA-256 и размер, CRC, безопасные пути и полное покрытие манифестом. Для каждой попытки используется отдельная папка.\n',
+        ),
         cell('code', 'upload', upload),
-        cell('markdown', 'config-title', '## 3. Явно задать временное окно\n\nДля нового дня измените обе даты. Между последним стартом и дедлайном оставьте минимум 45–60 минут; установка выполняется до этого. Смена времени не меняет число seed или критерии остановки.\n'),
+        cell(
+            'markdown',
+            'config-title',
+            '## 3. Явно задать временное окно\n\nДля нового дня измените обе даты. Между последним стартом и дедлайном оставьте минимум 45–60 минут; установка выполняется до этого. Смена времени не меняет число seed или критерии остановки.\n',
+        ),
         cell('code', 'configuration', config),
-        cell('markdown', 'launch-title', '## 4. Запустить один блок\n\nDriver сначала выполняет технический smoke и replay, затем N=16, N=64 и проверку всех шести сохранённых predictors. При дедлайне незавершённый этап сохраняется как частичный. Одновременные GPU-задания не запускайте.\n'),
+        cell(
+            'markdown',
+            'launch-title',
+            '## 4. Запустить один блок\n\nDriver сначала выполняет технический smoke и replay, затем N=16, N=64 и проверку всех шести сохранённых predictors. При дедлайне незавершённый этап сохраняется как частичный. Одновременные GPU-задания не запускайте.\n',
+        ),
         cell('code', 'launch', launch),
-        cell('markdown', 'monitor-title', '## 5. Посмотреть состояние\n\nЯчейку можно выполнять повторно. `incomplete` означает незавершённый блок: изучите ошибку и журналы. `verified` вместе с итоговым `higgs-archive.json` означает готовность к скачиванию, а не сохранение вне Colab.\n'),
+        cell(
+            'markdown',
+            'monitor-title',
+            '## 5. Посмотреть состояние\n\nЯчейку можно выполнять повторно. `incomplete` означает незавершённый блок: изучите ошибку и журналы. `verified` вместе с итоговым `higgs-archive.json` означает готовность к скачиванию, а не сохранение вне Colab.\n',
+        ),
         cell('code', 'monitor', monitor),
-        cell('markdown', 'download-title', '## 6. Скачать только проверенный результат\n\nАрхив содержит точные исходники, данные, веса, предобработку, предсказания, журналы и проверки. Если браузер не скачивает файл, используйте панель **Файлы → меню ZIP → Скачать**. После переноса необходима независимая локальная проверка; до неё блок не закрыт.\n'),
+        cell(
+            'markdown',
+            'download-title',
+            '## 6. Скачать только проверенный результат\n\nАрхив содержит точные исходники, данные, веса, предобработку, предсказания, журналы и проверки. Если браузер не скачивает файл, используйте панель **Файлы → меню ZIP → Скачать**. После переноса необходима независимая локальная проверка; до неё блок не закрыт.\n',
+        ),
         cell('code', 'download', download),
     ]
-    notebook = {'nbformat': 4, 'nbformat_minor': 5,
-                'metadata': {'accelerator': 'GPU', 'colab': {'name': 'TabPack_Higgs_additional.ipynb', 'gpuType': 'T4', 'provenance': []},
-                             'kernelspec': {'name': 'python3', 'display_name': 'Python 3'}, 'language_info': {'name': 'python'}},
-                'cells': cells}
+    notebook = {
+        'nbformat': 4,
+        'nbformat_minor': 5,
+        'metadata': {
+            'accelerator': 'GPU',
+            'colab': {'name': 'TabPack_Higgs_additional.ipynb', 'gpuType': 'T4', 'provenance': []},
+            'kernelspec': {'name': 'python3', 'display_name': 'Python 3'},
+            'language_info': {'name': 'python'},
+        },
+        'cells': cells,
+    }
     notebook_path = ROOT / 'notebooks/TabPack_Higgs_additional.ipynb'
     notebook_path.write_text(json.dumps(notebook, ensure_ascii=False, indent=2) + '\n')
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-    metadata = {'status': 'prepared_not_run', 'archive': INPUT_NAME, 'bytes': len(data),
-                'sha256': expected_sha, 'zip_entries': len(payload), 'input_files': len(sources),
-                'source_manifest_sha256': sha256(manifest_bytes), 'source_commit': commit,
-                'source_sha256': manifest, 'notebook': str(notebook_path.relative_to(ROOT)),
-                'notebook_sha256': sha256(notebook_path.read_bytes()),
-                'note': 'Prepared input and notebook, not evidence of full GPU execution or final delivery.'}
-    (ROOT / 'results/archives/higgs_additional_input_20261130.json').write_text(json.dumps(metadata, indent=2) + '\n')
-    print(json.dumps({key: metadata[key] for key in ('status', 'archive', 'bytes', 'sha256', 'input_files')}))
+    metadata = {
+        'status': 'prepared_not_run',
+        'archive': INPUT_NAME,
+        'bytes': len(data),
+        'sha256': expected_sha,
+        'zip_entries': len(payload),
+        'input_files': len(sources),
+        'source_manifest_sha256': sha256(manifest_bytes),
+        'source_commit': commit,
+        'source_sha256': manifest,
+        'notebook': str(notebook_path.relative_to(ROOT)),
+        'notebook_sha256': sha256(notebook_path.read_bytes()),
+        'note': 'Prepared input and notebook, not evidence of full GPU execution or final delivery.',
+    }
+    (ROOT / 'results/archives/higgs_additional_input_20261130.json').write_text(
+        json.dumps(metadata, indent=2) + '\n'
+    )
+    print(
+        json.dumps(
+            {key: metadata[key] for key in ('status', 'archive', 'bytes', 'sha256', 'input_files')}
+        )
+    )
 
 
 if __name__ == '__main__':

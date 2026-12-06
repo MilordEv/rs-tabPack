@@ -1,5 +1,36 @@
 # Own-versus-author comparison on California Housing
 
+**6 December full comparison is complete and preserved locally.** All three
+archives passed SHA-256, CRC and 79-file manifest checks per archive. All
+18 saved predictors passed independent CPU replay with archived source and
+weights. The [artifact-based report](../reports/full_comparison_20261206/report.md)
+supersedes the historical UI record for the full-repeat comparison.
+
+| Implementation | RMSE, mean ± SD across three selection means | Mean selection + three retrainings, s |
+|---|---:|---:|
+| Author | 0.420578 ± 0.000956 | 242.73 |
+| Own | 0.421196 ± 0.000893 | 269.19 |
+
+Each implementation has three fresh selections and three conditional
+retrainings per selection: 24 training stages across both methods. Own minus
+author mean RMSE is +0.000619; own wins 1/3 full repeats. The mean paired
+time ratio (own / author) is 1.104. These three full repeats provide a
+descriptive comparison; they do not establish statistical equivalence.
+The [preservation record](FULL_COMPARISON_RECOVERY_20261206.md) lists archives,
+checksums and local replay evidence. November 29 and December 5 results
+remain historical and are not pooled into the December 6 series.
+
+**5 December follow-up:** three fresh full selections per implementation and
+three retrainings per selection have completed and passed GPU verification.
+The [new numerical report](../reports/full_comparison_20261205_ui/report.md)
+records all 18 retraining scores and separates between-selection variability.
+The large archive was not transferred before Colab expired. Reconnection
+confirmed an empty runtime, so the GPU weights are lost and cannot be replayed
+locally. A local CPU recovery attempt was stopped before the first epoch completed;
+it produced no completed training stage. This loss led to the separately
+preserved December 6 recovery series above. The November 29 study
+below remains historical.
+
 Experiment date: 29 November 2026. **All eight training stages completed on
 Colab T4; the result archive is now preserved locally and independently
 verified, including CPU replay of all six saved predictors using archived

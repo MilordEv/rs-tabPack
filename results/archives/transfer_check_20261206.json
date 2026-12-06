@@ -1,0 +1,16 @@
+{
+  "status": "verified_local_download",
+  "name": "tabpack-transfer-check-20261206.zip",
+  "bytes": 1048710,
+  "sha256": "6af4ccc588b301398dece0675c1a6ca153af4afee9665764799247d35bbe45e7",
+  "gpu_verified": "Tesla T4, 15360 MiB; CUDA matrix operation passed",
+  "download_attempts": [
+    "google.colab.files.download: no download event within 15 seconds",
+    "Colab Files context menu Download: no download event within 15 seconds"
+  ],
+  "local_download_matches": [
+    "tabpack-transfer-check-20261206.zip"
+  ],
+  "sha256_verified_locally": true,
+  "zip_crc_verified": true
+}

@@ -14,12 +14,16 @@ for item in source['files']:
     target = ROOT / 'vendor/tabpack' / relative
     if target.exists():
         cached = target.read_bytes()
-        cached_digest = hashlib.sha1(b'blob ' + str(len(cached)).encode() + b'\0' + cached).hexdigest()
+        cached_digest = hashlib.sha1(
+            b'blob ' + str(len(cached)).encode() + b'\0' + cached
+        ).hexdigest()
         if len(cached) != item['bytes'] or cached_digest != item['git_blob_sha1']:
             raise FileExistsError(f'Refusing to overwrite modified file: {target}')
         continue
     url = f"https://raw.githubusercontent.com/yandex-research/tabpack/{source['commit']}/{relative.as_posix()}"
-    with urlopen(Request(url, headers={'User-Agent': 'TabPack-Reproduction'}), timeout=60) as response:
+    with urlopen(
+        Request(url, headers={'User-Agent': 'TabPack-Reproduction'}), timeout=60
+    ) as response:
         raw = response.read()
     digest = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
     if len(raw) != item['bytes'] or digest != item['git_blob_sha1']:

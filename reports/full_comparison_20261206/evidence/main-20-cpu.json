@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-12-06T19:59:37.689395+00:00",
+  "device": "cpu",
+  "python": "3.12.13",
+  "torch": "2.7.1",
+  "numpy": "2.2.6",
+  "sklearn": "1.6.1",
+  "manifests": [
+    {
+      "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/full_comparison_20261206/main-20/inputs-complete.json",
+      "files_checked": 3
+    },
+    {
+      "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/full_comparison_20261206/main-20/experiment-complete.json",
+      "files_checked": 5
+    },
+    {
+      "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/full_comparison_20261206/main-20/upstream/main-complete.json",
+      "files_checked": 5
+    },
+    {
+      "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/full_comparison_20261206/main-20/upstream/seed-21-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/full_comparison_20261206/main-20/upstream/seed-22-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/full_comparison_20261206/main-20/upstream/seed-23-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/full_comparison_20261206/main-20/own_relu/main-complete.json",
+      "files_checked": 5
+    },
+    {
+      "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/full_comparison_20261206/main-20/own_relu/seed-21-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/full_comparison_20261206/main-20/own_relu/seed-22-complete.json",
+      "files_checked": 4
+    },
+    {
+      "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/full_comparison_20261206/main-20/own_relu/seed-23-complete.json",
+      "files_checked": 4
+    }
+  ],
+  "predictions": [
+    {
+      "method": "upstream",
+      "seed": 21,
+      "rows": 4128,
+      "recorded_rmse": 0.41964381087405156,
+      "recomputed_rmse": 0.41964381087405156,
+      "replayed_rmse": 0.4196438088584016,
+      "replay_rmse_delta": -2.0156499802581607e-09,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "upstream",
+      "seed": 22,
+      "rows": 4128,
+      "recorded_rmse": 0.4187974804119686,
+      "recomputed_rmse": 0.4187974804119686,
+      "replayed_rmse": 0.4187974813670327,
+      "replay_rmse_delta": 9.55064083374424e-10,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "upstream",
+      "seed": 23,
+      "rows": 4128,
+      "recorded_rmse": 0.42085371946373606,
+      "recomputed_rmse": 0.42085371946373606,
+      "replayed_rmse": 0.4208537242962537,
+      "replay_rmse_delta": 4.8325176082997245e-09,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "own_relu",
+      "seed": 21,
+      "rows": 4128,
+      "recorded_rmse": 0.42120135291504973,
+      "recomputed_rmse": 0.42120135291504973,
+      "replayed_rmse": 0.42120135532901964,
+      "replay_rmse_delta": 2.413969912851144e-09,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "own_relu",
+      "seed": 22,
+      "rows": 4128,
+      "recorded_rmse": 0.42055418831160163,
+      "recomputed_rmse": 0.42055418831160163,
+      "replayed_rmse": 0.420554188804998,
+      "replay_rmse_delta": 4.933963793085638e-10,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "replay_within_tolerance": true
+    },
+    {
+      "method": "own_relu",
+      "seed": 23,
+      "rows": 4128,
+      "recorded_rmse": 0.4184323090870834,
+      "recomputed_rmse": 0.4184323090870834,
+      "replayed_rmse": 0.4184323114056353,
+      "replay_rmse_delta": 2.318551906022037e-09,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "replay_within_tolerance": true
+    }
+  ],
+  "fingerprint": "a7be7cf89e3927be11569d072a54a6c18cedd16e84aa02b0f2b058f1fef09456",
+  "quick": false,
+  "run_dir": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/full_comparison_20261206/main-20",
+  "source_files_checked": 21,
+  "canonical_data_files_checked": 8,
+  "prediction_atol": 1e-05,
+  "comparison": {
+    "quality_differences": [
+      0.0015575420409981722,
+      0.0017567078996330032,
+      -0.0024214103766526662
+    ],
+    "mean_rmse_gap": 0.00029761318799283637
+  },
+  "prediction_files_checked": 6,
+  "expected_prediction_files": 6
+}

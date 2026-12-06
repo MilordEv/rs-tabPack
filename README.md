@@ -35,15 +35,38 @@ This follow-up block is closed. The presentation is unchanged.
 
 ## Experiment workflows
 
+Current notebooks follow the same linear layout as the team's MLDM-2026 homework:
+question → data → explicit settings → training → verification → tables/plots → export.
+Training code is ordinary Python in `src/` and `scripts/`, without embedded copies
+of those files inside notebook strings. See the [notebook guide](docs/NOTEBOOK_STYLE.md).
+
+Start with [three full implementation comparisons](notebooks/TabPack_full_comparison.ipynb),
+[California model counts](notebooks/TabPack_Tier3.ipynb), or the
+[Higgs N16/N64 follow-up](notebooks/TabPack_Higgs.ipynb).
+Open them from a local checkout. In Colab, upload the notebook and the small
+[`tabpack-notebook-code.zip`](notebooks/tabpack-notebook-code.zip) through Files;
+the notebook verifies its checksum before importing code. No Drive mount or
+GitHub token is needed. Data are fetched in a separate visible step.
+
+Rebuild all eight active notebooks and their matching source ZIP together:
+
+```bash
+python scripts/build_notebooks.py
+```
+
+This builds files only; it does not train models. The pinned upstream source
+must first be present (`python scripts/fetch_upstream.py`). Dated December 5/6
+and Higgs retry notebooks remain historical records, outside the active build.
+
 - [California scale study](docs/SCALE_STUDY.md): 16, 32 and 64 models with
   independent, paired selection seeds, followed by conditional retrainings.
 - [Architecture extension](docs/ARCHITECTURE_STUDY.md): ReLU, GELU, SiLU,
   different widths and a single network selected using validation only.
 - [Activation study at N=16](docs/ACTIVATION_PROTOCOL.md): a bounded
   ReLU/GELU/SiLU experiment with three full selection seeds per activation;
-  [standalone Colab notebook](notebooks/TabPack_activation_study.ipynb).
+  [Colab notebook](notebooks/TabPack_activation_study.ipynb).
 - [Post-hoc ensemble compression](docs/COMPRESSION_PROTOCOL.md): exact 1/2/4-checkpoint subsets of three saved ReLU ensembles, without retraining; [results](docs/COMPRESSION_RESULTS.md).
-- [N=16 width study](docs/WIDTH_PROTOCOL.md): ReLU widths 256/384/512, three matched pool seeds and fresh width-384 controls; [standalone notebook](notebooks/TabPack_width_study.ipynb). All nine trainings, GPU replay and independent local CPU replay passed; [verified results](docs/WIDTH_RESULTS.md) and [report](reports/width_20261129/report.md). The unchanged archive is published in the private [release](https://github.com/MilordEv/rs-tabPack/releases/tag/width-block-2026-11-29); server size and SHA-256 match. This width block is complete.
+- [N=16 width study](docs/WIDTH_PROTOCOL.md): ReLU widths 256/384/512, three matched pool seeds and fresh width-384 controls; [Colab notebook](notebooks/TabPack_width_study.ipynb). All nine trainings, GPU replay and independent local CPU replay passed; [verified results](docs/WIDTH_RESULTS.md) and [report](reports/width_20261129/report.md). The unchanged archive is published in the private [release](https://github.com/MilordEv/rs-tabPack/releases/tag/width-block-2026-11-29); server size and SHA-256 match. This width block is complete.
 - [Higgs Small study](docs/HIGGS_STUDY.md): `python scripts/fetch_higgs_data.py`, then
   `python scripts/run_higgs.py --device cuda --n-models 16`. The data source
   and SHA-256 checksums are in `data/higgs/SOURCE.json`. The completed T4
@@ -66,7 +89,31 @@ provides short, readable cells for the extension and saves an artifact archive.
 
 ## Independent implementation and comparison
 
-The current bounded comparison protocol is [California N=16, three conditional
+**6 December full comparison is complete and preserved locally:** three fresh
+selections per implementation, three retrainings per selection (24 training
+stages). All three archives passed SHA-256, CRC and file-manifest checks;
+all 18 predictors passed independent local CPU replay using archived source
+and weights. The [artifact-based report](reports/full_comparison_20261206/report.md)
+contains the final table and chart: author RMSE 0.420578 ± 0.000956, own RMSE
+0.421196 ± 0.000893 (SD across three selection means). The own implementation
+has lower RMSE in 1/3 repeats; statistical equivalence is not established.
+See the [preservation record](docs/FULL_COMPARISON_RECOVERY_20261206.md) and
+[current notebook](notebooks/TabPack_full_comparison.ipynb); the dated recovery
+notebook remains a historical record.
+
+The [5 December full-repeat comparison](reports/full_comparison_20261205_ui/report.md)
+has completed three fresh selections per implementation with three retrainings
+after each (24 training stages total), with successful GPU verification observed.
+The archive was not transferred before Colab expired; the GPU weights are lost.
+The numerical UI record remains available. A local CPU recovery attempt was stopped before the first epoch completed;
+it produced no completed training stage. This loss led to the separately
+preserved 6 December recovery series above. Its
+[protocol](docs/FULL_COMPARISON_PROTOCOL_20261205.md) and
+[standalone notebook](notebooks/TabPack_full_comparison_20261205.ipynb) record the
+full-repeat procedure. The one-selection protocol below describes the earlier
+bounded experiment.
+
+The earlier bounded comparison protocol is [California N=16, three conditional
 retrainings](docs/COMPARISON_PROTOCOL.md). It uses full fixed splits and a
 common GPU; the notebook defaults below match this reduced-scale protocol. With a compatible
 CUDA environment and the pinned source/data fetched, run from the repository root:
@@ -81,16 +128,17 @@ compares each implementation's independently selected ensemble. Equal integer
 seed labels do not mean identical weights or batch sequences. See the protocol
 for measurement boundaries, operational thresholds and completion checks.
 
-Open [`notebooks/TabPack_comparison.ipynb`](notebooks/TabPack_comparison.ipynb) in Colab, select T4 and run all cells. The notebook compares our implementation with the authors' code. By default `PAPER_MODE=False`: it uses 16 candidates and three conditional retrainings. Setting `PAPER_MODE=True` requests 64 candidates and ten retrainings, outside the current bounded protocol. `RUN_ABLATIONS` is off; enabling it adds activation, width and parameter-matched single-network experiments.
+Open [`notebooks/TabPack_comparison.ipynb`](notebooks/TabPack_comparison.ipynb) locally, or upload it and the matching code ZIP to Colab, then select T4. The notebook compares our implementation with the authors' code. By default `PAPER_MODE=False`: it uses 16 candidates and three conditional retrainings. Setting `PAPER_MODE=True` requests 64 candidates and ten retrainings, outside the current bounded protocol. `RUN_ABLATIONS` is off; enabling it adds activation, width and parameter-matched single-network experiments.
 
 A dedicated [Colab version](notebooks/TabPack_comparison_Colab.ipynb) is available beside it with the same experiment code.
 
-For the HSE cluster, execute the Python code from notebook sections 1 and 2 in a login-server terminal with Python 3.11–3.13, then run the notebook from the same directory in a Slurm GPU allocation. The prepared environment, source and data are reused without internet access. The source command above runs the current 16-candidate protocol; `python scripts/run_comparison.py --paper --device cuda` requests the larger paper-scale experiment. Both implementations must be measured on the same GPU; timings from different GPUs are not directly comparable.
+For the HSE cluster, prepare the isolated environment and download source/data on a login node with Python 3.11–3.13, then open the notebook from that checkout in a Slurm GPU allocation. The prepared environment, source and data are reused without internet access. The source command above runs the current 16-candidate protocol; `python scripts/run_comparison.py --paper --device cuda` requests the larger paper-scale experiment. Both implementations must be measured on the same GPU; timings from different GPUs are not directly comparable.
 
 - `src/tabpack_own.py` — our model and optimizer.
 - `src/own_training.py` — our training and ensemble selection.
 - `scripts/run_comparison.py` — common quality and speed comparison.
-- `scripts/build_comparison_notebook.py` — rebuild the standalone notebook after changing the source.
+- `scripts/build_notebooks.py` — rebuild active notebooks and their matching source ZIP.
+- `src/notebook_tools.py` — environment, script invocation, tables and artifact export.
 - `tests/` — correctness checks, including numerical comparison with the reference.
 
 Run tests with `python -m unittest discover -s tests -v`. The latest local
@@ -101,9 +149,8 @@ ran 26 tests (25 passed, one expected failure); its clean Colab snapshot ran
 25 tests (24 passed, one expected failure), without the later execution-lock test.
 The historical 16 November suite had 18 tests (17 passed, one expected failure).
 These counts refer to different source snapshots. Exact-score tie handling also differs from the reference; see
-the [agent audit](docs/AGENT_AUDIT.md) and experiment log. Rebuild the
-comparison notebook with `python scripts/build_comparison_notebook.py` after
-source changes. Generated comparison runs are ignored by Git; preserve research
+the [agent audit](docs/AGENT_AUDIT.md) and experiment log. Rebuild active
+notebooks with `python scripts/build_notebooks.py` after source changes. Generated comparison runs are ignored by Git; preserve research
 results deliberately. The November 29 same-GPU comparison has completed;
 its archive is preserved locally, its SHA-256 and ZIP integrity verified,
 and all six predictors replayed successfully on CPU using archived source.

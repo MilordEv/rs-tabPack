@@ -49,14 +49,18 @@ def read_json(archive, name):
 
 
 def close(actual, expected, name, tolerance=1e-12):
-    require(np.isfinite(actual) and abs(actual - expected) <= tolerance,
-            f'{name}: recomputed {actual}, recorded {expected}, tolerance {tolerance}')
+    require(
+        np.isfinite(actual) and abs(actual - expected) <= tolerance,
+        f'{name}: recomputed {actual}, recorded {expected}, tolerance {tolerance}',
+    )
 
 
 def safe_name(name):
     p = PurePosixPath(name)
-    require(not p.is_absolute() and '..' not in p.parts and '\\' not in name,
-            f'Unsafe archive path: {name}')
+    require(
+        not p.is_absolute() and '..' not in p.parts and '\\' not in name,
+        f'Unsafe archive path: {name}',
+    )
     require(bool(p.parts) and ':' not in p.parts[0], f'Unsafe archive path: {name}')
     return p
 
@@ -89,9 +93,14 @@ def check_archive(path, expected):
             payload = {info.filename for info in archive.infolist() if not info.is_dir()}
             require(set(listed) == payload - {manifest}, f'Incomplete hash coverage: {path.name}')
             hashes_checked += len(listed)
-    return {'file': path.name, 'bytes': path.stat().st_size, 'sha256': actual,
-            'zip_entries': len(names), 'payload_hashes_checked': hashes_checked,
-            'sha256_crc_and_paths': 'passed'}
+    return {
+        'file': path.name,
+        'bytes': path.stat().st_size,
+        'sha256': actual,
+        'zip_entries': len(names),
+        'payload_hashes_checked': hashes_checked,
+        'sha256_crc_and_paths': 'passed',
+    }
 
 
 def verify_bundle(bundle):
@@ -141,10 +150,18 @@ def california_rows(archive, canonical_y):
             close(value, saved['test_rmse'], prefix)
             close(value, result['test_rmse'], prefix)
             values.append(value)
-            evaluations.append({'dataset': 'California', 'n_models': config['n_models'],
-                                'main_seed': config['main_seed'], 'evaluation_seed': saved['seed'],
-                                'metric': 'RMSE', 'value': value,
-                                'training_seconds': result['wall_seconds'], 'source': prefix})
+            evaluations.append(
+                {
+                    'dataset': 'California',
+                    'n_models': config['n_models'],
+                    'main_seed': config['main_seed'],
+                    'evaluation_seed': saved['seed'],
+                    'metric': 'RMSE',
+                    'value': value,
+                    'training_seconds': result['wall_seconds'],
+                    'source': prefix,
+                }
+            )
         require(len(values) == 3 and config['evaluation_seeds'] == [1, 2, 3], base)
         close(float(np.mean(values)), summary['test_rmse_mean'], base + ' mean')
         close(float(np.std(values)), summary['test_rmse_std_ddof0'], base + ' SD')
@@ -153,11 +170,18 @@ def california_rows(archive, canonical_y):
 
 
 def selection_row(dataset, metric, config, main, values, source):
-    return {'dataset': dataset, 'n_models': config['n_models'],
-            'main_seed': config['main_seed'], 'metric': metric,
-            'mean': float(np.mean(values)), 'conditional_sd_ddof0': float(np.std(values)),
-            'evaluation_count': len(values), 'main_training_seconds': main['wall_seconds'],
-            'main_peak_allocated_mib': main['peak_cuda_allocated_mib'], 'source': source}
+    return {
+        'dataset': dataset,
+        'n_models': config['n_models'],
+        'main_seed': config['main_seed'],
+        'metric': metric,
+        'mean': float(np.mean(values)),
+        'conditional_sd_ddof0': float(np.std(values)),
+        'evaluation_count': len(values),
+        'main_training_seconds': main['wall_seconds'],
+        'main_peak_allocated_mib': main['peak_cuda_allocated_mib'],
+        'source': source,
+    }
 
 
 def higgs_rows(archive, canonical_y):
@@ -195,7 +219,9 @@ def higgs_rows(archive, canonical_y):
                 require(np.array_equal(y, canonical_y), 'Higgs canonical test labels')
                 require(proba.shape == (len(y), 2) and np.isfinite(proba).all(), prefix)
                 require((proba >= 0).all() and (proba <= 1).all(), prefix + ' probability bounds')
-                require(np.allclose(proba.sum(1), 1, rtol=0, atol=1e-5), prefix + ' probability sums')
+                require(
+                    np.allclose(proba.sum(1), 1, rtol=0, atol=1e-5), prefix + ' probability sums'
+                )
                 value = float(np.mean(proba.argmax(-1) == y))
                 loss = float(-np.log(np.clip(proba[np.arange(len(y)), y], 1e-15, 1)).mean())
                 tolerance = 1e-7 if proba.dtype == np.float32 else 1e-12
@@ -203,32 +229,62 @@ def higgs_rows(archive, canonical_y):
             close(value, result['accuracy'], prefix)
             close(loss, saved['log_loss'], prefix + ' log loss', tolerance)
             close(loss, result['log_loss'], prefix + ' log loss', tolerance)
-            largest_log_loss_difference = max(largest_log_loss_difference, abs(loss - saved['log_loss']))
+            largest_log_loss_difference = max(
+                largest_log_loss_difference, abs(loss - saved['log_loss'])
+            )
             values.append(value)
-            evaluations.append({'dataset': 'Higgs', 'n_models': config['n_models'],
-                                'main_seed': config['main_seed'], 'evaluation_seed': saved['seed'],
-                                'metric': 'accuracy', 'value': value,
-                                'training_seconds': result['wall_seconds'], 'source': prefix})
-            replay_inputs.append({'prefix': prefix, 'preprocessing': base + '/common/attempt-0001/preprocessing.pt',
-                                  'n_models': config['n_models'], 'evaluation_seed': saved['seed']})
+            evaluations.append(
+                {
+                    'dataset': 'Higgs',
+                    'n_models': config['n_models'],
+                    'main_seed': config['main_seed'],
+                    'evaluation_seed': saved['seed'],
+                    'metric': 'accuracy',
+                    'value': value,
+                    'training_seconds': result['wall_seconds'],
+                    'source': prefix,
+                }
+            )
+            replay_inputs.append(
+                {
+                    'prefix': prefix,
+                    'preprocessing': base + '/common/attempt-0001/preprocessing.pt',
+                    'n_models': config['n_models'],
+                    'evaluation_seed': saved['seed'],
+                }
+            )
         require(len(values) == 3 and config['evaluation_seeds'] == [1, 2, 3], base)
         close(float(np.mean(values)), summary['mean_accuracy'], base + ' mean')
         close(float(np.std(values)), summary['std_accuracy_ddof0'], base + ' SD')
         selections.append(selection_row('Higgs', 'accuracy', config, summary['main'], values, base))
     require(manifests == 15, 'Expected 15 Higgs completion manifests')
-    return selections, evaluations, replay_inputs, {
-        'completion_manifests_checked': manifests, 'manifest_files_checked': files_checked,
-        'max_log_loss_difference': largest_log_loss_difference}
+    return (
+        selections,
+        evaluations,
+        replay_inputs,
+        {
+            'completion_manifests_checked': manifests,
+            'manifest_files_checked': files_checked,
+            'max_log_loss_difference': largest_log_loss_difference,
+        },
+    )
 
 
 def replay_higgs(archive, bundle, replay_inputs):
     """Load only integrity-verified project artifacts; never fit or train anything."""
     import torch
     import sklearn
+
     torch.set_num_threads(4)
     require('tabpackage' not in sys.modules, 'Run as a fresh process for isolated vendor imports')
-    evidence = {'status': 'passed', 'torch': torch.__version__, 'sklearn': sklearn.__version__,
-                'device': 'cpu', 'prediction_tolerance': PREDICTION_TOLERANCE, 'models': []}
+    evidence = {
+        'status': 'passed',
+        'torch': torch.__version__,
+        'sklearn': sklearn.__version__,
+        'device': 'cpu',
+        'prediction_tolerance': PREDICTION_TOLERANCE,
+        'models': [],
+    }
     with tempfile.TemporaryDirectory(prefix='tabpack-higgs-replay-') as work:
         root = Path(work).resolve()
         for member in bundle.namelist():
@@ -238,16 +294,25 @@ def replay_higgs(archive, bundle, replay_inputs):
                 target.write_bytes(bundle.read(member))
         sys.path.insert(0, str(root / 'vendor/tabpack/src'))
         import tabpackage
+
         require(Path(tabpackage.__file__).resolve().is_relative_to(root), 'Wrong vendor import')
         raw_x = load_array(bundle, 'data/higgs/X_num_test.npy')
         for item in replay_inputs:
             # Whole-object Torch files are trusted only after outer/archive/manifest checks.
-            preprocessing = torch.load(io.BytesIO(archive.read(item['preprocessing'])),
-                                       map_location='cpu', weights_only=False)
-            features = np.nan_to_num(preprocessing['transformer'].transform(raw_x)).astype(np.float32)
+            preprocessing = torch.load(
+                io.BytesIO(archive.read(item['preprocessing'])),
+                map_location='cpu',
+                weights_only=False,
+            )
+            features = np.nan_to_num(preprocessing['transformer'].transform(raw_x)).astype(
+                np.float32
+            )
             features = torch.from_numpy(features[:, preprocessing['keep_features']].copy())
-            model = torch.load(io.BytesIO(archive.read(item['prefix'] + '/predictor.pt')),
-                               map_location='cpu', weights_only=False).eval()
+            model = torch.load(
+                io.BytesIO(archive.read(item['prefix'] + '/predictor.pt')),
+                map_location='cpu',
+                weights_only=False,
+            ).eval()
             batches = []
             with torch.inference_mode():
                 for batch in features.split(512):
@@ -257,12 +322,20 @@ def replay_higgs(archive, bundle, replay_inputs):
             with load_array(archive, item['prefix'] + '/test_predictions.npz') as saved:
                 recorded, y = saved['probabilities'], saved['y_true']
                 difference = float(np.max(np.abs(recorded - replayed)))
-                require(difference <= PREDICTION_TOLERANCE, 'Higgs replay tolerance: ' + item['prefix'])
+                require(
+                    difference <= PREDICTION_TOLERANCE, 'Higgs replay tolerance: ' + item['prefix']
+                )
                 changed_labels = int(np.sum(recorded.argmax(1) != replayed.argmax(1)))
                 replay_accuracy = float(np.mean(replayed.argmax(1) == y))
-            evidence['models'].append({**item, 'max_probability_difference': difference,
-                                       'changed_argmax_labels': changed_labels,
-                                       'replayed_accuracy': replay_accuracy, 'rows': len(y)})
+            evidence['models'].append(
+                {
+                    **item,
+                    'max_probability_difference': difference,
+                    'changed_argmax_labels': changed_labels,
+                    'replayed_accuracy': replay_accuracy,
+                    'rows': len(y),
+                }
+            )
             print('Replayed', item['n_models'], item['evaluation_seed'], difference, flush=True)
             del model
     return evidence
@@ -276,49 +349,78 @@ def write_csv(path, rows):
 
 
 def report_text(audit, rows):
-    lines = ['# Проверка воспроизводимости основной части', '',
-             'Проверка выполнена без нового обучения. Таблицы заново рассчитаны из ZIP,',
-             'без чтения прежних отчётов или импорта текущих модулей проекта.', '',
-             '## Результаты', '',
-             '| Датасет | Кандидаты | Seed отбора | Метрика | Среднее ± условное SD | Время отбора, с | Peak allocated, MiB |',
-             '|---|---:|---:|---|---:|---:|---:|']
+    lines = [
+        '# Проверка воспроизводимости основной части',
+        '',
+        'Проверка выполнена без нового обучения. Таблицы заново рассчитаны из ZIP,',
+        'без чтения прежних отчётов или импорта текущих модулей проекта.',
+        '',
+        '## Результаты',
+        '',
+        '| Датасет | Кандидаты | Seed отбора | Метрика | Среднее ± условное SD | Время отбора, с | Peak allocated, MiB |',
+        '|---|---:|---:|---|---:|---:|---:|',
+    ]
     for row in rows:
-        lines.append(f"| {row['dataset']} | {row['n_models']} | {row['main_seed']} | {row['metric']} | "
-                     f"{row['mean']:.6f} ± {row['conditional_sd_ddof0']:.6f} | "
-                     f"{row['main_training_seconds']:.2f} | {row['main_peak_allocated_mib']:.2f} |")
-    lines += ['', 'SD рассчитано по трём переобучениям после одного отбора. Это не разброс',
-              'между независимыми отборами. Время и память — только основной этап отбора.', '',
-              '## Проверенные границы', '',
-              f"- SHA-256, размер, CRC и безопасные пути проверены для {len(audit['archives'])} архивов.",
-              '- Пересчитаны 21 RMSE California и 9 accuracy / log loss Higgs; проверены все 10 средних и SD.',
-              '- Test labels совпали с canonical split из отдельно проверенного preservation bundle.',
-              '- Проверены семь SHA выбранных California конфигураций и 15 Higgs completion manifests.',
-              '- Проверены hashes canonical data и Git blob identities pinned upstream runtime.',
-              '- Сведения о времени и памяти перенесены из сохранённых записей; измерения заново не выполнялись.', '']
+        lines.append(
+            f"| {row['dataset']} | {row['n_models']} | {row['main_seed']} | {row['metric']} | "
+            f"{row['mean']:.6f} ± {row['conditional_sd_ddof0']:.6f} | "
+            f"{row['main_training_seconds']:.2f} | {row['main_peak_allocated_mib']:.2f} |"
+        )
+    lines += [
+        '',
+        'SD рассчитано по трём переобучениям после одного отбора. Это не разброс',
+        'между независимыми отборами. Время и память — только основной этап отбора.',
+        '',
+        '## Проверенные границы',
+        '',
+        f"- SHA-256, размер, CRC и безопасные пути проверены для {len(audit['archives'])} архивов.",
+        '- Пересчитаны 21 RMSE California и 9 accuracy / log loss Higgs; проверены все 10 средних и SD.',
+        '- Test labels совпали с canonical split из отдельно проверенного preservation bundle.',
+        '- Проверены семь SHA выбранных California конфигураций и 15 Higgs completion manifests.',
+        '- Проверены hashes canonical data и Git blob identities pinned upstream runtime.',
+        '- Сведения о времени и памяти перенесены из сохранённых записей; измерения заново не выполнялись.',
+        '',
+    ]
     replay = audit['higgs_replay']
     if replay['status'] == 'passed':
         largest = max(x['max_probability_difference'] for x in replay['models'])
         changed = sum(x['changed_argmax_labels'] for x in replay['models'])
-        lines += [f"Higgs CPU replay: **{len(replay['models'])}/9 predictors passed**, максимальное",
-                  f'расхождение вероятностей **{largest:.9g}** при допуске `1e-5`;',
-                  f'изменённых argmax-ответов: **{changed}**. Использованы сохранённые preprocessing,',
-                  'веса, canonical test data и точный pinned vendor из архивов, в отдельном временном каталоге.', '']
+        lines += [
+            f"Higgs CPU replay: **{len(replay['models'])}/9 predictors passed**, максимальное",
+            f'расхождение вероятностей **{largest:.9g}** при допуске `1e-5`;',
+            f'изменённых argmax-ответов: **{changed}**. Использованы сохранённые preprocessing,',
+            'веса, canonical test data и точный pinned vendor из архивов, в отдельном временном каталоге.',
+            '',
+        ]
     else:
-        lines += ['Higgs CPU replay не запрашивался; проверены сохранённые вероятности и manifests.', '']
-    lines += ['## Что эта проверка не устанавливает', '',
-              '- California: отсутствуют predictor weights, completion manifests и точный исторический',
-              '  `run_multiseed.py`. Возможен пересчёт метрик, но не inference replay или точное повторение обучения.',
-              '- Higgs: inference replay не восстанавливает исторический training runner и не является переобучением.',
-              '- Команда аудита не устанавливает зависимости; подготовка окружения документируется отдельно.',
-              '- Полный исходный data.tar не скачивался: проверены конкретные canonical файлы, не весь upstream архив.',
-              '- Дополнительные новые отборы Higgs, если они идут параллельно, в эту историческую таблицу не входят.', '',
-              '## Одна команда', '', '```sh',
-              'python scripts/audit_main_archives.py --archives-dir results/archives \\',
-              '  --output reports/reproducibility_20261130 --replay-higgs', '```', '',
-              'Нужны NumPy 2.2.6; для CPU replay также PyTorch 2.7.1, scikit-learn 1.6.1',
-              'и зависимости pinned tabpackage. Скрипт не требует результатов, распакованных в рабочую копию.',
-              'Для проверки из произвольного каталога передайте абсолютные пути к скрипту, архивам и output.', '',
-              'Машиночитаемые результаты: `audit.json`, `main_results.csv`, `per_evaluation.csv`.', '']
+        lines += [
+            'Higgs CPU replay не запрашивался; проверены сохранённые вероятности и manifests.',
+            '',
+        ]
+    lines += [
+        '## Что эта проверка не устанавливает',
+        '',
+        '- California: отсутствуют predictor weights, completion manifests и точный исторический',
+        '  `run_multiseed.py`. Возможен пересчёт метрик, но не inference replay или точное повторение обучения.',
+        '- Higgs: inference replay не восстанавливает исторический training runner и не является переобучением.',
+        '- Команда аудита не устанавливает зависимости; подготовка окружения документируется отдельно.',
+        '- Полный исходный data.tar не скачивался: проверены конкретные canonical файлы, не весь upstream архив.',
+        '- Дополнительные новые отборы Higgs, если они идут параллельно, в эту историческую таблицу не входят.',
+        '',
+        '## Одна команда',
+        '',
+        '```sh',
+        'python scripts/audit_main_archives.py --archives-dir results/archives \\',
+        '  --output reports/reproducibility_20261130 --replay-higgs',
+        '```',
+        '',
+        'Нужны NumPy 2.2.6; для CPU replay также PyTorch 2.7.1, scikit-learn 1.6.1',
+        'и зависимости pinned tabpackage. Скрипт не требует результатов, распакованных в рабочую копию.',
+        'Для проверки из произвольного каталога передайте абсолютные пути к скрипту, архивам и output.',
+        '',
+        'Машиночитаемые результаты: `audit.json`, `main_results.csv`, `per_evaluation.csv`.',
+        '',
+    ]
     return '\n'.join(lines)
 
 
@@ -331,32 +433,61 @@ def main():
     metadata = json.loads((args.archives_dir / 'manifest.json').read_text())['archives']
     for name in ('comparison', 'activation', 'compression', 'width'):
         record = json.loads((args.archives_dir / f'{name}_20261129.json').read_text())
-        metadata.append({'file': record['archive'], 'bytes': record['bytes'], 'sha256': record['sha256']})
-    archive_checks = [check_archive(args.archives_dir / record['file'], record) for record in metadata]
-    with zipfile.ZipFile(args.archives_dir / BUNDLE) as bundle, \
-         zipfile.ZipFile(args.archives_dir / CALIFORNIA) as california, \
-         zipfile.ZipFile(args.archives_dir / HIGGS) as higgs:
+        metadata.append(
+            {'file': record['archive'], 'bytes': record['bytes'], 'sha256': record['sha256']}
+        )
+    archive_checks = [
+        check_archive(args.archives_dir / record['file'], record) for record in metadata
+    ]
+    with (
+        zipfile.ZipFile(args.archives_dir / BUNDLE) as bundle,
+        zipfile.ZipFile(args.archives_dir / CALIFORNIA) as california,
+        zipfile.ZipFile(args.archives_dir / HIGGS) as higgs,
+    ):
         data_checks = verify_bundle(bundle)
         california_y = load_array(bundle, 'data/california/Y_test.npy')
         higgs_y = load_array(bundle, 'data/higgs/Y_test.npy')
         cal_rows, cal_eval = california_rows(california, california_y)
         hg_rows, hg_eval, replay_inputs, hg_checks = higgs_rows(higgs, higgs_y)
-        replay = replay_higgs(higgs, bundle, replay_inputs) if args.replay_higgs else {'status': 'not_requested'}
+        replay = (
+            replay_higgs(higgs, bundle, replay_inputs)
+            if args.replay_higgs
+            else {'status': 'not_requested'}
+        )
     rows = sorted(cal_rows + hg_rows, key=lambda r: (r['dataset'], r['main_seed'], r['n_models']))
-    evaluations = sorted(cal_eval + hg_eval, key=lambda r: (r['dataset'], r['main_seed'], r['n_models'], r['evaluation_seed']))
-    audit = {'status': 'passed', 'python': platform.python_version(), 'numpy': np.__version__,
-             'script_sha256': file_digest(Path(__file__)), 'archives': archive_checks,
-             'canonical_data_and_vendor': data_checks, 'higgs_checks': hg_checks,
-             'california_evaluations_checked': len(cal_eval), 'higgs_evaluations_checked': len(hg_eval),
-             'higgs_replay': replay, 'main_results': rows}
+    evaluations = sorted(
+        cal_eval + hg_eval,
+        key=lambda r: (r['dataset'], r['main_seed'], r['n_models'], r['evaluation_seed']),
+    )
+    audit = {
+        'status': 'passed',
+        'python': platform.python_version(),
+        'numpy': np.__version__,
+        'script_sha256': file_digest(Path(__file__)),
+        'archives': archive_checks,
+        'canonical_data_and_vendor': data_checks,
+        'higgs_checks': hg_checks,
+        'california_evaluations_checked': len(cal_eval),
+        'higgs_evaluations_checked': len(hg_eval),
+        'higgs_replay': replay,
+        'main_results': rows,
+    }
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / 'audit.json').write_text(json.dumps(audit, indent=2, ensure_ascii=False) + '\n')
     write_csv(args.output / 'main_results.csv', rows)
     write_csv(args.output / 'per_evaluation.csv', evaluations)
     (args.output / 'report.md').write_text(report_text(audit, rows))
-    print(json.dumps({'status': 'passed', 'archives': len(archive_checks),
-                      'california_evaluations': len(cal_eval), 'higgs_evaluations': len(hg_eval),
-                      'higgs_replay': replay['status']}))
+    print(
+        json.dumps(
+            {
+                'status': 'passed',
+                'archives': len(archive_checks),
+                'california_evaluations': len(cal_eval),
+                'higgs_evaluations': len(hg_eval),
+                'higgs_replay': replay['status'],
+            }
+        )
+    )
 
 
 if __name__ == '__main__':

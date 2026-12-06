@@ -1,0 +1,61 @@
+{
+  "status": "gpu_training_observed_archive_lost_after_runtime_expiry",
+  "recorded_at_utc": "2026-12-05T13:37:00.489008+00:00",
+  "notebook_url": "https://colab.research.google.com/drive/1BkfQnJkzmB-Z5tAmRbq1AEGzdwdSxd5Y",
+  "main_seeds": [
+    0,
+    10,
+    20
+  ],
+  "conditional_seeds": [
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      11,
+      12,
+      13
+    ],
+    [
+      21,
+      22,
+      23
+    ]
+  ],
+  "full_repeats_per_method": 3,
+  "training_stages": 24,
+  "gpu_predictors_verified": 18,
+  "gpu_replay_max_abs_difference": 0.0,
+  "archive_name": "tabpack-full-comparison-20261205-verified.zip",
+  "observed_archive_bytes": 290796278,
+  "observed_archive_sha256": "cfd793faebc9de76b54cdf7cbc354451f190f759289a4b822abaaf151b406c76",
+  "archive_preserved_locally": false,
+  "independent_local_predictor_replay": false,
+  "numerical_report": "reports/full_comparison_20261205_ui/report.md",
+  "evidence_level": "Rendered Colab output, not imported archive",
+  "download_attempts": [
+    "Colab file-menu download: no local file; browser download wait timed out",
+    "Colab files.download completed its progress display, no local file found",
+    "Colab localhost proxy downloadMedia: timeout; small-part attempt caused browser tool continuation failure after a long wait",
+    "Direct unauthenticated HTTP transfer: 404, zero bytes; no cookies or credentials exported"
+  ],
+  "source_sha256": {
+    "scripts/run_comparison.py": "092880157ec29906a5304ca065f6635841f486792fcbcfa087be167a27af3c21",
+    "src/tabpack_own.py": "184b0c00d5a9c2e4e054c20809d89eafc9c22601726c6ef16be02494298e7847",
+    "src/own_training.py": "9233b7396a003a2a7d572eb6f11ac2eca2027238a7330abd89fcb6e6dd8f03f1",
+    "src/seminar_tabpack.py": "71fa4a642f25a86a8fc726ba822aa5efa000eb93ffed5bb3119081297bf0bd1b"
+  },
+  "recovery_check": {
+    "checked_at_utc": "2026-12-05T14:23:37.244691+00:00",
+    "colab_output": "ARCHIVE_EXISTS: False; CONTENT: ['.config', 'sample_data']",
+    "cause": "Colab reported runtime disconnected due to inactivity or maximum session duration; reconnect provisioned an empty runtime.",
+    "local_recovery_series": "results/full_comparison_20261205_cpu",
+    "local_recovery_status": "stopped_without_completing_first_epoch_or_selection",
+    "interpretation": "UI numerical evidence retained. GPU weights are unavailable; CPU rerun is separate and cannot verify lost GPU weights.",
+    "local_stop_reason": "Several minutes before first epoch completed; interrupted in upstream Muon torch.baddbmm. No completed CPU training stage.",
+    "browser_export_probe": "Direct data-URI test image download rejected by browser URL policy (http/https only). No bypass attempted.",
+    "next_required": "Working normal-browser archive download must be verified before spending GPU quota on a new full series."
+  }
+}

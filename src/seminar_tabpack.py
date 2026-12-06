@@ -18,8 +18,7 @@ import tabpackage
 def verify_learned_embeddings(predictor) -> bool:
     """The upstream cosine affine scales start at zero; nonzero scales prove updates."""
     scales = [
-        p for name, p in predictor.named_parameters()
-        if name.endswith('elementwise_affine_weight')
+        p for name, p in predictor.named_parameters() if name.endswith('elementwise_affine_weight')
     ]
     if not scales or not any(torch.count_nonzero(p).item() for p in scales):
         raise AssertionError('The initially zero embedding scales did not update')
@@ -177,7 +176,8 @@ def train_pack(
             for split, data in datasets.items()
             if split in ('train', 'val')
         },
-        model=common_model or {
+        model=common_model
+        or {
             'd_out': 1,
             'categorical_cardinalities': [],
             'd_block': 384,
