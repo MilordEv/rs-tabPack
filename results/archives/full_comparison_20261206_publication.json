@@ -1,0 +1,102 @@
+{
+  "status": "published_and_server_checksums_verified",
+  "release": {
+    "assets": [
+      {
+        "apiUrl": "https://api.github.com/repos/MilordEv/rs-tabPack/releases/assets/842416984",
+        "contentType": "application/json",
+        "createdAt": "2026-12-06T20:21:10Z",
+        "digest": "sha256:2cbad2c2664c615a5d8071e6a667ce187164b07ce50559648fb9a2f9baba78c7",
+        "downloadCount": 0,
+        "id": "RA_kwDOVoUXZs4yNkNY",
+        "label": "",
+        "name": "preservation.json",
+        "size": 1601,
+        "state": "uploaded",
+        "updatedAt": "2026-12-06T20:21:10Z",
+        "url": "https://github.com/MilordEv/rs-tabPack/releases/download/full-comparison-2026-12-06/preservation.json"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/MilordEv/rs-tabPack/releases/assets/842416978",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-06T20:21:10Z",
+        "digest": "sha256:37c44c06d3c7dcf1f3fbe2888cd6aba3d091398d5900208fbeb1726188480575",
+        "downloadCount": 0,
+        "id": "RA_kwDOVoUXZs4yNkNS",
+        "label": "",
+        "name": "SHA256SUMS",
+        "size": 359,
+        "state": "uploaded",
+        "updatedAt": "2026-12-06T20:21:10Z",
+        "url": "https://github.com/MilordEv/rs-tabPack/releases/download/full-comparison-2026-12-06/SHA256SUMS"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/MilordEv/rs-tabPack/releases/assets/842474149",
+        "contentType": "application/zip",
+        "createdAt": "2026-12-06T20:37:56Z",
+        "digest": "sha256:9f0e565e9b03b35b4baba6aebc93bb293d0a87a02ae0ac5b9a8fde6c92e621b6",
+        "downloadCount": 0,
+        "id": "RA_kwDOVoUXZs4yNyKl",
+        "label": "",
+        "name": "tabpack-full-comparison-20261206-main-0-verified.zip",
+        "size": 102743951,
+        "state": "uploaded",
+        "updatedAt": "2026-12-06T20:44:29Z",
+        "url": "https://github.com/MilordEv/rs-tabPack/releases/download/full-comparison-2026-12-06/tabpack-full-comparison-20261206-main-0-verified.zip"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/MilordEv/rs-tabPack/releases/assets/842474142",
+        "contentType": "application/zip",
+        "createdAt": "2026-12-06T20:37:56Z",
+        "digest": "sha256:8e8bddd1ec6f65d2ef871e9f3911b2c87266fe45ed9dbfba27b49a5ddf060515",
+        "downloadCount": 0,
+        "id": "RA_kwDOVoUXZs4yNyKe",
+        "label": "",
+        "name": "tabpack-full-comparison-20261206-main-10-verified.zip",
+        "size": 111859249,
+        "state": "uploaded",
+        "updatedAt": "2026-12-06T20:45:26Z",
+        "url": "https://github.com/MilordEv/rs-tabPack/releases/download/full-comparison-2026-12-06/tabpack-full-comparison-20261206-main-10-verified.zip"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/MilordEv/rs-tabPack/releases/assets/842462307",
+        "contentType": "application/zip",
+        "createdAt": "2026-12-06T20:34:19Z",
+        "digest": "sha256:02938ab3a245dadb3af2737a5a88ad5a09beff5da2e0aa8208ec14853f5655c0",
+        "downloadCount": 0,
+        "id": "RA_kwDOVoUXZs4yNvRj",
+        "label": "",
+        "name": "tabpack-full-comparison-20261206-main-20-verified.zip",
+        "size": 76195855,
+        "state": "uploaded",
+        "updatedAt": "2026-12-06T20:39:35Z",
+        "url": "https://github.com/MilordEv/rs-tabPack/releases/download/full-comparison-2026-12-06/tabpack-full-comparison-20261206-main-20-verified.zip"
+      }
+    ],
+    "isDraft": false,
+    "tagName": "full-comparison-2026-12-06",
+    "url": "https://github.com/MilordEv/rs-tabPack/releases/tag/full-comparison-2026-12-06"
+  },
+  "expected_files": {
+    "tabpack-full-comparison-20261206-main-0-verified.zip": {
+      "size": 102743951,
+      "digest": "sha256:9f0e565e9b03b35b4baba6aebc93bb293d0a87a02ae0ac5b9a8fde6c92e621b6"
+    },
+    "tabpack-full-comparison-20261206-main-20-verified.zip": {
+      "size": 76195855,
+      "digest": "sha256:02938ab3a245dadb3af2737a5a88ad5a09beff5da2e0aa8208ec14853f5655c0"
+    },
+    "tabpack-full-comparison-20261206-main-10-verified.zip": {
+      "size": 111859249,
+      "digest": "sha256:8e8bddd1ec6f65d2ef871e9f3911b2c87266fe45ed9dbfba27b49a5ddf060515"
+    },
+    "SHA256SUMS": {
+      "size": 359,
+      "digest": "sha256:37c44c06d3c7dcf1f3fbe2888cd6aba3d091398d5900208fbeb1726188480575"
+    },
+    "preservation.json": {
+      "size": 1601,
+      "digest": "sha256:2cbad2c2664c615a5d8071e6a667ce187164b07ce50559648fb9a2f9baba78c7"
+    }
+  }
+}

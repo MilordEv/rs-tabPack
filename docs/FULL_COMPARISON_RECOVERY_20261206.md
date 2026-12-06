@@ -70,3 +70,12 @@ python scripts/summarize_full_comparison.py \
   --series-dir results/full_comparison_20261206 \
   --output reports/full_comparison_20261206
 ```
+
+## Публикация
+
+Все три исходных ZIP опубликованы без изменений в приватном
+[GitHub Release](https://github.com/MilordEv/rs-tabPack/releases/tag/full-comparison-2026-12-06).
+Размеры и SHA-256 всех вложений сверены с сервером после загрузки;
+релиз опубликован (`draft=false`).
+[Запись проверки](../results/archives/full_comparison_20261206_publication.json)
+и [команды скачивания](../results/archives/README.md) сохранены в Git.

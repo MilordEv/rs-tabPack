@@ -210,3 +210,35 @@ MPLCONFIGDIR=/tmp/tabpack-main-report-mpl python reports/main_summary_20261130/r
 Historical source fingerprints and selection seed0 remain separate. This
 follow-up adds one selection per size, not three independent selections.
 The earlier interrupted attempt is retained as history and is not another seed.
+
+## December 6 full implementation comparison (verified and published)
+
+Three unchanged ZIP archives are published in the private
+[full-comparison-2026-12-06 release](https://github.com/MilordEv/rs-tabPack/releases/tag/full-comparison-2026-12-06).
+Each contains one fresh selection per implementation followed by three
+conditional retrainings per method. Together: 24 training stages, six fresh
+selections, 18 saved predictors. All 18 passed GPU and independent local CPU
+replay with their archived sources. Each archive passed CRC and all 79
+payload-file hashes. Server sizes and SHA-256 match all three local ZIPs.
+
+| Archive | Bytes | SHA-256 |
+|---|---:|---|
+| `tabpack-full-comparison-20261206-main-0-verified.zip` | 102743951 | `9f0e565e9b03b35b4baba6aebc93bb293d0a87a02ae0ac5b9a8fde6c92e621b6` |
+| `tabpack-full-comparison-20261206-main-10-verified.zip` | 111859249 | `8e8bddd1ec6f65d2ef871e9f3911b2c87266fe45ed9dbfba27b49a5ddf060515` |
+| `tabpack-full-comparison-20261206-main-20-verified.zip` | 76195855 | `02938ab3a245dadb3af2737a5a88ad5a09beff5da2e0aa8208ec14853f5655c0` |
+
+```sh
+gh release download full-comparison-2026-12-06 --repo MilordEv/rs-tabPack \
+  --pattern '*.zip' --pattern SHA256SUMS \
+  --dir results/archives/full-comparison-2026-12-06
+(cd results/archives/full-comparison-2026-12-06 && shasum -a 256 -c SHA256SUMS)
+```
+
+Inspect and extract each ZIP into a separate directory; do not overwrite
+current source files. The archive has a `main-0`, `main-10` or `main-20` root.
+The current readable code is a later refactor; the exact code used to train
+each saved model is inside that run's `source_snapshot`.
+The [publication record](full_comparison_20261206_publication.json) contains
+server digest/size evidence; the [report](../../reports/full_comparison_20261206/report.md)
+contains the aggregate table and graph. November 29 and December 5 numbers
+are not pooled into this series.

@@ -96,5 +96,8 @@
   "report": "reports/full_comparison_20261206/report.md",
   "n_training_stages_total": 24,
   "n_independent_full_repeats_per_method": 3,
-  "n_local_cpu_predictor_replays": 18
+  "n_local_cpu_predictor_replays": 18,
+  "publication_status": "published_and_server_checksums_verified",
+  "publication_record": "results/archives/full_comparison_20261206_publication.json",
+  "release_url": "https://github.com/MilordEv/rs-tabPack/releases/tag/full-comparison-2026-12-06"
 }

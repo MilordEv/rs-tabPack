@@ -93,7 +93,9 @@ provides short, readable cells for the extension and saves an artifact archive.
 selections per implementation, three retrainings per selection (24 training
 stages). All three archives passed SHA-256, CRC and file-manifest checks;
 all 18 predictors passed independent local CPU replay using archived source
-and weights. The [artifact-based report](reports/full_comparison_20261206/report.md)
+and weights. The three unchanged archives are now in the private
+[verified release](https://github.com/MilordEv/rs-tabPack/releases/tag/full-comparison-2026-12-06);
+server sizes and SHA-256 match the local files. The [artifact-based report](reports/full_comparison_20261206/report.md)
 contains the final table and chart: author RMSE 0.420578 ± 0.000956, own RMSE
 0.421196 ± 0.000893 (SD across three selection means). The own implementation
 has lower RMSE in 1/3 repeats; statistical equivalence is not established.
