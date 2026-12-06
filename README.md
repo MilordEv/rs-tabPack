@@ -63,8 +63,11 @@ and Higgs retry notebooks remain historical records, outside the active build.
 - [Packed versus sequential epochs](docs/EPOCH_STUDY_PROTOCOL.md): an additional
   controlled execution experiment; [notebook](notebooks/TabPack_epoch_study.ipynb).
   Both modes finish all active models' epochs before the same validation and
-  ensemble selection. The full T4 study is in progress; the five-epoch pilot
-  is a work/timing check, not a completed quality comparison.
+  ensemble selection. Six complete T4 selections and GPU replay are finished:
+  mean RMSE packed/sequential 0.420400/0.422035; fixed-work lifecycle speedup
+  5.348× for packed. The [UI record and charts](reports/epoch_study_t4_ui/report.md)
+  are preserved in Git; the full weight archive still needs local transfer
+  and independent CPU replay. This preservation step remains open.
 - [Architecture extension](docs/ARCHITECTURE_STUDY.md): ReLU, GELU, SiLU,
   different widths and a single network selected using validation only.
 - [Activation study at N=16](docs/ACTIVATION_PROTOCOL.md): a bounded

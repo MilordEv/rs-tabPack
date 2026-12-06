@@ -1,0 +1,61 @@
+{
+  "evidence_type": "Metrics read from visible Colab output; archive not yet imported locally",
+  "local_raw_replay": false,
+  "source_sha256": "e8cef115efa652876c081151f54d1e1aee79e44b8dcc900a30c69b0e4b731b6e",
+  "report_generator_sha256": "dd4665fbc48c804be649da2588bc607d951ac4f8c2fa4267f2e94b47e80daa98",
+  "archive": {
+    "name": "tabpack-epoch-execution-t4-complete-verified.zip",
+    "bytes": 96132236,
+    "sha256": "bce8a9993c2b3192b11001089c500030adf583541754300abb7424b15aecf022",
+    "colab_path": "/content/tabpack-epoch-execution-t4-complete-verified.zip",
+    "locally_preserved": false
+  },
+  "archived_config_fingerprint": "0894386c6bc9d2d806c8bf9ff8ef1686eef922d5de41d08823bfd223a6f79547",
+  "rmse_summary": {
+    "packed": {
+      "mean": 0.4203996541078976,
+      "population_sd": 0.0019056963525949772,
+      "n": 3
+    },
+    "sequential": {
+      "mean": 0.42203535143809356,
+      "population_sd": 0.0019227170426585798,
+      "n": 3
+    }
+  },
+  "paired_rmse_gap": {
+    "mean": 0.001635697330195936,
+    "population_sd": 0.0006596649128156991,
+    "n": 3
+  },
+  "mean_rmse_relative_gap_percent": 0.389081511893008,
+  "pairs": [
+    {
+      "seed": 10,
+      "gap": 0.001354725813539459,
+      "gap_percent": 0.32021993555977346,
+      "lifecycle_seq_over_packed": 5.621838082736588,
+      "updates_seq_over_packed": 1.0642648490749758
+    },
+    {
+      "seed": 20,
+      "gap": 0.002546590740953092,
+      "gap_percent": 0.6071453824248563,
+      "lifecycle_seq_over_packed": 5.598374504851386,
+      "updates_seq_over_packed": 0.9866814650388457
+    },
+    {
+      "seed": 30,
+      "gap": 0.0010057754360952575,
+      "gap_percent": 0.24021318149018978,
+      "lifecycle_seq_over_packed": 4.755545714805916,
+      "updates_seq_over_packed": 1.0039267015706805
+    }
+  ],
+  "fixed_work": {
+    "lifecycle_seq_over_packed": 5.34780259621105,
+    "training_seq_over_packed": 5.608663941623098,
+    "allocated_reduction_percent": 36.161920020926665,
+    "reserved_reduction_percent": 31.481481481481477
+  }
+}

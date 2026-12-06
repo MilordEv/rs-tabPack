@@ -682,6 +682,20 @@ def epoch_cells() -> list[dict]:
                 show_report(REPORTS)
             ''',
             ),
+            md(
+                'numerics-title',
+                '### Проверить численные расхождения\n\nКороткая проверка FP32/BF16 на размерах основных моделей. Это диагностика без отбора ансамбля; её числа не являются оценкой качества. Выполняется после всех измерений скорости.',
+            ),
+            code(
+                'numerics',
+                '''
+                NUMERICS = RESULTS / 'numerics.json'
+                arguments = ['--device', DEVICE, '--output', NUMERICS]
+                if QUICK_TEST:
+                    arguments += ['--quick']
+                run_script(ROOT, PYTHON, 'check_epoch_numerics.py', *arguments)
+            ''',
+            ),
         ]
         + archive_cells('tabpack-epoch-execution')
     )
