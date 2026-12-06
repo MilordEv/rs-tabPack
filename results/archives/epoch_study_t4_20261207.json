@@ -1,0 +1,399 @@
+{
+  "archive": "tabpack-epoch-execution-t4-complete-verified.zip",
+  "bytes": 96132236,
+  "sha256": "bce8a9993c2b3192b11001089c500030adf583541754300abb7424b15aecf022",
+  "zip_entries": 299,
+  "payload_files_checked": 297,
+  "zip_crc": "passed",
+  "root_requirements_match_archived_snapshot": true,
+  "extracted_root": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207",
+  "status": "complete",
+  "verification_cpu": {
+    "status": "passed",
+    "verified_at_utc": "2026-12-06T22:21:15.065341+00:00",
+    "device": "cpu",
+    "torch": "2.7.1",
+    "predictions": [
+      {
+        "selection_seed": 10,
+        "phase": "selection",
+        "execution": "packed",
+        "split": "val",
+        "rows": 3303,
+        "recorded_rmse": 0.43037183001834195,
+        "replayed_rmse": 0.4303718317557182,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 1.430511474609375e-06
+      },
+      {
+        "selection_seed": 10,
+        "phase": "selection",
+        "execution": "packed",
+        "split": "test",
+        "rows": 4128,
+        "recorded_rmse": 0.42306104745516876,
+        "replayed_rmse": 0.4230610471236753,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 1.430511474609375e-06
+      },
+      {
+        "selection_seed": 10,
+        "phase": "selection",
+        "execution": "sequential",
+        "split": "val",
+        "rows": 3303,
+        "recorded_rmse": 0.4291927892467378,
+        "replayed_rmse": 0.4291927862890853,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 1.9073486328125e-06
+      },
+      {
+        "selection_seed": 10,
+        "phase": "selection",
+        "execution": "sequential",
+        "split": "test",
+        "rows": 4128,
+        "recorded_rmse": 0.4244157732687083,
+        "replayed_rmse": 0.4244157746774655,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 1.6689300537109375e-06
+      },
+      {
+        "selection_seed": 10,
+        "phase": "benchmark",
+        "execution": "sequential",
+        "split": "val",
+        "rows": 3303,
+        "recorded_rmse": 0.52186432223586,
+        "replayed_rmse": 0.5218643174656102,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 9.5367431640625e-07
+      },
+      {
+        "selection_seed": 10,
+        "phase": "benchmark",
+        "execution": "sequential",
+        "split": "test",
+        "rows": 4128,
+        "recorded_rmse": 0.5151010347300514,
+        "replayed_rmse": 0.5151010380318408,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 9.5367431640625e-07
+      },
+      {
+        "selection_seed": 10,
+        "phase": "benchmark",
+        "execution": "packed",
+        "split": "val",
+        "rows": 3303,
+        "recorded_rmse": 0.5219800362309039,
+        "replayed_rmse": 0.5219800339682307,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 9.5367431640625e-07
+      },
+      {
+        "selection_seed": 10,
+        "phase": "benchmark",
+        "execution": "packed",
+        "split": "test",
+        "rows": 4128,
+        "recorded_rmse": 0.515365322060792,
+        "replayed_rmse": 0.5153653194714464,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 9.5367431640625e-07
+      },
+      {
+        "selection_seed": 20,
+        "phase": "selection",
+        "execution": "sequential",
+        "split": "val",
+        "rows": 3303,
+        "recorded_rmse": 0.4302683633376824,
+        "replayed_rmse": 0.43026836422234327,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 1.5497207641601562e-06
+      },
+      {
+        "selection_seed": 20,
+        "phase": "selection",
+        "execution": "sequential",
+        "split": "test",
+        "rows": 4128,
+        "recorded_rmse": 0.4219833211633017,
+        "replayed_rmse": 0.42198332392570265,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 1.5497207641601562e-06
+      },
+      {
+        "selection_seed": 20,
+        "phase": "selection",
+        "execution": "packed",
+        "split": "val",
+        "rows": 3303,
+        "recorded_rmse": 0.42890276030207414,
+        "replayed_rmse": 0.42890275595073646,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 1.430511474609375e-06
+      },
+      {
+        "selection_seed": 20,
+        "phase": "selection",
+        "execution": "packed",
+        "split": "test",
+        "rows": 4128,
+        "recorded_rmse": 0.4194367304223486,
+        "replayed_rmse": 0.4194367339928034,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 1.430511474609375e-06
+      },
+      {
+        "selection_seed": 30,
+        "phase": "selection",
+        "execution": "packed",
+        "split": "val",
+        "rows": 3303,
+        "recorded_rmse": 0.4251338371782714,
+        "replayed_rmse": 0.4251338410503438,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 1.430511474609375e-06
+      },
+      {
+        "selection_seed": 30,
+        "phase": "selection",
+        "execution": "packed",
+        "split": "test",
+        "rows": 4128,
+        "recorded_rmse": 0.41870118444617543,
+        "replayed_rmse": 0.418701188830582,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 2.1457672119140625e-06
+      },
+      {
+        "selection_seed": 30,
+        "phase": "selection",
+        "execution": "sequential",
+        "split": "val",
+        "rows": 3303,
+        "recorded_rmse": 0.42482873949954764,
+        "replayed_rmse": 0.42482874081177224,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 1.9073486328125e-06
+      },
+      {
+        "selection_seed": 30,
+        "phase": "selection",
+        "execution": "sequential",
+        "split": "test",
+        "rows": 4128,
+        "recorded_rmse": 0.4197069598822707,
+        "replayed_rmse": 0.4197069633937884,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 1.6689300537109375e-06
+      }
+    ],
+    "pairs": [
+      {
+        "selection_seed": 10,
+        "phase": "benchmark",
+        "matching_initial_weights": true,
+        "matching_rng_seeds": true,
+        "matching_padding_bounds": true,
+        "matching_model_update_counts": true
+      },
+      {
+        "selection_seed": 10,
+        "phase": "selection",
+        "matching_initial_weights": true,
+        "matching_rng_seeds": true,
+        "matching_padding_bounds": true,
+        "matching_model_update_counts": false
+      },
+      {
+        "selection_seed": 20,
+        "phase": "selection",
+        "matching_initial_weights": true,
+        "matching_rng_seeds": true,
+        "matching_padding_bounds": true,
+        "matching_model_update_counts": false
+      },
+      {
+        "selection_seed": 30,
+        "phase": "selection",
+        "matching_initial_weights": true,
+        "matching_rng_seeds": true,
+        "matching_padding_bounds": true,
+        "matching_model_update_counts": false
+      }
+    ],
+    "fingerprint": "0894386c6bc9d2d806c8bf9ff8ef1686eef922d5de41d08823bfd223a6f79547",
+    "quick": false,
+    "manifests": [
+      {
+        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/main-t4/inputs-complete.json",
+        "files_checked": 3
+      },
+      {
+        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/main-t4/experiment-complete.json",
+        "files_checked": 3
+      },
+      {
+        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/main-t4/seed-10/selection/packed/run-complete.json",
+        "files_checked": 6
+      },
+      {
+        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/main-t4/seed-10/selection/sequential/run-complete.json",
+        "files_checked": 6
+      },
+      {
+        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/main-t4/seed-10/benchmark/sequential/run-complete.json",
+        "files_checked": 6
+      },
+      {
+        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/main-t4/seed-10/benchmark/packed/run-complete.json",
+        "files_checked": 6
+      },
+      {
+        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/main-t4/seed-20/selection/sequential/run-complete.json",
+        "files_checked": 6
+      },
+      {
+        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/main-t4/seed-20/selection/packed/run-complete.json",
+        "files_checked": 6
+      },
+      {
+        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/main-t4/seed-30/selection/packed/run-complete.json",
+        "files_checked": 6
+      },
+      {
+        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/main-t4/seed-30/selection/sequential/run-complete.json",
+        "files_checked": 6
+      }
+    ],
+    "run_dir": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/main-t4",
+    "completed_runs": 8,
+    "source_files_checked": 30,
+    "canonical_data_files_checked": 8,
+    "prediction_atol": 1e-05,
+    "split_prediction_arrays_checked": 16
+  },
+  "pilot_verification_cpu": {
+    "status": "passed",
+    "verified_at_utc": "2026-12-06T22:21:43.897550+00:00",
+    "device": "cpu",
+    "torch": "2.7.1",
+    "predictions": [
+      {
+        "selection_seed": 10,
+        "phase": "benchmark",
+        "execution": "sequential",
+        "split": "val",
+        "rows": 3303,
+        "recorded_rmse": 0.52186432223586,
+        "replayed_rmse": 0.5218643174656102,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 9.5367431640625e-07
+      },
+      {
+        "selection_seed": 10,
+        "phase": "benchmark",
+        "execution": "sequential",
+        "split": "test",
+        "rows": 4128,
+        "recorded_rmse": 0.5151010347300514,
+        "replayed_rmse": 0.5151010380318408,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 9.5367431640625e-07
+      },
+      {
+        "selection_seed": 10,
+        "phase": "benchmark",
+        "execution": "packed",
+        "split": "val",
+        "rows": 3303,
+        "recorded_rmse": 0.5219800362309039,
+        "replayed_rmse": 0.5219800339682307,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 9.5367431640625e-07
+      },
+      {
+        "selection_seed": 10,
+        "phase": "benchmark",
+        "execution": "packed",
+        "split": "test",
+        "rows": 4128,
+        "recorded_rmse": 0.515365322060792,
+        "replayed_rmse": 0.5153653194714464,
+        "replay_max_abs_difference": 9.5367431640625e-07,
+        "member_replay_max_abs_difference": 9.5367431640625e-07
+      }
+    ],
+    "pairs": [
+      {
+        "selection_seed": 10,
+        "phase": "benchmark",
+        "matching_initial_weights": true,
+        "matching_rng_seeds": true,
+        "matching_padding_bounds": true,
+        "matching_model_update_counts": true
+      }
+    ],
+    "fingerprint": "cca187f4b66a38497aee33dd68e21eea3211325c08620d2faad66757b74501bc",
+    "quick": false,
+    "manifests": [
+      {
+        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/pilot-t4/inputs-complete.json",
+        "files_checked": 3
+      },
+      {
+        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/pilot-t4/experiment-complete.json",
+        "files_checked": 3
+      },
+      {
+        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/pilot-t4/seed-10/benchmark/sequential/run-complete.json",
+        "files_checked": 6
+      },
+      {
+        "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/pilot-t4/seed-10/benchmark/packed/run-complete.json",
+        "files_checked": 6
+      }
+    ],
+    "run_dir": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/pilot-t4",
+    "completed_runs": 2,
+    "source_files_checked": 30,
+    "canonical_data_files_checked": 8,
+    "prediction_atol": 1e-05,
+    "split_prediction_arrays_checked": 4
+  },
+  "ui_comparison": {
+    "status": "passed",
+    "fields_checked": 114,
+    "relative_tolerance": 1e-12,
+    "absolute_tolerance": 1e-12
+  },
+  "publication": {
+    "status": "published_and_server_checksums_verified",
+    "verified_at_utc": "2026-12-06T22:29:11.323848+00:00",
+    "release": {
+      "assets": [
+        {
+          "apiUrl": "https://api.github.com/repos/MilordEv/rs-tabPack/releases/assets/842802106",
+          "contentType": "application/zip",
+          "createdAt": "2026-12-06T22:22:22Z",
+          "digest": "sha256:bce8a9993c2b3192b11001089c500030adf583541754300abb7424b15aecf022",
+          "downloadCount": 0,
+          "id": "RA_kwDOVoUXZs4yPCO6",
+          "label": "",
+          "name": "tabpack-epoch-execution-t4-complete-verified.zip",
+          "size": 96132236,
+          "state": "uploaded",
+          "updatedAt": "2026-12-06T22:28:49Z",
+          "url": "https://github.com/MilordEv/rs-tabPack/releases/download/epoch-execution-2026-12-07/tabpack-epoch-execution-t4-complete-verified.zip"
+        }
+      ],
+      "isDraft": false,
+      "tagName": "epoch-execution-2026-12-07",
+      "url": "https://github.com/MilordEv/rs-tabPack/releases/tag/epoch-execution-2026-12-07"
+    }
+  },
+  "pending": []
+}

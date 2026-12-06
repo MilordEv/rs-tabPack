@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-12-06T22:21:43.897550+00:00",
+  "device": "cpu",
+  "torch": "2.7.1",
+  "predictions": [
+    {
+      "selection_seed": 10,
+      "phase": "benchmark",
+      "execution": "sequential",
+      "split": "val",
+      "rows": 3303,
+      "recorded_rmse": 0.52186432223586,
+      "replayed_rmse": 0.5218643174656102,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "member_replay_max_abs_difference": 9.5367431640625e-07
+    },
+    {
+      "selection_seed": 10,
+      "phase": "benchmark",
+      "execution": "sequential",
+      "split": "test",
+      "rows": 4128,
+      "recorded_rmse": 0.5151010347300514,
+      "replayed_rmse": 0.5151010380318408,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "member_replay_max_abs_difference": 9.5367431640625e-07
+    },
+    {
+      "selection_seed": 10,
+      "phase": "benchmark",
+      "execution": "packed",
+      "split": "val",
+      "rows": 3303,
+      "recorded_rmse": 0.5219800362309039,
+      "replayed_rmse": 0.5219800339682307,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "member_replay_max_abs_difference": 9.5367431640625e-07
+    },
+    {
+      "selection_seed": 10,
+      "phase": "benchmark",
+      "execution": "packed",
+      "split": "test",
+      "rows": 4128,
+      "recorded_rmse": 0.515365322060792,
+      "replayed_rmse": 0.5153653194714464,
+      "replay_max_abs_difference": 9.5367431640625e-07,
+      "member_replay_max_abs_difference": 9.5367431640625e-07
+    }
+  ],
+  "pairs": [
+    {
+      "selection_seed": 10,
+      "phase": "benchmark",
+      "matching_initial_weights": true,
+      "matching_rng_seeds": true,
+      "matching_padding_bounds": true,
+      "matching_model_update_counts": true
+    }
+  ],
+  "fingerprint": "cca187f4b66a38497aee33dd68e21eea3211325c08620d2faad66757b74501bc",
+  "quick": false,
+  "manifests": [
+    {
+      "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/pilot-t4/inputs-complete.json",
+      "files_checked": 3
+    },
+    {
+      "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/pilot-t4/experiment-complete.json",
+      "files_checked": 3
+    },
+    {
+      "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/pilot-t4/seed-10/benchmark/sequential/run-complete.json",
+      "files_checked": 6
+    },
+    {
+      "path": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/pilot-t4/seed-10/benchmark/packed/run-complete.json",
+      "files_checked": 6
+    }
+  ],
+  "run_dir": "/Users/amandrov/\u0418\u043d\u0441\u0442\u0438\u0442\u0443\u0442/seminar-impl/rs-tabPack/results/epoch_study/imported-20261207/results/epoch_study/pilot-t4",
+  "completed_runs": 2,
+  "source_files_checked": 30,
+  "canonical_data_files_checked": 8,
+  "prediction_atol": 1e-05,
+  "split_prediction_arrays_checked": 4
+}

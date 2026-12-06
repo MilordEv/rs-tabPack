@@ -242,3 +242,46 @@ The [publication record](full_comparison_20261206_publication.json) contains
 server digest/size evidence; the [report](../../reports/full_comparison_20261206/report.md)
 contains the aggregate table and graph. November 29 and December 5 numbers
 are not pooled into this series.
+
+## December 7 packed versus sequential epoch execution
+
+The unchanged `tabpack-epoch-execution-t4-complete-verified.zip` contains three
+fresh paired selections (six predictors), a separate fixed-work benchmark
+(two predictors), and an initial pilot (two predictors). It also includes
+source snapshots, canonical data, preprocessing, predictions, logs and
+post-training numerical diagnostics. All ten predictors passed independent
+CPU replay using their archived sources. The main eight predictors checked
+16 validation/test arrays, with maximum ensemble prediction difference
+9.5367431640625e-7 (atol1e-5). The pilot is not another full selection.
+
+- Bytes: `96132236`
+- SHA-256: `bce8a9993c2b3192b11001089c500030adf583541754300abb7424b15aecf022`
+- CRC: 299 entries passed; 297 payload hashes passed. The manifest excludes
+  itself and root requirements.txt; root requirements matches the archived snapshot.
+- [Import and server checksum record](epoch_study_t4_20261207.json)
+- [Final report](../../reports/epoch_study_t4/report.md)
+- [Private release](https://github.com/MilordEv/rs-tabPack/releases/tag/epoch-execution-2026-12-07)
+
+```sh
+gh release download epoch-execution-2026-12-07 --repo MilordEv/rs-tabPack \
+  --pattern tabpack-epoch-execution-t4-complete-verified.zip --dir results/archives
+shasum -a 256 results/archives/tabpack-epoch-execution-t4-complete-verified.zip
+```
+
+Compare the trusted checksum before loading archived Python or models.
+Extract into a fresh directory, preserving relative paths; the complete
+archive has no wrapping run folder. Do not extract over repository sources.
+The per-pair `scripts/import_epoch_study.py` importer uses a different layout
+and must not be used for this complete archive.
+
+```sh
+python IMPORT_ROOT/results/epoch_study/main-t4/source_snapshot/scripts/verify_epoch_study.py \
+  --run-dir IMPORT_ROOT/results/epoch_study/main-t4 --device cpu
+python IMPORT_ROOT/results/epoch_study/pilot-t4/source_snapshot/scripts/verify_epoch_study.py \
+  --run-dir IMPORT_ROOT/results/epoch_study/pilot-t4 --device cpu
+python reports/epoch_study_t4/rebuild.py \
+  --run-dir IMPORT_ROOT/results/epoch_study/main-t4
+```
+
+No new training is required for verification or report generation. Use the
+pinned environment. CPU replay is not a repeat of GPU training or timing.

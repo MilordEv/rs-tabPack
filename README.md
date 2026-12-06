@@ -65,9 +65,10 @@ and Higgs retry notebooks remain historical records, outside the active build.
   Both modes finish all active models' epochs before the same validation and
   ensemble selection. Six complete T4 selections and GPU replay are finished:
   mean RMSE packed/sequential 0.420400/0.422035; fixed-work lifecycle speedup
-  5.348× for packed. The [UI record and charts](reports/epoch_study_t4_ui/report.md)
-  are preserved in Git; the full weight archive still needs local transfer
-  and independent CPU replay. This preservation step remains open.
+  5.348× for packed. The [archive-based report and charts](reports/epoch_study_t4/report.md)
+  include independent CPU replay of all eight main predictors. The unchanged
+  archive is preserved locally and in a private GitHub Release;
+  [verification and limitations](reports/epoch_study_t4/verification.md).
 - [Architecture extension](docs/ARCHITECTURE_STUDY.md): ReLU, GELU, SiLU,
   different widths and a single network selected using validation only.
 - [Activation study at N=16](docs/ACTIVATION_PROTOCOL.md): a bounded
