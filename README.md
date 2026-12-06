@@ -48,7 +48,7 @@ Open them from a local checkout. In Colab, upload the notebook and the small
 the notebook verifies its checksum before importing code. No Drive mount or
 GitHub token is needed. Data are fetched in a separate visible step.
 
-Rebuild all eight active notebooks and their matching source ZIP together:
+Rebuild all nine active notebooks and their matching source ZIP together:
 
 ```bash
 python scripts/build_notebooks.py
@@ -60,6 +60,11 @@ and Higgs retry notebooks remain historical records, outside the active build.
 
 - [California scale study](docs/SCALE_STUDY.md): 16, 32 and 64 models with
   independent, paired selection seeds, followed by conditional retrainings.
+- [Packed versus sequential epochs](docs/EPOCH_STUDY_PROTOCOL.md): an additional
+  controlled execution experiment; [notebook](notebooks/TabPack_epoch_study.ipynb).
+  Both modes finish all active models' epochs before the same validation and
+  ensemble selection. The full T4 study is in progress; the five-epoch pilot
+  is a work/timing check, not a completed quality comparison.
 - [Architecture extension](docs/ARCHITECTURE_STUDY.md): ReLU, GELU, SiLU,
   different widths and a single network selected using validation only.
 - [Activation study at N=16](docs/ACTIVATION_PROTOCOL.md): a bounded

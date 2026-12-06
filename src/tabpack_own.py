@@ -269,7 +269,9 @@ class PackedMLP(nn.Module):
             for name in dict.fromkeys(s['activation'] for s in self.specs)
         ]
 
-    def forward(self, x: Tensor) -> Tensor:
+    def forward(self, x: Tensor, *, dropout_generators=None) -> Tensor:
+        if dropout_generators is not None and len(dropout_generators) != self.n_models:
+            raise ValueError('Provide one dropout generator per model')
         if x.ndim == 2:
             x = x.unsqueeze(0).expand(self.n_models, -1, -1)
         if x.ndim != 3 or x.shape[0] != self.n_models or x.shape[-1] != self.n_features:
@@ -292,7 +294,21 @@ class PackedMLP(nn.Module):
             output = output * block.output_mask
             if self.training:
                 keep = self.keep_probabilities
-                output = output * torch.empty_like(output).bernoulli_(keep.expand_as(output)) / keep
+                if dropout_generators is None:
+                    output = (
+                        output * torch.empty_like(output).bernoulli_(keep.expand_as(output)) / keep
+                    )
+                else:
+                    # Independent streams make execution order irrelevant to dropout.
+                    mask = torch.stack(
+                        [
+                            torch.empty_like(output[i]).bernoulli_(
+                                keep[i].expand_as(output[i]), generator=generator
+                            )
+                            for i, generator in enumerate(dropout_generators)
+                        ]
+                    )
+                    output = output * mask / keep
             x = (
                 output
                 if layer == 0

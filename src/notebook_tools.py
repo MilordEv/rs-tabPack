@@ -69,7 +69,12 @@ def run_script(project: Path, python: Path, name: str, *arguments) -> None:
     script = project / 'scripts' / name
     if not script.is_file():
         raise FileNotFoundError(script)
-    environment = {**os.environ, 'MPLCONFIGDIR': str(project / '.matplotlib')}
+    # Colab's inline backend is unavailable inside the isolated environment.
+    environment = {
+        **os.environ,
+        'MPLCONFIGDIR': str(project / '.matplotlib'),
+        'MPLBACKEND': 'Agg',
+    }
     subprocess.run(
         [str(python), '-u', str(script), *map(str, arguments)],
         cwd=project,

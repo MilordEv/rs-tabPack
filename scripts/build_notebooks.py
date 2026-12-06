@@ -613,7 +613,86 @@ def higgs_cells() -> list[dict]:
     )
 
 
+def epoch_cells() -> list[dict]:
+    return (
+        data_cells()
+        + settings(
+            '''
+            QUICK_TEST = False
+            DEVICE = 'cpu' if QUICK_TEST else 'cuda'
+            PILOT = ROOT / 'results/epoch_study' / f'pilot-{RUN_NAME}'
+            RESULTS = ROOT / 'results/epoch_study' / RUN_NAME
+            REPORTS = ROOT / 'reports/epoch_study' / RUN_NAME
+            ''',
+            '''
+            Packed против последовательного обучения целой эпохи каждой модели.
+            Общая валидация, отбор и остановка — после эпохи всех активных моделей.
+            N=16, ReLU384, согласованные начальные веса, батчи, dropout и padding.
+            Три полных парных отбора: seeds 10/20/30; условных переобучений нет.
+            Пять эпох без остановки — отдельная проверка одинакового объёма работы.
+            Подробнее: `docs/EPOCH_STUDY_PROTOCOL.md`.
+            ''',
+        )
+        + [
+            md(
+                'pilot-title',
+                '## 5. Проверить обновления и стоимость\n\nCPU smoke не заменяет проверку на GPU.',
+            ),
+            code(
+                'parity',
+                '''
+                import subprocess
+
+                subprocess.run([str(PYTHON), '-m', 'unittest', 'discover',
+                                '-s', str(ROOT / 'tests'), '-p', 'test_epoch_training.py', '-v'],
+                               cwd=ROOT, check=True)
+            ''',
+            ),
+            code(
+                'pilot',
+                '''
+                arguments = ['--run-dir', PILOT, '--device', DEVICE, '--benchmark-only']
+                if QUICK_TEST:
+                    arguments += ['--quick']
+                run_script(ROOT, PYTHON, 'run_epoch_study.py', *arguments)
+                run_script(ROOT, PYTHON, 'verify_epoch_study.py', '--run-dir', PILOT,
+                           '--device', DEVICE)
+            ''',
+            ),
+            md(
+                'training-title',
+                '## 6. Выполнить полные парные отборы\n\nПорядок packed→sequential / sequential→packed / packed→sequential. После каждой пары runner сохраняет отдельный ZIP.',
+            ),
+            code(
+                'training',
+                '''
+                arguments = ['--run-dir', RESULTS, '--device', DEVICE, '--seeds', 10, 20, 30]
+                if QUICK_TEST:
+                    arguments += ['--quick']
+                run_script(ROOT, PYTHON, 'run_epoch_study.py', *arguments)
+            ''',
+            ),
+            code(
+                'verification',
+                '''
+                run_script(ROOT, PYTHON, 'verify_epoch_study.py', '--run-dir', RESULTS,
+                           '--device', DEVICE)
+                run_script(ROOT, PYTHON, 'summarize_epoch_study.py', '--run-dir', RESULTS,
+                           '--output', REPORTS)
+                show_report(REPORTS)
+            ''',
+            ),
+        ]
+        + archive_cells('tabpack-epoch-execution')
+    )
+
+
 WORKFLOWS = {
+    'epoch': (
+        'TabPack_epoch_study.ipynb',
+        'Packed и последовательное обучение внутри эпохи',
+        epoch_cells,
+    ),
     'comparison': (
         'TabPack_comparison.ipynb',
         'Наша и авторская реализации: один отбор',

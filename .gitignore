@@ -28,6 +28,7 @@ results/quick-*/
 /results/higgs-additional/
 
 /results/full_comparison_*/
+/results/epoch_study/
 
 .notebook-runs/
 exports/

@@ -104,6 +104,7 @@ def train_own(
     muon_dtype: str = 'bfloat16',
     print_progress: bool = True,
     reset_peak_memory: bool = True,
+    _epoch_engine_factory=None,
 ) -> dict:
     """Train independently initialized models and rebuild the ensemble each epoch.
 
@@ -159,6 +160,7 @@ def train_own(
             muon_dtype=muon_dtype,
             print_progress=print_progress,
             reset_peak_memory=reset_peak_memory,
+            epoch_engine_factory=_epoch_engine_factory,
         )
 
 
@@ -183,6 +185,7 @@ def _fit(
     muon_dtype,
     print_progress,
     reset_peak_memory,
+    epoch_engine_factory=None,
 ):
     _sync(device)
     start = time.perf_counter()
@@ -196,7 +199,12 @@ def _fit(
         activation=activation,
         shape_bounds=shape_bounds,
     ).to(device)
-    optimizer = PackedMuonAdamW(model, hyperparameters, muon_dtype=muon_dtype)
+    engine = None
+    if epoch_engine_factory is None:
+        optimizer = PackedMuonAdamW(model, hyperparameters, muon_dtype=muon_dtype)
+    else:
+        engine = epoch_engine_factory(model, hyperparameters, muon_dtype)
+        model, optimizer = engine.model, engine.optimizer
     original_bounds = copy.deepcopy(model.shape_bounds)
     total_parameter_count = model.parameter_count(logical=True)
     normalized_hp = copy.deepcopy(model.hyperparameters)
@@ -228,25 +236,31 @@ def _fit(
 
     while original_ids and (max_epochs is None or epoch < max_epochs):
         epoch += 1
-        # Each member gets its own permutation; losses are summed across members.
-        model.train()
-        permutations = torch.stack(
-            [torch.randperm(len(train_features), device=device) for _ in original_ids]
-        )
-        last_loss = None
-        for offset in range(0, len(train_features), batch_size):
-            indices = permutations[:, offset : offset + batch_size]
-            optimizer.zero_grad(set_to_none=True)
-            prediction = model(train_features[indices])
-            per_model_loss = (prediction - train_targets[indices]).square().flatten(1).mean(1)
-            if device.type != 'cuda' and not torch.isfinite(per_model_loss).all():
-                raise ArithmeticError('Non-finite training loss in our implementation')
-            per_model_loss.sum().backward()
-            optimizer.step()
-            train_steps += 1
+        if engine is not None:
+            last_loss, steps = engine.train_epoch(train_features, train_targets, batch_size)
+            train_steps += steps
             for model_id in original_ids:
-                model_steps[model_id] += 1
-            last_loss = per_model_loss.detach().mean()
+                model_steps[model_id] += steps
+        else:
+            # Each member gets its own permutation; losses are summed across members.
+            model.train()
+            permutations = torch.stack(
+                [torch.randperm(len(train_features), device=device) for _ in original_ids]
+            )
+            last_loss = None
+            for offset in range(0, len(train_features), batch_size):
+                indices = permutations[:, offset : offset + batch_size]
+                optimizer.zero_grad(set_to_none=True)
+                prediction = model(train_features[indices])
+                per_model_loss = (prediction - train_targets[indices]).square().flatten(1).mean(1)
+                if device.type != 'cuda' and not torch.isfinite(per_model_loss).all():
+                    raise ArithmeticError('Non-finite training loss in our implementation')
+                per_model_loss.sum().backward()
+                optimizer.step()
+                train_steps += 1
+                for model_id in original_ids:
+                    model_steps[model_id] += 1
+                last_loss = per_model_loss.detach().mean()
         model.eval()
         with torch.inference_mode():
             current = _pack_predictions(model, validation_features, eval_batch_size)
@@ -344,11 +358,15 @@ def _fit(
             break
         if len(keep) != len(original_ids):
             # Shrink weights and optimizer state together, preserving padding bounds.
-            old_optimizer = optimizer
-            model = model.subset(keep)
-            optimizer = old_optimizer.subset(keep, model)
+            if engine is None:
+                old_optimizer = optimizer
+                model = model.subset(keep)
+                optimizer = old_optimizer.subset(keep, model)
+                del old_optimizer
+            else:
+                engine.subset(keep)
+                model, optimizer = engine.model, engine.optimizer
             original_ids = [original_ids[i] for i in keep]
-            del old_optimizer
 
     if not ensemble:
         raise ArithmeticError('Training did not produce a valid ensemble')
@@ -379,5 +397,10 @@ def _fit(
         'muon_dtype': muon_dtype,
         'single': single,
         'peak_memory': torch.cuda.max_memory_allocated(device) if device.type == 'cuda' else None,
+        'peak_memory_reserved': (
+            torch.cuda.max_memory_reserved(device) if device.type == 'cuda' else None
+        ),
     }
+    if engine is not None:
+        result['execution_audit'] = engine.audit()
     return result
