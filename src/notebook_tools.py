@@ -16,6 +16,43 @@ import venv
 import zipfile
 
 
+def open_project(project: Path | None, archive: Path | None, expected_sha: str) -> Path:
+    """Use a checkout, or validate and extract the uploaded source bundle."""
+    import stat
+    import tempfile
+    from pathlib import PurePosixPath
+
+    if project is not None:
+        return project.resolve()
+    if archive is None or not archive.is_file():
+        raise FileNotFoundError('Загрузите tabpack-notebook-code.zip через панель «Файлы».')
+    if file_sha256(archive) != expected_sha:
+        raise ValueError('ZIP и ноутбук из разных сборок.')
+    with zipfile.ZipFile(archive) as source:
+        names = source.namelist()
+        hashes = json.loads(source.read('SOURCE_SHA256SUMS.json'))
+        if len(names) != len(set(names)) or set(names) != {*hashes, 'SOURCE_SHA256SUMS.json'}:
+            raise ValueError('Неверный список файлов в ZIP.')
+        for entry in source.infolist():
+            path = PurePosixPath(entry.filename)
+            if (
+                path.is_absolute()
+                or '..' in path.parts
+                or '\\' in entry.filename
+                or str(path) != entry.filename
+                or stat.S_IFMT(entry.external_attr >> 16) not in (0, stat.S_IFREG)
+            ):
+                raise ValueError('Небезопасный путь в ZIP: ' + entry.filename)
+        for name, digest in hashes.items():
+            if hashlib.sha256(source.read(name)).hexdigest() != digest:
+                raise ValueError('Не совпал SHA-256: ' + name)
+        if source.testzip() is not None:
+            raise ValueError('Ошибка CRC архива.')
+        root = Path(tempfile.mkdtemp(prefix='tabpack-code-', dir=archive.parent))
+        source.extractall(root)
+    return root
+
+
 VERSIONS = {
     'torch': '2.7.1',
     'numpy': '2.2.6',
@@ -81,6 +118,47 @@ def run_script(project: Path, python: Path, name: str, *arguments) -> None:
         env=environment,
         check=True,
     )
+
+
+def run_full_repeat(
+    project: Path,
+    python: Path,
+    series: Path,
+    main_seed: int,
+    method_order: str,
+    *,
+    n_models: int,
+    n_retrainings: int,
+    device: str,
+) -> Path:
+    """Run one selection pair, replay all six predictors, and export the pair."""
+    run = series / f'main-{main_seed}'
+    run_script(
+        project,
+        python,
+        'run_comparison.py',
+        '--suite',
+        'reproduction',
+        '--device',
+        device,
+        '--n-models',
+        n_models,
+        '--seeds',
+        n_retrainings,
+        '--main-seed',
+        main_seed,
+        '--eval-seed-offset',
+        main_seed,
+        '--method-order',
+        method_order,
+        '--output',
+        run,
+    )
+    run_script(project, python, 'verify_comparison.py', '--run-dir', run, '--device', device)
+    archive = project / 'exports' / f'{series.name}-main-{main_seed}.zip'
+    export_full_repeat(run, archive)
+    download(archive)
+    return run
 
 
 def show_report(directory: Path) -> None:

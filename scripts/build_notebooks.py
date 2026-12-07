@@ -28,99 +28,59 @@ def code(name: str, text: str) -> dict:
 
 
 def common_cells(bundle: dict) -> list[dict]:
-    """The only shared notebook setup: local checkout or a verified source ZIP."""
+    """Keep only imports and explicit setup calls in notebooks."""
     return [
         md(
             'project-title',
-            '''
-            ## 1. Открыть проект
-
-            Локально откройте ноутбук из клона репозитория. В Colab загрузите
-            **один файл `tabpack-notebook-code.zip`** через панель «Файлы».
-            Он лежит рядом с ноутбуками в Git: это небольшой архив исходников,
-            без данных и результатов. Google Drive и доступ к аккаунту не нужны.
-            Если меняли исходники, сначала пересоберите ноутбуки командой
-            `python scripts/build_notebooks.py`.
-        ''',
+            '## 1. Открыть проект\n\n'
+            'Локально используйте клон репозитория. В Colab загрузите один '
+            '`tabpack-notebook-code.zip` через «Файлы». Доступ к Drive не нужен.',
         ),
         code(
             'project',
-            '''
+            f'''
             from pathlib import Path
             from datetime import datetime
             import hashlib
             import json
             import sys
-            import zipfile
 
             candidates = [Path.cwd(), *Path.cwd().parents, Path.cwd() / 'rs-tabPack']
             ROOT = next((p for p in candidates if (p / 'src/notebook_tools.py').is_file()), None)
+            ARCHIVE = None if ROOT else Path('/content/tabpack-notebook-code.zip')
+            EXPECTED_SHA = {bundle['sha256']!r}
             if ROOT is None:
-                ARCHIVE = Path('/content/tabpack-notebook-code.zip')
                 if not ARCHIVE.is_file():
-                    raise FileNotFoundError('Загрузите tabpack-notebook-code.zip через панель «Файлы».')
-        ''',
-        ),
-        code(
-            'check-bundle',
-            f'''
-            # Проверяем ZIP до импорта и выполнения кода из него.
-            if ROOT is None:
-                expected_sha = {bundle['sha256']!r}
-                if hashlib.sha256(ARCHIVE.read_bytes()).hexdigest() != expected_sha:
-                    raise ValueError('ZIP и ноутбук из разных сборок. Загрузите соответствующий архив.')
-                with zipfile.ZipFile(ARCHIVE) as archive:
-                    names = archive.namelist()
-                    hashes = json.loads(archive.read('SOURCE_SHA256SUMS.json'))
-                    if len(names) != len(set(names)) or set(names) != {{*hashes, 'SOURCE_SHA256SUMS.json'}}:
-                        raise ValueError('Неверный список файлов в ZIP.')
-                    for entry in archive.infolist():
-                        path = Path(entry.filename)
-                        if path.is_absolute() or '..' in path.parts or (entry.external_attr >> 16) & 0o170000 == 0o120000:
-                            raise ValueError('Небезопасный путь в ZIP: ' + entry.filename)
-                    for name, digest in hashes.items():
-                        if hashlib.sha256(archive.read(name)).hexdigest() != digest:
-                            raise ValueError('Не совпал SHA-256: ' + name)
-                    if archive.testzip() is not None:
-                        raise ValueError('Ошибка CRC архива.')
-        ''',
+                    raise FileNotFoundError('Загрузите tabpack-notebook-code.zip через «Файлы».')
+                if hashlib.sha256(ARCHIVE.read_bytes()).hexdigest() != EXPECTED_SHA:
+                    raise ValueError('ZIP и ноутбук из разных сборок.')
+            sys.path.insert(0, str(ROOT / 'src') if ROOT else str(ARCHIVE) + '/src')
+            ''',
         ),
         code(
             'open-project',
             '''
-            if ROOT is None:
-                import tempfile
-
-                ROOT = Path(tempfile.mkdtemp(prefix='tabpack-code-', dir='/content'))
-                with zipfile.ZipFile(ARCHIVE) as archive:
-                    archive.extractall(ROOT)
-            sys.path.insert(0, str(ROOT / 'src'))
             from notebook_tools import (
-                download, export_full_repeat, export_results, fresh_project,
-                prepare_environment, read_json, run_script, show_csv, show_report,
+                open_project, prepare_environment, run_script, run_full_repeat,
+                read_json, show_csv, show_report, fresh_project, export_results, download,
             )
+
+            ROOT = open_project(ROOT, ARCHIVE, EXPECTED_SHA)
             print('Проект:', ROOT)
-        ''',
+            ''',
         ),
         md(
             'environment-title',
-            '''
-            ## 2. Подготовить окружение
-
-            Обучение использует отдельный Python с закреплёнными версиями:
-            torch 2.7.1, numpy 2.2.6, scikit-learn 1.6.1.
-            Matplotlib нужен для отчётов. Ядро ноутбука перезапускать не нужно.
-            В Colab выберите T4 GPU перед полным запуском.
-        ''',
+            '## 2. Подготовить окружение\n\n'
+            'Служебный модуль устанавливает закреплённые версии в отдельный Python. '
+            'Для полного обучения в Colab выберите T4 GPU.',
         ),
         code(
             'environment',
             '''
             PYTHON = prepare_environment(ROOT)
             RUN_NAME = datetime.now().strftime('%Y%m%d-%H%M%S')
-            print('Python эксперимента:', PYTHON)
-            print('Новый запуск:', RUN_NAME)
-        ''',
+            ''',
         ),
     ]
 
@@ -150,7 +110,10 @@ def data_cells(dataset: str = 'california') -> list[dict]:
 
 def settings(text: str, description: str) -> list[dict]:
     return [
-        md('settings-title', '## 4. Зафиксировать эксперимент\n\n' + description),
+        md(
+            'settings-title',
+            '## 4. Зафиксировать эксперимент\n\n' + textwrap.dedent(description).strip(),
+        ),
         code('settings', text),
     ]
 
@@ -327,48 +290,22 @@ def full_comparison_cells() -> list[dict]:
     cells += [
         md(
             'training-title',
-            '''
-            ## 5. Провести три полных повтора
-
-            После каждого повтора проверяем шесть predictors и сохраняем отдельный ZIP.
-            Следующий повтор запускаем после скачивания и локальной проверки предыдущего.
-            Поэтому «Выполнить все» намеренно остановится на подтверждении сохранения.
-        ''',
+            '## 5. Провести три полных повтора\n\n'
+            'Каждый вызов обучает две реализации, проверяет шесть predictors '
+            'и сохраняет отдельный ZIP. В Colab начинается его скачивание; '
+            'наличие файла на компьютере проверьте отдельно до отключения среды.',
         ),
         code(
-            'training-function',
+            'training',
             '''
-            def run_repeat(main_seed, method_order):
-                run = SERIES / f'main-{main_seed}'
-                run_script(
-                    ROOT, PYTHON, 'run_comparison.py',
-                    '--suite', 'reproduction', '--device', DEVICE,
-                    '--n-models', N_MODELS, '--seeds', N_RETRAININGS,
-                    '--main-seed', main_seed, '--eval-seed-offset', main_seed,
-                    '--method-order', method_order, '--output', run,
+            for main_seed, method_order in PLAN:
+                run_full_repeat(
+                    ROOT, PYTHON, SERIES, main_seed, method_order,
+                    n_models=N_MODELS, n_retrainings=N_RETRAININGS, device=DEVICE,
                 )
-                run_script(ROOT, PYTHON, 'verify_comparison.py', '--run-dir', run, '--device', DEVICE)
-                archive = ROOT / 'exports' / f'tabpack-full-comparison-{RUN_NAME}-main-{main_seed}.zip'
-                export_full_repeat(run, archive)
-                download(archive)
-        ''',
+            ''',
         ),
     ]
-    for index, seed in enumerate((0, 10, 20)):
-        if index:
-            previous = (0, 10, 20)[index - 1]
-            cells += [
-                code(
-                    f'confirm-{previous}',
-                    f'''
-                # True только после сохранения ZIP main-{previous} и проверки SHA-256 локально.
-                SAVED_MAIN_{previous} = False
-                if not SAVED_MAIN_{previous}:
-                    raise RuntimeError('Сначала сохраните и проверьте архив main-{previous}.')
-            ''',
-                )
-            ]
-        cells += [code(f'training-{seed}', f'run_repeat(*PLAN[{index}])')]
     return cells + [
         md(
             'report-title',
@@ -742,11 +679,25 @@ WORKFLOWS = {
 }
 
 
+# Stable filenames for links shared earlier. Frozen inputs stay in Git history
+# and experiment archives, not as executable copies inside notebook cells.
+LEGACY_NOTEBOOKS = {
+    'TabPack_full_comparison_20261205.ipynb': 'full-comparison',
+    'TabPack_full_comparison_20261206.ipynb': 'full-comparison',
+    'TabPack_Higgs_additional.ipynb': 'higgs',
+    'TabPack_Higgs_retry.ipynb': 'higgs',
+}
+HISTORICAL_COMMIT = 'efd26e32298224018e180a8bb708473cdbf1cea7'
+
+
 def build(selected=None) -> list[Path]:
     bundle = build_bundle()
     outputs = []
-    for name in selected or WORKFLOWS:
-        filename, title, experiment = WORKFLOWS[name]
+    names = list(selected or WORKFLOWS)
+    targets = [(WORKFLOWS[name][0], name) for name in names]
+    targets += [(filename, name) for filename, name in LEGACY_NOTEBOOKS.items() if name in names]
+    for filename, name in targets:
+        _, title, experiment = WORKFLOWS[name]
         notebook = {
             'nbformat': 4,
             'nbformat_minor': 5,
@@ -765,6 +716,21 @@ def build(selected=None) -> list[Path]:
             + common_cells(bundle)
             + experiment(),
         }
+        if filename in LEGACY_NOTEBOOKS:
+            historical = (
+                f'https://github.com/MilordEv/rs-tabPack/blob/{HISTORICAL_COMMIT}'
+                f'/notebooks/{filename}'
+            )
+            notebook['cells'].insert(
+                1,
+                md(
+                    'previous-filename',
+                    'Имя файла сохранено для прежних ссылок. Здесь текущий сценарий '
+                    'с вызовами модулей; это не точный исходник исторического запуска. '
+                    f'[Неизменённый старый ноутбук]({historical}) сохранён в Git history. '
+                    'Исходники проверенных запусков также лежат в архивах результатов.',
+                ),
+            )
         output = ROOT / 'notebooks' / filename
         output.write_text(
             json.dumps(notebook, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'

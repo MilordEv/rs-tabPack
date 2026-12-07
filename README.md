@@ -48,15 +48,17 @@ Open them from a local checkout. In Colab, upload the notebook and the small
 the notebook verifies its checksum before importing code. No Drive mount or
 GitHub token is needed. Data are fetched in a separate visible step.
 
-Rebuild all nine active notebooks and their matching source ZIP together:
+Rebuild all 13 notebooks (including dated filenames) and their matching source ZIP together:
 
 ```bash
 python scripts/build_notebooks.py
 ```
 
 This builds files only; it does not train models. The pinned upstream source
-must first be present (`python scripts/fetch_upstream.py`). Dated December 5/6
-and Higgs retry notebooks remain historical records, outside the active build.
+must first be present (`python scripts/fetch_upstream.py`). Every notebook uses
+the same compact workflow layout. Dated filenames remain usable for old links;
+their original versions are linked from Git history, and exact training sources
+remain in result archives.
 
 - [California scale study](docs/SCALE_STUDY.md): 16, 32 and 64 models with
   independent, paired selection seeds, followed by conditional retrainings.
@@ -109,8 +111,8 @@ contains the final table and chart: author RMSE 0.420578 ± 0.000956, own RMSE
 0.421196 ± 0.000893 (SD across three selection means). The own implementation
 has lower RMSE in 1/3 repeats; statistical equivalence is not established.
 See the [preservation record](docs/FULL_COMPARISON_RECOVERY_20261206.md) and
-[current notebook](notebooks/TabPack_full_comparison.ipynb); the dated recovery
-notebook remains a historical record.
+[current notebook](notebooks/TabPack_full_comparison.ipynb). The dated recovery
+filename now opens the same compact workflow and links its original version.
 
 The [5 December full-repeat comparison](reports/full_comparison_20261205_ui/report.md)
 has completed three fresh selections per implementation with three retrainings
@@ -120,8 +122,9 @@ The numerical UI record remains available. A local CPU recovery attempt was stop
 it produced no completed training stage. This loss led to the separately
 preserved 6 December recovery series above. Its
 [protocol](docs/FULL_COMPARISON_PROTOCOL_20261205.md) and
-[standalone notebook](notebooks/TabPack_full_comparison_20261205.ipynb) record the
-full-repeat procedure. The one-selection protocol below describes the earlier
+[compact notebook](notebooks/TabPack_full_comparison_20261205.ipynb) describe the
+full-repeat procedure; its original self-contained version remains in Git history.
+The one-selection protocol below describes the earlier
 bounded experiment.
 
 The earlier bounded comparison protocol is [California N=16, three conditional
@@ -325,9 +328,10 @@ Open [`notebooks/TabPack_Tier3.ipynb`](notebooks/TabPack_Tier3.ipynb) in Google 
 
 The notebook downloads the upstream source pinned by commit and Git blob hash, and the California split files pinned by revision and SHA-256. That historical notebook uses the authors' implementation. It uses a separate virtual environment and installs the direct versions in `requirements.txt`; the historical run used Python 3.13.16 and PyTorch 2.7.1+cu126. Transitive dependencies are not fully locked, so exact environment reconstruction is still open. See the saved `config.json` files for hardware, package versions, seeds and settings.
 
-The historical notebook contains a self-contained copy of its experiment code.
-The current runner has since been extended and does not have the historical
-runner checksum; the historical version is in Git at commit `04d4547`.
+The original historical notebook contained a self-contained copy of its code;
+current notebooks call Python modules instead. The current runner has since
+been extended and does not have the historical runner checksum; the historical
+version is in Git at commit `04d4547`.
 For a manual setup in a compatible Python 3.11–3.13 environment:
 
 ```bash
