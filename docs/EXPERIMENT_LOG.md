@@ -1,5 +1,14 @@
 # Experiment log
 
+## 14 December 2026 — TabPack vs. a single MLP
+
+The [California Housing study](../reports/single_mlp_20261214/report.md) ran on
+a Colab T4 with three fresh selections (10, 20, 30) and four MLP trials per
+selection. All six test RMSEs were recomputed from predictions. Replaying the
+saved weights on CPU gave a maximum absolute prediction difference of 9.54e-7.
+The [verification record](../results/archives/single_mlp_20261214.json)
+identifies the archive, software versions and selected trials.
+
 ## 16 November 2026: preparation and independent rerun
 
 - The original [Colab notebook](https://colab.research.google.com/drive/1UbbcJ1SNbPizCaVSt0rrBaNcaBzhyvfY)

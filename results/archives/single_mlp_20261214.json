@@ -1,0 +1,88 @@
+{
+  "archive": "TabPack_A_20261214_130649.zip",
+  "sha256": "28742fc76669304ddf0f084c52da6395ab5338dd258a0bf765ec00f226a09c39",
+  "bytes": 222387807,
+  "run_dir": "results/experiment-A",
+  "report": "reports/single_mlp_20261214/report.md",
+  "source_commit": "50fea5800e29569496f52b1e18409d07d3563c0a",
+  "fingerprint": "8c120b82562288f6574c",
+  "training_environment": {
+    "python": "3.13.18",
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.6",
+    "sklearn": "1.6.1",
+    "device": "cuda",
+    "cuda": "12.6",
+    "gpu": "Tesla T4",
+    "muon": {
+      "effective_dtype": "bfloat16",
+      "adapted": false,
+      "probe": "original_bf16_passed",
+      "shapes": [
+        [
+          2,
+          384,
+          384
+        ],
+        [
+          2,
+          384,
+          256
+        ],
+        [
+          2,
+          256,
+          384
+        ]
+      ]
+    },
+    "mps_fallback": null
+  },
+  "verification": {
+    "status": "passed",
+    "verified_utc": "2026-12-14T13:17:41+00:00",
+    "zip_entries_crc_checked": 116,
+    "training_manifests_checked": 18,
+    "source_hashes_checked": 6,
+    "preprocessing_sha256_checked": true,
+    "test_rows": 4128,
+    "test_rmse_recomputed": 6,
+    "test_rmse_atol": 1e-12,
+    "cpu_replay": {
+      "torch": "2.7.1",
+      "numpy": "2.2.6",
+      "sklearn": "1.6.1",
+      "python": "3.11.16",
+      "predictors_checked": 6,
+      "test_prediction_atol": 1e-05,
+      "preprocessing": "Recomputed on training rows with seed 0",
+      "pairs": [
+        {
+          "seed": 10,
+          "single_width": 1122,
+          "relative_parameter_gap": 0.0006462105713640775,
+          "selected_trial_zero_based": 3,
+          "relu_max_abs_error": 9.5367431640625e-07,
+          "single_matched_max_abs_error": 9.5367431640625e-07
+        },
+        {
+          "seed": 20,
+          "single_width": 810,
+          "relative_parameter_gap": 0.00012273385393489987,
+          "selected_trial_zero_based": 3,
+          "relu_max_abs_error": 9.5367431640625e-07,
+          "single_matched_max_abs_error": 9.5367431640625e-07
+        },
+        {
+          "seed": 30,
+          "single_width": 1653,
+          "relative_parameter_gap": -0.000468265040725665,
+          "selected_trial_zero_based": 0,
+          "relu_max_abs_error": 9.5367431640625e-07,
+          "single_matched_max_abs_error": 9.5367431640625e-07
+        }
+      ]
+    }
+  },
+  "storage": "Local copy in results/archives (ignored by Git)"
+}

@@ -1,5 +1,17 @@
 # Preserved experiment archives
 
+## December 14 · TabPack versus one large MLP
+
+`TabPack_A_20261214_130649.zip` (222,387,807 bytes) is stored locally in
+`results/archives/` and excluded from Git. The archive contains the source,
+California Housing splits, preprocessing, weights, predictions and all 12 MLP trials.
+All six final predictors passed CPU replay on the test split.
+
+- SHA-256 `28742fc76669304ddf0f084c52da6395ab5338dd258a0bf765ec00f226a09c39`
+- [Verification record](single_mlp_20261214.json) · [Results and rerun instructions](../../reports/single_mlp_20261214/report.md)
+
+## November 16 · Initial experiments
+
 The four November 16 ZIP files are assets of the private repository's [experiment-block-2026-11-16 release](https://github.com/MilordEv/rs-tabPack/releases/tag/experiment-block-2026-11-16), rather than Git blobs. The Higgs archive exceeds GitHub's 100 MiB file limit. Repository access is required to download the assets.
 
 From the repository root, with GitHub CLI authenticated:

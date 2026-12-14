@@ -9,14 +9,20 @@ a parameter-matched single network. These experiments do not reproduce the
 
 ## Current status and remaining work
 
-The [current status](docs/PROJECT_STATUS.md) separates the main candidate-count
-study from completed architecture extensions and the still-unrun N=16 large
-single-network comparison. The [consolidated results](reports/main_summary_20261130/report.md)
+**14 December · [TabPack vs. one large MLP](reports/single_mlp_20261214/report.md).**
+On California Housing, TabPack (16 initial candidates) had lower test RMSE in all
+three paired runs at matched final parameter counts. Mean RMSE was 0.421892
+for TabPack and 0.453718 for the single MLP. The MLP was faster at inference
+(0.947 vs. 2.774 ms per batch of 512). [Per-run data](reports/single_mlp_20261214/per_run.csv)
+and [archive verification](results/archives/single_mlp_20261214.json) are available.
+
+The [current status](docs/PROJECT_STATUS.md) covers the primary study and the
+architecture experiments. The [November 30 summary](reports/main_summary_20261130/report.md)
 and [English report draft](reports/main_summary_20261130/final_report_draft.md)
-summarize the verified evidence and its limitations. A [PDF draft](reports/main_summary_20261130/final_report_draft.pdf)
+predate the December experiments. A [PDF draft](reports/main_summary_20261130/final_report_draft.pdf)
 and [source/requirements review](reports/main_summary_20261130/requirements_review.md)
 are available; final MLRC formatting and human approval remain pending. See the [updated plan](docs/NEXT_STEPS.md)
-for participant review and the separately scoped future extension.
+for the remaining review and writing tasks.
 The [fresh macOS CPU environment check](reports/reproducibility_20261130/fresh_environment/README.md)
 installed pinned requirements from PyPI and reproduced all four audit outputs
 byte-for-byte; it does not replay training or a fresh CUDA setup.

@@ -1,4 +1,15 @@
-# Architecture extension: two-model pilot
+# Architecture experiments
+
+## Single MLP versus TabPack with 16 initial candidates
+
+On 14 December, three paired runs on California Housing (Tesla T4) matched the MLP
+to the final ensemble's logical parameter count within 0.065% in each pair.
+TabPack reduced mean test RMSE by 7.01% relative to the single MLP. The MLP
+used less peak GPU memory during training and had lower inference latency.
+See the [report and reproduction command](../reports/single_mlp_20261214/report.md)
+and the [six runs](../reports/single_mlp_20261214/per_run.csv).
+
+## Two-model pilot
 
 This is an exploratory extension to the main model-count question. It uses the
 full California Housing splits but only **two** initial models. These results
@@ -78,6 +89,4 @@ T4. GPU replay and independent local CPU replay passed for all nine models
 and 18 split arrays. The unchanged archive passed SHA-256 and integrity checks;
 the unchanged archive is published in the private [width release](https://github.com/MilordEv/rs-tabPack/releases/tag/width-block-2026-11-29)
 with matching server size and SHA-256. This width block is complete. See [width results](WIDTH_RESULTS.md)
-for the verified report and limitations. The N=16
-parameter-matched single-network comparison remains unrun. Neither is a
-missing cell of the completed N=2 pilot.
+for the verified report and limitations.

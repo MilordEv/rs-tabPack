@@ -1,5 +1,14 @@
 # Agent audit
 
+## 14 December 2026 — Single MLP comparison
+
+The team chose the experiment and launched the Colab run. Codex packaged
+the existing training code and data in a standalone notebook, checked the
+downloaded archive, recalculated the metrics, replayed six predictors on
+CPU and prepared the [results](../reports/single_mlp_20261214/report.md).
+
+## Earlier work
+
 Updated 29 November 2026 to reflect the verified November 16 block and the
 completed same-GPU comparison. Its archive is preserved locally, SHA-256 and
 ZIP integrity checked, and all six saved predictors replayed successfully on
